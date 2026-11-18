@@ -64,7 +64,7 @@ flowchart TD
     end
 
     subgraph Fase4["Fase 4: Chiusura & Consegna"]
-        D1["Tu scrivi:<br><code>@handoff</code>"] --> D2["File generato:<br><code>HANDOFF.md</code>"]
+        D1["Tu scrivi:<br><code>@handoff</code>"] --> D2["File generato:<br><code>docs/handoff.md</code>"]
     end
 
     Fase1 --> Fase2
@@ -171,7 +171,7 @@ A fine giornata o quando la finestra di contesto della chat diventa satura, gene
 - **Cosa fa l'AI:**
   Sintetizza in modo compatto le decisioni prese, lo stato dei file, i test che passano e la prossima azione da intraprendere.
 - **File generati / modificati:**
-  - 📄 [`HANDOFF.md`](./HANDOFF.md) (oppure testo di handoff pronto per la chat successiva con riepilogo e puntamento ai file di lavoro).
+  - 📄 [`docs/handoff.md`](./docs/handoff.md) (da committare e pushare nella repo, così lo legge anche chi collabora).
 
 ---
 
