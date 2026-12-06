@@ -14,8 +14,9 @@ Document names are English and uppercase; their content is Italian (see use-my-m
    document.
 3. **Skeleton** → `docs/skeleton/ARCHITECTURE.md` (components, responsibilities, how they talk),
    `docs/skeleton/ROADMAP.md` (milestones in build order), `GLOSSARY.md` (glossary) and `docs/adr/`.
-   Optional prototype for the riskiest hypotheses of `IDEA.md`. Then complete `AGENTS.md` with
-   stack and commands.
+   No observable behaviour (outputs, errors, edge cases): such a question goes under its milestone
+   in `ROADMAP.md`, for Refine. Optional prototype for the riskiest hypotheses of `IDEA.md`. Then
+   complete `AGENTS.md` with stack and commands.
 
 ## Cycle (per milestone, documents in `docs/milestones/NN-slug/`)
 

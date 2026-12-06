@@ -3,7 +3,7 @@ name: refine-milestone
 description: Refine a ROADMAP.md milestone into a validated REQUIREMENTS.md, the "what" verified against the code and the project docs. Invoke manually only.
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
   adapted-from: "refine-ticket 1.26 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -128,9 +128,10 @@ in the document's language and in English, finds nothing.
 - Writes only `REQUIREMENTS.md`, plus `ROADMAP.md` after an approved split; creates only the
   milestone branch; never commits.
 
-When done, give the requirements path (project-relative) and ask the user to approve it before
-planning. Then, when `create-implementation-plan` is available, hand off in a fenced block, to run
-in a fresh session:
+When done, give the requirements path (project-relative), propose a commit message in the repo's
+style for it (plus `ROADMAP.md` after a split), and ask the user to approve and commit it on the
+milestone branch before planning. Then, when `create-implementation-plan` is available, hand off
+in a fenced block, to run in a fresh session:
 
 ```
 /create-implementation-plan docs/milestones/NN-<slug>/REQUIREMENTS.md
