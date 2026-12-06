@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" width="1000" height="550" role="img" aria-labelledby="title desc">
+<title id="title">Il livello progetto: Ideazione, Setup, Scheletro</title>
+<desc id="desc">Ideazione: Cosa voglio costruire, e perché? Esploro problema, contesto, alternative; Cerco strumenti che non conosco; Scelgo una direzione. Produce IDEA.md, appunti di esplorazione. Setup: Dove vivrà il progetto? Creo la repo; AGENTS.md minimo. Produce AGENTS.md. Scheletro: Di quali parti è fatto, e in che ordine le costruisco? Intervista sull'architettura; Glossario e decisioni (ADR); Roadmap divisa in milestone; Prototipo, se serve. Produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/, AGENTS.md completo.</desc>
+<style>
+  .t{fill:#1f2328}.m{fill:#59636e}
+  .card{fill:#f6f8fa;stroke:#d0d7de}
+  .cardd{fill:#f6f8fa;stroke:#5b5bd6}
+  .p{fill:#eef0ff;stroke:#5b5bd6}.pt{fill:#5b5bd6}.pl{stroke:#5b5bd6;fill:none}
+  .soft{fill:#5b5bd6;opacity:.07}
+  .sep{stroke:#d0d7de}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){
+    .t{fill:#e6edf3}.m{fill:#9198a1}
+    .card{fill:#161b22;stroke:#30363d}
+    .cardd{fill:#161b22;stroke:#8f90f5}
+    .p{fill:#1d1f3d;stroke:#8f90f5}.pt{fill:#a5a6ff}.pl{stroke:#a5a6ff}
+    .soft{fill:#a5a6ff;opacity:.10}
+    .sep{stroke:#30363d}
+  }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="pt"/></marker></defs>
+<rect x="24.0" y="16" width="300.0" height="518" rx="16" class="cardd" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="44.0" y="50" class="pt" font-size="12" font-weight="700" letter-spacing="1.5">01</text>
+<text x="44.0" y="74" class="t" font-size="19" font-weight="700">Ideazione<tspan class="m" font-size="12.5" font-weight="400" dx="9">facoltativa</tspan></text>
+<text x="44.0" y="102" class="m" font-size="14" font-style="italic">Cosa voglio costruire,</text>
+<text x="44.0" y="121" class="m" font-size="14" font-style="italic">e perché?</text>
+<path d="M58.0 198.0 Q146.0 94.0 234.0 198.0 Q146.0 302.0 58.0 198.0 Z" class="soft"/>
+<path d="M58.0 198.0 L146.0 158.0 L234.0 198.0" class="pl" stroke-width="1.3" opacity=".75"/>
+<path d="M58.0 198.0 L146.0 178.0 L234.0 198.0" class="pl" stroke-width="1.3" opacity=".75"/>
+<path d="M58.0 198.0 L146.0 198.0 L234.0 198.0" class="pl" stroke-width="1.3" opacity=".75"/>
+<path d="M58.0 198.0 L146.0 218.0 L234.0 198.0" class="pl" stroke-width="1.3" opacity=".75"/>
+<path d="M58.0 198.0 L146.0 238.0 L234.0 198.0" class="pl" stroke-width="1.3" opacity=".75"/>
+<circle cx="146.0" cy="158.0" r="4.5" class="p" stroke-width="1.4"/>
+<circle cx="146.0" cy="178.0" r="4.5" class="p" stroke-width="1.4"/>
+<circle cx="146.0" cy="198.0" r="4.5" class="p" stroke-width="1.4"/>
+<circle cx="146.0" cy="218.0" r="4.5" class="p" stroke-width="1.4"/>
+<circle cx="146.0" cy="238.0" r="4.5" class="p" stroke-width="1.4"/>
+<circle cx="58.0" cy="198.0" r="3.5" class="pt"/>
+<path d="M246.0 180.0 H266.0 L274.0 188.0 V216.0 H246.0 Z" class="p" stroke-width="1.5"/>
+<path d="M266.0 180.0 V188.0 H274.0" class="pl" stroke-width="1.5"/>
+<path d="M235.0 198.0 H243.0" class="pl" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="102.0" y="266" text-anchor="middle" class="m" font-size="12">diverge</text>
+<text x="190.0" y="266" text-anchor="middle" class="m" font-size="12">converge</text>
+<line x1="44.0" y1="274" x2="304.0" y2="274" class="sep" stroke-width="1"/>
+<circle cx="48.0" cy="293.5" r="2.6" class="pt"/>
+<text x="60.0" y="298" class="t" font-size="13.5">Esploro problema, contesto, alternative</text>
+<circle cx="48.0" cy="317.5" r="2.6" class="pt"/>
+<text x="60.0" y="322" class="t" font-size="13.5">Cerco strumenti che non conosco</text>
+<circle cx="48.0" cy="341.5" r="2.6" class="pt"/>
+<text x="60.0" y="346" class="t" font-size="13.5">Scelgo una direzione</text>
+<text x="44.0" y="408" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>
+<rect x="44.0" y="420.0" width="72.7" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="56.0" y="437.5" class="t mono" font-size="11.5">IDEA.md</text>
+<rect x="124.7" y="420.0" width="171.2" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="136.7" y="437.5" class="t" font-size="12">appunti di esplorazione</text>
+<rect x="350.0" y="16" width="300.0" height="518" rx="16" class="card" stroke-width="1.3"/>
+<text x="370.0" y="50" class="pt" font-size="12" font-weight="700" letter-spacing="1.5">02</text>
+<text x="370.0" y="74" class="t" font-size="19" font-weight="700">Setup</text>
+<text x="370.0" y="102" class="m" font-size="14" font-style="italic">Dove vivrà il progetto?</text>
+<rect x="378.0" y="150" width="244.0" height="106" rx="10" class="p" stroke-width="1.3"/>
+<text x="394.0" y="178" class="t mono" font-size="12.5">progetto/</text>
+<text x="394.0" y="200" class="t mono" font-size="12.5">├─ .git/</text>
+<text x="608.0" y="200" text-anchor="end" class="m" font-size="11.5">repo</text>
+<text x="394.0" y="222" class="t mono" font-size="12.5">└─ AGENTS.md</text>
+<text x="608.0" y="222" text-anchor="end" class="m" font-size="11.5">minimo</text>
+<line x1="370.0" y1="274" x2="630.0" y2="274" class="sep" stroke-width="1"/>
+<circle cx="374.0" cy="293.5" r="2.6" class="pt"/>
+<text x="386.0" y="298" class="t" font-size="13.5">Creo la repo</text>
+<circle cx="374.0" cy="317.5" r="2.6" class="pt"/>
+<text x="386.0" y="322" class="t" font-size="13.5">AGENTS.md minimo</text>
+<text x="370.0" y="408" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>
+<rect x="370.0" y="420.0" width="86.6" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="382.0" y="437.5" class="t mono" font-size="11.5">AGENTS.md</text>
+<rect x="676.0" y="16" width="300.0" height="518" rx="16" class="card" stroke-width="1.3"/>
+<text x="696.0" y="50" class="pt" font-size="12" font-weight="700" letter-spacing="1.5">03</text>
+<text x="696.0" y="74" class="t" font-size="19" font-weight="700">Scheletro</text>
+<text x="696.0" y="102" class="m" font-size="14" font-style="italic">Di quali parti è fatto,</text>
+<text x="696.0" y="121" class="m" font-size="14" font-style="italic">e in che ordine le costruisco?</text>
+<line x1="733.0" y1="170.0" x2="807.0" y2="200.0" class="pl" stroke-width="1.3" opacity=".7"/>
+<line x1="733.0" y1="230.0" x2="807.0" y2="200.0" class="pl" stroke-width="1.3" opacity=".7"/>
+<line x1="733.0" y1="170.0" x2="733.0" y2="230.0" class="pl" stroke-width="1.3" opacity=".7"/>
+<rect x="706.0" y="158" width="54" height="24" rx="6" class="p" stroke-width="1.4"/>
+<text x="733.0" y="174.5" text-anchor="middle" class="t mono" font-size="11.5">A</text>
+<rect x="706.0" y="218" width="54" height="24" rx="6" class="p" stroke-width="1.4"/>
+<text x="733.0" y="234.5" text-anchor="middle" class="t mono" font-size="11.5">B</text>
+<rect x="780.0" y="188" width="54" height="24" rx="6" class="p" stroke-width="1.4"/>
+<text x="807.0" y="204.5" text-anchor="middle" class="t mono" font-size="11.5">C</text>
+<text x="760.0" y="266" text-anchor="middle" class="m" font-size="12">architettura</text>
+<path d="M844.0 200 H864.0" class="pl" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="872.0" y="164" width="13" height="13" rx="3" class="p" stroke-width="1.4"/>
+<text x="893.0" y="175" class="t mono" font-size="12">M1</text>
+<rect x="872.0" y="192" width="13" height="13" rx="3" class="p" stroke-width="1.4"/>
+<text x="893.0" y="203" class="t mono" font-size="12">M2</text>
+<rect x="872.0" y="220" width="13" height="13" rx="3" class="p" stroke-width="1.4"/>
+<text x="893.0" y="231" class="t mono" font-size="12">M3</text>
+<text x="900.0" y="266" text-anchor="middle" class="m" font-size="12">roadmap</text>
+<line x1="696.0" y1="274" x2="956.0" y2="274" class="sep" stroke-width="1"/>
+<circle cx="700.0" cy="293.5" r="2.6" class="pt"/>
+<text x="712.0" y="298" class="t" font-size="13.5">Intervista sull'architettura</text>
+<circle cx="700.0" cy="317.5" r="2.6" class="pt"/>
+<text x="712.0" y="322" class="t" font-size="13.5">Glossario e decisioni (ADR)</text>
+<circle cx="700.0" cy="341.5" r="2.6" class="pt"/>
+<text x="712.0" y="346" class="t" font-size="13.5">Roadmap divisa in milestone</text>
+<circle cx="700.0" cy="365.5" r="2.6" class="pt"/>
+<text x="712.0" y="370" class="t" font-size="13.5">Prototipo, se serve</text>
+<text x="696.0" y="408" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>
+<rect x="696.0" y="420.0" width="128.2" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="708.0" y="437.5" class="t mono" font-size="11.5">ARCHITECTURE.md</text>
+<rect x="832.2" y="420.0" width="93.5" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="844.2" y="437.5" class="t mono" font-size="11.5">ROADMAP.md</text>
+<rect x="696.0" y="454.0" width="100.5" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="708.0" y="471.5" class="t mono" font-size="11.5">GLOSSARY.md</text>
+<rect x="804.5" y="454.0" width="86.6" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="816.5" y="471.5" class="t mono" font-size="11.5">docs/adr/</text>
+<rect x="696.0" y="488.0" width="149.1" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="708.0" y="505.5" class="t mono" font-size="11.5">AGENTS.md completo</text>
+<path d="M329.0 68 H346.0" class="pl" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M655.0 68 H672.0" class="pl" stroke-width="1.8" marker-end="url(#ah)"/>
+</svg>

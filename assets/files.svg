@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 568" width="1000" height="568" role="img" aria-labelledby="title desc">
+<title id="title">Dove stanno i file</title>
+<desc id="desc">Il colore dice chi scrive il file: livello progetto, ciclo o procedure fuori ciclo. L'etichetta dice quanto vive: vivo se Learn lo tiene aggiornato, archivio se resta com'era a fine lavoro, temporaneo se si cancella a fine fase. Nella radice: AGENTS.md e GLOSSARY.md, vivi. In .claude/skills/nome/: SKILL.md, vivo. In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con un file per decisione, tutti vivi; milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, d'archivio; bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d'archivio. HANDOFF.md è temporaneo e sta nella cartella della fase in corso.</desc>
+<style>
+  .t{fill:#1f2328}.m{fill:#59636e}
+  .tree{stroke:#afb8c1;fill:none}
+  .p{fill:#eef0ff;stroke:#5b5bd6}.pt{fill:#5b5bd6}
+  .c{fill:#e3f6f2;stroke:#139a85}.ct{fill:#139a85}
+  .o{fill:#fff6e5;stroke:#c98a1e}.ot{fill:#b07414}
+  .live{fill:#ffffff;stroke:#59636e}.arch{fill:#f6f8fa;stroke:#d0d7de}.tmp{fill:#ffffff;stroke:#8c959f}
+  .sep{stroke:#d0d7de}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){
+    .t{fill:#e6edf3}.m{fill:#9198a1}
+    .tree{stroke:#484f58}
+    .p{fill:#1d1f3d;stroke:#8f90f5}.pt{fill:#a5a6ff}
+    .c{fill:#0f2f2a;stroke:#35c7b0}.ct{fill:#4fd8c1}
+    .o{fill:#33270f;stroke:#e0a540}.ot{fill:#f0b95a}
+    .live{fill:#0d1117;stroke:#9198a1}.arch{fill:#161b22;stroke:#30363d}.tmp{fill:#0d1117;stroke:#6e7681}
+    .sep{stroke:#30363d}
+  }
+</style>
+<text x="40" y="34" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">IL COLORE DICE CHI LO SCRIVE</text>
+<rect x="40" y="48" width="16" height="16" rx="4" class="p" stroke-width="1.3"/>
+<text x="64" y="61" class="t" font-size="13">livello progetto</text>
+<rect x="202" y="48" width="16" height="16" rx="4" class="c" stroke-width="1.3"/>
+<text x="226" y="61" class="t" font-size="13">ciclo</text>
+<rect x="287" y="48" width="16" height="16" rx="4" class="o" stroke-width="1.3"/>
+<text x="311" y="61" class="t" font-size="13">fuori ciclo</text>
+<text x="540" y="34" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">L'ETICHETTA DICE QUANTO VIVE</text>
+<rect x="540.0" y="45.0" width="100" height="24" rx="12" class="live" stroke-width="1.3"/>
+<text x="590.0" y="61.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">vivo</text>
+<text x="590.0" y="88" text-anchor="middle" class="m" font-size="11.5">aggiornato da Learn</text>
+<rect x="686.0" y="45.0" width="100" height="24" rx="12" class="arch" stroke-width="1.3"/>
+<text x="736.0" y="61.5" text-anchor="middle" class="m" font-size="12.5">archivio</text>
+<text x="736.0" y="88" text-anchor="middle" class="m" font-size="11.5">non cambia più</text>
+<rect x="832.0" y="45.0" width="100" height="24" rx="12" class="tmp" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="882.0" y="61.5" text-anchor="middle" class="t" font-size="12.5">temporaneo</text>
+<text x="882.0" y="88" text-anchor="middle" class="m" font-size="11.5">si cancella</text>
+<line x1="40" y1="104" x2="960" y2="104" class="sep" stroke-width="1"/>
+<path d="M46 158.0 V228.0" class="tree" stroke-width="1.4"/>
+<path d="M72 238.0 V468.0" class="tree" stroke-width="1.4"/>
+<text x="40" y="152.5" class="t mono" font-size="12.5" font-weight="600">progetto/</text>
+<path d="M118.0 148.0 H292" class="tree" stroke-width="1" stroke-dasharray="1 4"/>
+<rect x="300.0" y="135.0" width="84.6" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="311.0" y="152.5" class="t mono" font-size="11.5">AGENTS.md</text>
+<rect x="392.6" y="135.0" width="98.5" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="403.6" y="152.5" class="t mono" font-size="11.5">GLOSSARY.md</text>
+<text x="505.0" y="152.5" class="m" font-size="12.5">l'agente li carica da qui</text>
+<rect x="860.0" y="136.0" width="100" height="24" rx="12" class="live" stroke-width="1.3"/>
+<text x="910.0" y="152.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">vivo</text>
+<path d="M46 188.0 H60" class="tree" stroke-width="1.4"/>
+<text x="66" y="192.5" class="t mono" font-size="12.5" font-weight="600">.claude/skills/&lt;nome&gt;/</text>
+<path d="M242.1 188.0 H292" class="tree" stroke-width="1" stroke-dasharray="1 4"/>
+<rect x="300.0" y="175.0" width="77.6" height="26" rx="7" class="o" stroke-width="1.2"/>
+<text x="311.0" y="192.5" class="t mono" font-size="11.5">SKILL.md</text>
+<text x="391.6" y="192.5" class="m" font-size="12.5">skill del progetto</text>
+<rect x="860.0" y="176.0" width="100" height="24" rx="12" class="live" stroke-width="1.3"/>
+<text x="910.0" y="192.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">vivo</text>
+<path d="M46 228.0 H60" class="tree" stroke-width="1.4"/>
+<text x="66" y="232.5" class="t mono" font-size="12.5" font-weight="600">docs/</text>
+<path d="M72 268.0 H86" class="tree" stroke-width="1.4"/>
+<text x="92" y="272.5" class="t mono" font-size="12.5" font-weight="600">ideation/</text>
+<path d="M169.9 268.0 H292" class="tree" stroke-width="1" stroke-dasharray="1 4"/>
+<rect x="300.0" y="255.0" width="70.7" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="311.0" y="272.5" class="t mono" font-size="11.5">IDEA.md</text>
+<text x="384.6" y="272.5" class="m" font-size="12.5">+ appunti dell'esplorazione</text>
+<rect x="860.0" y="256.0" width="100" height="24" rx="12" class="live" stroke-width="1.3"/>
+<text x="910.0" y="272.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">vivo</text>
+<path d="M72 308.0 H86" class="tree" stroke-width="1.4"/>
+<text x="92" y="312.5" class="t mono" font-size="12.5" font-weight="600">skeleton/</text>
+<path d="M169.9 308.0 H292" class="tree" stroke-width="1" stroke-dasharray="1 4"/>
+<rect x="300.0" y="295.0" width="126.2" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="311.0" y="312.5" class="t mono" font-size="11.5">ARCHITECTURE.md</text>
+<rect x="434.2" y="295.0" width="91.5" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="445.2" y="312.5" class="t mono" font-size="11.5">ROADMAP.md</text>
+<text x="539.8" y="312.5" class="m" font-size="12.5">+ esiti dei prototipi</text>
+<rect x="860.0" y="296.0" width="100" height="24" rx="12" class="live" stroke-width="1.3"/>
+<text x="910.0" y="312.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">vivo</text>
+<path d="M72 348.0 H86" class="tree" stroke-width="1.4"/>
+<text x="92" y="352.5" class="t mono" font-size="12.5" font-weight="600">adr/</text>
+<path d="M132.2 348.0 H292" class="tree" stroke-width="1" stroke-dasharray="1 4"/>
+<rect x="300.0" y="335.0" width="84.6" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="311.0" y="352.5" class="t mono" font-size="11.5">0001-….md</text>
+<text x="398.6" y="352.5" class="m" font-size="12.5">una decisione per file</text>
+<rect x="860.0" y="336.0" width="100" height="24" rx="12" class="live" stroke-width="1.3"/>
+<text x="910.0" y="352.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">vivo</text>
+<path d="M72 388.0 H86" class="tree" stroke-width="1.4"/>
+<text x="92" y="392.5" class="t mono" font-size="12.5" font-weight="600">milestones/01-nome/</text>
+<path d="M245.4 388.0 H292" class="tree" stroke-width="1" stroke-dasharray="1 4"/>
+<rect x="300.0" y="375.0" width="126.2" height="26" rx="7" class="c" stroke-width="1.2"/>
+<text x="311.0" y="392.5" class="t mono" font-size="11.5">REQUIREMENTS.md</text>
+<rect x="434.2" y="375.0" width="70.7" height="26" rx="7" class="c" stroke-width="1.2"/>
+<text x="445.2" y="392.5" class="t mono" font-size="11.5">PLAN.md</text>
+<rect x="512.9" y="375.0" width="105.4" height="26" rx="7" class="c" stroke-width="1.2"/>
+<text x="523.9" y="392.5" class="t mono" font-size="11.5">DECISIONS.md</text>
+<rect x="626.3" y="375.0" width="119.3" height="26" rx="7" class="c" stroke-width="1.2"/>
+<text x="637.3" y="392.5" class="t mono" font-size="11.5">SELF-REVIEW.md</text>
+<rect x="860.0" y="376.0" width="100" height="24" rx="12" class="arch" stroke-width="1.3"/>
+<text x="910.0" y="392.5" text-anchor="middle" class="m" font-size="12.5">archivio</text>
+<path d="M72 428.0 H86" class="tree" stroke-width="1.4"/>
+<text x="92" y="432.5" class="t mono" font-size="12.5" font-weight="600">bugs/01-nome/</text>
+<path d="M200.1 428.0 H292" class="tree" stroke-width="1" stroke-dasharray="1 4"/>
+<rect x="300.0" y="415.0" width="63.7" height="26" rx="7" class="o" stroke-width="1.2"/>
+<text x="311.0" y="432.5" class="t mono" font-size="11.5">BUG.md</text>
+<text x="377.7" y="432.5" class="m" font-size="12.5">un bug per cartella</text>
+<rect x="860.0" y="416.0" width="100" height="24" rx="12" class="arch" stroke-width="1.3"/>
+<text x="910.0" y="432.5" text-anchor="middle" class="m" font-size="12.5">archivio</text>
+<path d="M72 468.0 H86" class="tree" stroke-width="1.4"/>
+<text x="92" y="472.5" class="t mono" font-size="12.5" font-weight="600">reviews/01-oggetto/</text>
+<path d="M245.4 468.0 H292" class="tree" stroke-width="1" stroke-dasharray="1 4"/>
+<rect x="300.0" y="455.0" width="84.6" height="26" rx="7" class="o" stroke-width="1.2"/>
+<text x="311.0" y="472.5" class="t mono" font-size="11.5">REVIEW.md</text>
+<text x="398.6" y="472.5" class="m" font-size="12.5">review fuori da una milestone</text>
+<rect x="860.0" y="456.0" width="100" height="24" rx="12" class="arch" stroke-width="1.3"/>
+<text x="910.0" y="472.5" text-anchor="middle" class="m" font-size="12.5">archivio</text>
+<line x1="40" y1="494" x2="960" y2="494" class="sep" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="40" y="526.5" class="m" font-size="12.5" font-style="italic">solo quando serve</text>
+<rect x="300.0" y="509.0" width="91.5" height="26" rx="7" class="o" stroke-width="1.2"/>
+<text x="311.0" y="526.5" class="t mono" font-size="11.5">HANDOFF.md</text>
+<text x="405.5" y="526.5" class="m" font-size="12.5">nella cartella della fase in corso</text>
+<rect x="860.0" y="510.0" width="100" height="24" rx="12" class="tmp" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="910.0" y="526.5" text-anchor="middle" class="t" font-size="12.5">temporaneo</text>
+</svg>

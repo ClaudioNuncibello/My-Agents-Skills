@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 476" width="1000" height="476" role="img" aria-labelledby="title desc">
+<title id="title">I branch lungo una milestone</title>
+<desc id="desc">In Refine si crea da main il branch di milestone m01-fetch-dedupe. In Act ogni task ha un branch piccolo che parte dal branch di milestone dopo il task precedente; dopo la review il task diventa un solo commit sul branch di milestone (squash): t1, t2, t3. Un bug su main si corregge in un branch fix che parte da main e torna su main; poi main entra nel branch di milestone. In Consolidate si rivede il branch di milestone rispetto a main. A fine Learn il branch di milestone entra in main con un merge --no-ff: su main ci sono solo milestone complete. L'agente crea i branch e propone i messaggi; commit e merge li faccio io.</desc>
+<style>
+  .t{fill:#1f2328}.m{fill:#59636e}
+  .g{stroke:#57606a;fill:none}.gf{fill:#57606a}
+  .c{stroke:#139a85;fill:none}.cf{fill:#139a85}.ct{fill:#139a85}.cb{fill:#e3f6f2;stroke:#139a85}
+  .o{stroke:#c98a1e;fill:none}.of{fill:#c98a1e}.ot{fill:#b07414}
+  .hol{fill:#ffffff}
+  .lead{stroke:#d0d7de;fill:none}
+  .sep{stroke:#d0d7de}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){
+    .t{fill:#e6edf3}.m{fill:#9198a1}
+    .g{stroke:#8b949e}.gf{fill:#8b949e}
+    .c{stroke:#35c7b0}.cf{fill:#35c7b0}.ct{fill:#4fd8c1}.cb{fill:#0f2f2a;stroke:#35c7b0}
+    .o{stroke:#e0a540}.of{fill:#e0a540}.ot{fill:#f0b95a}
+    .hol{fill:#0d1117}
+    .lead{stroke:#30363d}
+    .sep{stroke:#30363d}
+  }
+</style>
+<text x="40" y="68.5" text-anchor="start" class="ot mono" font-size="12.5" font-weight="700">fix-…</text>
+<path d="M88 64 H458" class="lead" stroke-width="1.2" stroke-dasharray="1 4"/>
+<text x="40" y="132.5" text-anchor="start" class="t mono" font-size="12.5" font-weight="700">main</text>
+<path d="M80 128 H188" class="lead" stroke-width="1.2" stroke-dasharray="1 4"/>
+<text x="40" y="216.5" text-anchor="start" class="ct mono" font-size="12.5" font-weight="700">m01-fetch-dedupe</text>
+<path d="M172 212 H258" class="lead" stroke-width="1.2" stroke-dasharray="1 4"/>
+<text x="40" y="288.5" text-anchor="start" class="ct mono" font-size="12.5" font-weight="700">m01-tN-…</text>
+<path d="M111 284 H318" class="lead" stroke-width="1.2" stroke-dasharray="1 4"/>
+<path d="M200 128 H964" class="g" stroke-width="3"/>
+<circle cx="206" cy="128" r="6" class="gf"/>
+<path d="M230 128 C254.0 128 246.0 212 270 212" class="c" stroke-width="2.2"/>
+<path d="M270 212 H872" class="c" stroke-width="2.2"/>
+<path d="M872 212 C896.0 212 888.0 128 912 128" class="c" stroke-width="2.2"/>
+<path d="M300 212 C318.0 212 312.0 284 330 284" class="c" stroke-width="1.8"/>
+<path d="M330 284 H380" class="c" stroke-width="1.8"/>
+<path d="M380 284 C404.0 284 396.0 212 420 212" class="c" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="352" cy="284" r="4.5" class="hol c" stroke-width="2"/>
+<circle cx="382" cy="284" r="4.5" class="hol c" stroke-width="2"/>
+<circle cx="420" cy="212" r="7" class="cf"/>
+<text x="420" y="198" text-anchor="middle" class="ct" font-size="12.5" font-weight="700">t1</text>
+<path d="M440 212 C458.0 212 452.0 284 470 284" class="c" stroke-width="1.8"/>
+<path d="M470 284 H520" class="c" stroke-width="1.8"/>
+<path d="M520 284 C544.0 284 536.0 212 560 212" class="c" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="492" cy="284" r="4.5" class="hol c" stroke-width="2"/>
+<circle cx="522" cy="284" r="4.5" class="hol c" stroke-width="2"/>
+<circle cx="560" cy="212" r="7" class="cf"/>
+<text x="560" y="198" text-anchor="middle" class="ct" font-size="12.5" font-weight="700">t2</text>
+<path d="M632 212 C650.0 212 644.0 284 662 284" class="c" stroke-width="1.8"/>
+<path d="M662 284 H712" class="c" stroke-width="1.8"/>
+<path d="M712 284 C736.0 284 728.0 212 752 212" class="c" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="684" cy="284" r="4.5" class="hol c" stroke-width="2"/>
+<circle cx="714" cy="284" r="4.5" class="hol c" stroke-width="2"/>
+<circle cx="752" cy="212" r="7" class="cf"/>
+<text x="752" y="198" text-anchor="middle" class="ct" font-size="12.5" font-weight="700">t3</text>
+<text x="378" y="316" text-anchor="middle" class="m" font-size="12">squash: un task, un commit</text>
+<path d="M470 128 C488.0 128 482.0 64 500 64" class="o" stroke-width="2.2"/>
+<path d="M500 64 H530" class="o" stroke-width="2.2"/>
+<path d="M530 64 C548.0 64 542.0 128 560 128" class="o" stroke-width="2.2"/>
+<circle cx="515" cy="64" r="4.5" class="hol o" stroke-width="2"/>
+<circle cx="560" cy="128" r="6" class="gf"/>
+<text x="515" y="48" text-anchor="middle" class="ot" font-size="12">test + correzione</text>
+<path d="M586 128 C601.6 128 596.4 212 612 212" class="g" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="612" cy="212" r="5" class="cf"/>
+<text x="606" y="168.0" text-anchor="start" class="m" font-size="12">main entra</text>
+<text x="606" y="183.0" text-anchor="start" class="m" font-size="12">nella milestone</text>
+<circle cx="816" cy="210" r="8.5" class="hol c" stroke-width="2"/>
+<line x1="822" y1="216" x2="828" y2="222" class="c" stroke-width="2.6" stroke-linecap="round"/>
+<text x="818" y="246" text-anchor="middle" class="m" font-size="12">review rispetto a main</text>
+<circle cx="912" cy="128" r="11" class="hol g" stroke-width="2.5"/>
+<circle cx="912" cy="128" r="6" class="gf"/>
+<text x="912" y="92" text-anchor="middle" class="t" font-size="13" font-weight="700">milestone 01</text>
+<text x="912" y="108" text-anchor="middle" class="m mono" font-size="11.5">merge --no-ff</text>
+<line x1="40" y1="342" x2="960" y2="342" class="sep" stroke-width="1"/>
+<text x="40" y="386" text-anchor="start" class="ct" font-size="11.5" font-weight="700">CICLO</text>
+<rect x="217" y="368" width="70" height="28" rx="14" class="cb" stroke-width="1.3"/>
+<text x="252.0" y="386.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">Refine</text>
+<text x="252.0" y="416" text-anchor="middle" class="m" font-size="11.5">crea il branch</text>
+<rect x="293" y="368" width="474" height="28" rx="14" class="cb" stroke-width="1.3"/>
+<text x="530.0" y="386.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">Act</text>
+<text x="530.0" y="416" text-anchor="middle" class="m" font-size="11.5">un branch per task, poi review e squash</text>
+<rect x="773" y="368" width="104" height="28" rx="14" class="cb" stroke-width="1.3"/>
+<text x="825.0" y="386.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">Consolidate</text>
+<text x="825.0" y="416" text-anchor="middle" class="m" font-size="11.5">review</text>
+<rect x="883" y="368" width="78" height="28" rx="14" class="cb" stroke-width="1.3"/>
+<text x="922.0" y="386.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">Learn</text>
+<text x="922.0" y="416" text-anchor="middle" class="m" font-size="11.5">merge su main</text>
+<circle cx="46" cy="450" r="4.5" class="hol c" stroke-width="2"/>
+<text x="58" y="454" text-anchor="start" class="m" font-size="12">lavoro sul task, sparisce con lo squash</text>
+<circle cx="310" cy="450" r="6" class="cf"/>
+<text x="322" y="454" text-anchor="start" class="m" font-size="12">commit sul branch di milestone</text>
+<text x="960" y="454" text-anchor="end" class="t" font-size="12" font-weight="600">l'agente crea i branch e propone i messaggi · commit e merge li faccio io</text>
+</svg>
