@@ -13,7 +13,7 @@ Ogni progetto attraversa due livelli:
 
 Ogni fase finisce con un documento, e la fase successiva riparte da quel documento, non dalla memoria della chat. Quando il lavoro smentisce il disegno iniziale, Learn riporta la correzione nei documenti di progetto.
 
-> Il riferimento completo, fase per fase, è in [WORKFLOW.md](WORKFLOW.md). Il catalogo delle skill è in [SKILLS.md](SKILLS.md).
+> Come uso le skill passo per passo, con comandi ed esempi, è in [WORKFLOW.md](WORKFLOW.md). L'elenco di tutte le skill e delle regole è in [SKILLS.md](SKILLS.md).
 
 ## Perché questo workflow
 

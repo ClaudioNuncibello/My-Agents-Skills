@@ -1,246 +1,272 @@
-# Workflow personale
+# Workflow
 
-Routine implementativa da applicare a ogni progetto: fasi, situazioni, skill e regole.
-Documento in costruzione: ogni sezione viene aggiunta dopo essere stata decisa.
+Come uso le skill, passo per passo. Per ogni passo: il file che prende dal passo prima, il comando da lanciare e cosa restituisce.
 
-Fonti: le skill di questa repo e [agent-toolkit](https://eai-org.github.io/agent-toolkit-docs/).
+Il perché del workflow, i principi e il modello dei branch sono nel [README](README.md). L'elenco di tutte le skill e delle regole è in [SKILLS.md](SKILLS.md).
 
-## Principi trasversali
+**[Ideazione](#ideazione-cosa-voglio-costruire)** `IDEA.md` → **[Setup](#setup-il-contenitore)** `AGENTS.md` → **[Scheletro](#scheletro-le-parti-e-il-loro-ordine)** `ARCHITECTURE.md`, `ROADMAP.md` → **[Refine](#refine-cosa-deve-essere-vero)** `REQUIREMENTS.md` → **[Plan](#plan-come-e-in-quali-task)** `PLAN.md` → **[Act](#act-un-task-alla-volta)** codice, `DECISIONS.md` → **[Consolidate](#consolidate-pronta-per-main)** `SELF-REVIEW.md` → **[Learn](#learn-le-lezioni-e-il-merge)** documenti aggiornati, merge su main
 
-Valgono in ogni fase e in ogni situazione.
+Ideazione, Setup e Scheletro si fanno una volta sola, all'inizio del progetto. Da Refine a Learn è il ciclo, che si ripete per ogni milestone della roadmap.
 
-1. **Ogni fase finisce con un file.** La fase successiva parte in una sessione nuova e legge quel file, non la cronologia della chat.
-2. **Gate umano.** Si passa alla fase successiva solo dopo l'approvazione esplicita del documento prodotto.
-3. **Mai tirare a indovinare.** Prima si legge il codice; come funziona un agente o uno strumento si verifica sulla sua documentazione ufficiale attuale, non a memoria. Se il dubbio resta, si chiede.
-4. **Gli errori diventano lezioni.** Quando correggo l'agente su qualcosa che un documento governa, la correzione finisce in una regola o in una skill.
+Ogni passo parte in una sessione nuova e riceve un file, non la chat. Prima di passare al passo successivo approvo il file.
 
-## Fasi
-
-Il workflow ha due livelli:
-
-- **Livello progetto**: si percorre una volta sola, all'inizio. È esplorativo e costruisce i documenti che descrivono il progetto intero.
-- **Ciclo**: si ripete per ogni milestone della roadmap. È convergente e porta una milestone dall'intenzione al codice consegnato.
-
-### Livello progetto
-
-| # | Fase | Unità di lavoro | Output |
-|---|---|---|---|
-| 1 | **Ideazione** (facoltativa) | il progetto come intenzione | `IDEA.md` |
-| 2 | **Setup** | il contenitore | repo, `AGENTS.md` minimo |
-| 3 | **Scheletro** | i componenti e la loro sequenza | `ARCHITECTURE.md`, `ROADMAP.md`, `GLOSSARY.md`, ADR, `AGENTS.md` completo |
-
-**1. Ideazione (facoltativa).** Prima si diverge: si esplorano problema, contesto, alternative esistenti, tecnologie e risorse che non si sa ancora di avere. Poi si converge su una direzione.
-`IDEA.md` è il cuore del progetto e contiene: problema, visione, cosa lo rende diverso, strumenti e scoperte, ipotesi da verificare, fuori ambito, domande aperte.
-
-**2. Setup.** Prepara solo il contenitore: repo e `AGENTS.md` minimo. Il contenuto vero arriva nella fase successiva. Nessuna cartella vuota: ogni fase crea la sua cartella in `docs/` quando scrive il primo documento.
-
-**3. Scheletro.** Due documenti separati, prodotti nello stesso passo:
-
-1. `ARCHITECTURE.md`: quali componenti esistono, che responsabilità hanno e come comunicano. Il glossario (`GLOSSARY.md`) e gli ADR nascono qui, durante l'intervista sull'architettura.
-2. `ROADMAP.md`: in che ordine si costruiscono i componenti, divisi in milestone. Si ricava dall'architettura, perché le dipendenze tra componenti decidono l'ordine.
-
-Facoltativo: un prototipo o walking skeleton, cioè il minimo codice che attraversa tutti i componenti o verifica le ipotesi più rischiose di `IDEA.md`. L'esito aggiorna `ARCHITECTURE.md`.
-A fine fase `AGENTS.md` viene completato con stack e comandi.
-
-I due file restano separati perché cambiano a ritmi diversi: l'architettura cambia di rado, la roadmap a ogni ciclo.
-
-### Ciclo (per ogni milestone)
-
-| # | Fase | Unità di lavoro | Output |
-|---|---|---|---|
-| 4 | **Refine**: il *cosa* | una milestone | `REQUIREMENTS.md` |
-| 5 | **Plan**: il *come* | i task della milestone | `PLAN.md` |
-| 6 | **Act** | un task alla volta | codice + test, `DECISIONS.md` |
-| 7 | **Consolidate** | la milestone ricomposta | `SELF-REVIEW.md`, bozza del messaggio di merge |
-| 8 | **Learn** (breve) | le lezioni del ciclo | regole/skill aggiornate, documenti di progetto aggiornati |
-
-I file del ciclo vivono in `docs/milestones/NN-nome/`. Ogni milestone ha il suo branch: vedi [Git](#git).
+Gli esempi seguono un progetto immaginario, un lettore di feed RSS, e la sua prima milestone `m01-fetch-dedupe`: scaricare i feed ed eliminare gli articoli duplicati.
 
 **Termini del ciclo:**
 
-- **Milestone**: un pezzo di `ROADMAP.md`. È l'unità di lavoro di Refine e Plan.
-- **Task**: una parte in cui Plan divide la milestone, fatta di uno o più step. È l'unità di lavoro di Act: lascia il sistema funzionante e diventa un commit.
-- **Step**: una singola modifica descritta in `PLAN.md` (cosa, dove, come). È l'ultimo livello di scomposizione scritto in un documento. Act esegue gli step di un task insieme, mai uno alla volta.
+- **Milestone**: un pezzo di `ROADMAP.md`. Refine e Plan lavorano su una milestone intera.
+- **Step**: una singola modifica descritta in `PLAN.md` (cosa, dove, come).
+- **Task**: un gruppo di step che lascia il sistema funzionante. Act esegue un task per sessione, e ogni task diventa un commit.
 
-**4. Refine: il *cosa*.** Si sceglie la prossima milestone da `ROADMAP.md`, si crea il suo branch da main e si descrive cosa deve essere vero quando è finita: comportamenti osservabili, criteri di accettazione, cosa resta fuori. Non si dice nulla su come costruirla. Si leggono `IDEA.md` e `ARCHITECTURE.md` come contesto. Le domande riguardano il comportamento ("se un feed è irraggiungibile, cosa succede?").
+I comandi con lo slash lanciano una skill. Le skill che si attivano da sole partono anche da una frase normale: per quelle l'esempio è una frase.
 
-*Milestone troppo grande.* Segnali: i requisiti descrivono due o più comportamenti che potrebbero essere consegnati separatamente, oppure si prevedono più di ~5 task. In quel caso Refine propone di dividerla in milestone più piccole (es. M3 → M3a, M3b). Ognuna deve consegnare qualcosa di osservabile, non uno strato tecnico. Dopo l'approvazione si aggiorna subito `ROADMAP.md` e si continua Refine solo sulla prima. Se è Plan ad accorgersene, si torna a Refine.
+## Ideazione: cosa voglio costruire
 
-*Milestone piccola.* Nessuna variante: si segue lo stesso ciclo, i documenti saranno semplicemente brevi.
+Facoltativa: se l'idea è già chiara, si parte da Setup.
 
-**5. Plan: il *come*.** Si prendono le decisioni tecniche che i requisiti lasciano aperte (librerie, dove stanno i dati, file toccati) e si divide la milestone in task. Ogni task sta in una sessione, ha un controllo di completamento e lascia il sistema funzionante. Le domande sono tecniche ("JSON o SQLite?"). Se un requisito si rivela impossibile o troppo costoso, si torna a Refine; non lo si cambia in silenzio dentro il piano.
+### brainstorm-idea
 
-Plan ha due passaggi: prima il piano a step (`create-implementation-plan`), poi gli step si raggruppano in task piccoli (`split-plan-tasks`), aggiunti in fondo a `PLAN.md`. I task possono essere riuniti in gruppi: sono solo un segnale di avanzamento.
+Porta un'idea grezza fino a `IDEA.md`. Prima apre almeno tre direzioni diverse, tra cui "usa qualcosa che esiste già" e "non costruirlo". Poi ti intervista finché ne scegli una. Mentre parlate, lancia `research` in background per cercare alternative e strumenti che non conosci.
 
-> **Test per distinguere Refine da Plan:** se cambiassi tecnologia, il testo cambierebbe?
-> No → è un requisito (Refine). Sì → è piano (Plan).
+- **Prende:** la tua idea, con eventuali note, link o file.
+- **Comando:** `/brainstorm-idea un lettore di feed RSS che elimina i duplicati`
+- **Restituisce:** `docs/ideation/IDEA.md` (problema, visione, cosa lo rende diverso, ipotesi da verificare, fuori ambito, domande aperte) e gli appunti delle ricerche nella stessa cartella.
 
-**6. Act: l'esecuzione.** Act non scompone ulteriormente: esegue un task di `PLAN.md` così com'è. Una sessione per task:
+[Leggi lo SKILL.md →](.claude/skills/brainstorm-idea/SKILL.md)
 
-1. si crea il branch del task dal branch di milestone; si leggono `PLAN.md`, che basta da solo, e il codice coinvolto;
-2. si implementano gli step del task a piccoli incrementi (per esempio test → codice → test verde);
-3. si eseguono il controllo di completamento del task e i controlli del progetto;
-4. si spunta il task in `PLAN.md` e ogni deviazione dal piano va in `DECISIONS.md`;
-5. ci si ferma per la review del branch del task; dopo l'approvazione il task entra nel branch di milestone (squash).
+### research
 
-Se un task non sta in una sessione, è un errore di Plan: si torna a Plan e lo si divide, con gate. Non si creano sotto-task dentro Act.
+Cerca una risposta su fonti primarie (documentazione ufficiale, codice, specifiche) con un agente in background, mentre la sessione va avanti. `brainstorm-idea` la usa da sola, ma si può lanciare anche a mano.
 
-**7. Consolidate.** Una [review a occhi freschi](#review-a-occhi-freschi-un-controllo-indipendente) del branch di milestone rispetto a main produce `SELF-REVIEW.md`. Poi l'agente scrive la bozza del messaggio di merge: cosa è stato consegnato, come verificarlo, cosa resta aperto.
+- **Prende:** una domanda.
+- **Comando:** "fai una ricerca su come i lettori di feed riconoscono gli articoli duplicati"
+- **Restituisce:** un file Markdown con le fonti citate, dove la repo tiene già gli appunti (in Ideazione, `docs/ideation/`).
 
-**8. Learn.** Si rileggono `DECISIONS.md` e le correzioni ricevute:
+[Leggi lo SKILL.md →](.claude/skills/research/SKILL.md)
 
-- le lezioni vanno in uno di due posti. Il criterio: *varrebbe anche in un altro progetto?*
-  - **No, riguardano solo questo progetto** → documenti del progetto (`AGENTS.md`, `GLOSSARY.md`, ADR);
-  - **Sì, riguardano il mio modo di lavorare** → regole o skill di questo toolkit;
-- la milestone viene segnata come chiusa in `ROADMAP.md`;
-- se la realtà ha smentito i documenti di progetto, si aggiornano `ARCHITECTURE.md` o `IDEA.md`, oppure si riapre Scheletro.
+### grill-me
 
-Learn lavora ancora sul branch di milestone. **Il merge su main chiude il ciclo**: main riceve codice e documenti aggiornati insieme.
+Un'intervista serrata su un'idea o un piano. Le domande arrivano a giri, ognuna con la risposta che l'agente consiglia, finché non resta nessuna decisione aperta.
 
-### Come cambia la granularità del dato
+- **Prende:** l'idea o il piano da mettere alla prova, anche solo scritto in chat.
+- **Comando:** `/grill-me voglio salvare gli articoli in un file JSON`
+- **Restituisce:** le decisioni prese, in chat. Non scrive file.
 
-Lungo il workflow il dato si scompone scendendo verso il codice, poi si ricompone risalendo verso i documenti di progetto. Lo step è l'ultimo livello scritto in un documento: sotto ci sono solo le modifiche al codice.
+[Leggi lo SKILL.md →](.claude/skills/grill-me/SKILL.md)
 
-```
-IDEA.md            il progetto            perché, per chi            ─┐
-ARCHITECTURE.md    i componenti           di quali parti è fatto      │ scomposizione
-ROADMAP.md         le milestone           in che ordine               │
-REQUIREMENTS.md    i comportamenti        cosa deve fare la milestone │
-PLAN.md            step e task            come, in che passi          │
-codice + test      le singole modifiche   il dettaglio massimo       ─┘
-SELF-REVIEW.md     il changeset           è corretto?                ─┐
-merge su main      la milestone           cosa è stato consegnato     │ ricomposizione
-ROADMAP.md ecc.    il progetto            cosa abbiamo imparato      ─┘
-```
+## Setup: il contenitore
 
-Ogni livello ha un orizzonte di vita diverso:
+### setup-project
 
-| Documento | Orizzonte | Quanto spesso cambia |
-|---|---|---|
-| `IDEA.md` | tutta la vita del progetto | raramente, solo se cambia la direzione |
-| `ARCHITECTURE.md`, `GLOSSARY.md`, ADR | tutta la vita del progetto | quando un ciclo smentisce il disegno |
-| `ROADMAP.md` | tutta la vita del progetto | a ogni ciclo |
-| `REQUIREMENTS.md`, `PLAN.md`, `DECISIONS.md` | una milestone | durante il ciclo, poi restano come archivio |
-| `SELF-REVIEW.md` | una milestone | scritto una volta, a fine ciclo |
+Prepara solo il contenitore: la repo git e un `AGENTS.md` minimo. Segnala se c'è un `CLAUDE.md` che farebbe ignorare `AGENTS.md` a Claude Code.
 
-I documenti di progetto sono **vivi**: li tiene aggiornati Learn. I documenti del ciclo sono **usa e getta**: servono a passare il lavoro da una sessione all'altra, poi restano come archivio.
+- **Prende:** `docs/ideation/IDEA.md`, se c'è, per il nome e la descrizione del progetto.
+- **Comando:** `/setup-project`
+- **Restituisce:** la repo (crea `git init` solo con il tuo ok), `AGENTS.md` con titolo, una riga di descrizione e il link a `IDEA.md`, e la proposta del primo messaggio di commit.
 
-## Procedure fuori ciclo
+[Leggi lo SKILL.md →](.claude/skills/setup-project/SKILL.md)
+
+## Scheletro: le parti e il loro ordine
+
+### grill-with-docs
+
+L'intervista sull'architettura: quali componenti, cosa fa ognuno, come comunicano. Mentre si decide, scrive il glossario e le decisioni importanti.
+
+- **Prende:** `docs/ideation/IDEA.md`.
+- **Comando:** `/grill-with-docs disegniamo l'architettura partendo da docs/ideation/IDEA.md`
+- **Restituisce:** `GLOSSARY.md` e un ADR per decisione in `docs/adr/`, scritti durante l'intervista; le altre decisioni restano in chat per il passo successivo.
+
+[Leggi lo SKILL.md →](.claude/skills/grill-with-docs/SKILL.md)
+
+### Scrivere architettura e roadmap
+
+Nessuna skill: un prompt nella stessa sessione dell'intervista, perché le decisioni sono ancora in chat.
+
+- **Prende:** `IDEA.md`, `GLOSSARY.md`, gli ADR e le decisioni dell'intervista.
+- **Comando:** "scrivi `docs/skeleton/ARCHITECTURE.md` con componenti, responsabilità e come comunicano, e `docs/skeleton/ROADMAP.md` con le milestone in ordine di costruzione"
+- **Restituisce:** `docs/skeleton/ARCHITECTURE.md` e `docs/skeleton/ROADMAP.md`.
+
+### prototype
+
+Facoltativo. Costruisce codice usa e getta per verificare un'ipotesi rischiosa di `IDEA.md` prima di investire nel ciclo. Ha due forme: una per la logica e una per l'interfaccia.
+
+- **Prende:** l'ipotesi da verificare, da `IDEA.md`.
+- **Comando:** "fammi un prototipo per vedere se il confronto dei titoli basta a trovare i duplicati"
+- **Restituisce:** un prototipo che si avvia con un comando e la risposta alla domanda. L'esito aggiorna `ARCHITECTURE.md`.
+
+[Leggi lo SKILL.md →](.claude/skills/prototype/SKILL.md)
+
+### update-agents-md
+
+Completa `AGENTS.md` ora che lo stack è deciso. Prende i comandi solo dai file del progetto e li esegue una volta per verificarli.
+
+- **Prende:** `AGENTS.md` minimo, i file del progetto (manifest, `Makefile`, CI) e i documenti vivi (`IDEA.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `GLOSSARY.md`, `docs/adr/`).
+- **Comando:** `/update-agents-md`
+- **Restituisce:** le modifiche ad `AGENTS.md` come diff (comandi verificati, regole, link ai documenti), applicate solo con il tuo ok, e la proposta del messaggio di commit.
+
+[Leggi lo SKILL.md →](.claude/skills/update-agents-md/SKILL.md)
+
+## Refine: cosa deve essere vero
+
+### refine-milestone
+
+Trasforma una milestone di `ROADMAP.md` nei suoi requisiti: cosa deve essere vero quando è finita, verificato sul codice e sui documenti, senza dire come costruirla. Ti intervista una domanda alla volta. Se la milestone è troppo grande, propone di dividerla e aggiorna `ROADMAP.md`. Crea il branch di milestone da `main`.
+
+- **Prende:** `docs/skeleton/ROADMAP.md`; come contesto `IDEA.md`, `ARCHITECTURE.md`, `GLOSSARY.md`, gli ADR e i requisiti delle milestone precedenti.
+- **Comando:** `/refine-milestone` (senza argomento prende la prima milestone aperta)
+- **Restituisce:** `docs/milestones/01-fetch-dedupe/REQUIREMENTS.md` sul branch `m01-fetch-dedupe`, e il comando per il passo successivo.
+
+[Leggi lo SKILL.md →](.claude/skills/refine-milestone/SKILL.md)
+
+## Plan: come, e in quali task
+
+### create-implementation-plan
+
+Decide il come: le scelte tecniche che i requisiti lasciano aperte, verificate sul codice. Le domande che il codice non risolve le fa a te. Se un requisito si rivela impossibile, ti rimanda a Refine invece di cambiarlo.
+
+- **Prende:** `docs/milestones/01-fetch-dedupe/REQUIREMENTS.md`, più `ARCHITECTURE.md`, `GLOSSARY.md`, gli ADR e il codice.
+- **Comando:** `/create-implementation-plan docs/milestones/01-fetch-dedupe/REQUIREMENTS.md`
+- **Restituisce:** `docs/milestones/01-fetch-dedupe/PLAN.md`, un piano a step che una sessione nuova può eseguire, e il comando per il passo successivo.
+
+[Leggi lo SKILL.md →](.claude/skills/create-implementation-plan/SKILL.md)
+
+### split-plan-tasks
+
+Raggruppa gli step del piano in task piccoli. Ogni task lascia il progetto funzionante e si può rivedere da solo. Prima ti mostra la divisione e aspetta il tuo ok.
+
+- **Prende:** `PLAN.md`.
+- **Comando:** `/split-plan-tasks docs/milestones/01-fetch-dedupe/PLAN.md`
+- **Restituisce:** una sezione `## Tasks` in fondo a `PLAN.md`; per ogni task, il controllo di completamento e l'oggetto del commit. Poi il comando per Act.
+
+[Leggi lo SKILL.md →](.claude/skills/split-plan-tasks/SKILL.md)
+
+## Act: un task alla volta
+
+### execute-plan-tasks
+
+Esegue un solo task del piano sul suo branch, lancia il controllo del task e i controlli del progetto, poi si ferma per la review. Ogni scelta diversa dal piano finisce in `DECISIONS.md`. Se il task non riesce due volte, si ferma e consiglia di rifare il piano.
+
+- **Prende:** `PLAN.md` con la sezione `## Tasks`, e `DECISIONS.md` se c'è.
+- **Comando:** `/execute-plan-tasks docs/milestones/01-fetch-dedupe/PLAN.md` (senza numero prende il primo task non spuntato; `… PLAN.md 1.2` per un task preciso)
+- **Restituisce:** codice e test sul branch del task (per esempio `m01-t1.1-item-model`), il task spuntato in `PLAN.md`, le righe nuove di `DECISIONS.md`, l'oggetto del commit e il comando per il task successivo.
+
+[Leggi lo SKILL.md →](.claude/skills/execute-plan-tasks/SKILL.md)
+
+### Portare il task nella milestone
+
+Nessuna skill: lo squash lo faccio io, oppure lo chiedo esplicitamente. Poi si torna a `execute-plan-tasks` per il task successivo, in una sessione nuova.
+
+- **Prende:** il branch del task, rivisto, e l'oggetto del commit proposto.
+- **Comando:** "fai lo squash di `m01-t1.1-item-model` in `m01-fetch-dedupe` con il messaggio proposto"
+- **Restituisce:** un solo commit sul branch di milestone.
+
+## Consolidate: pronta per main?
+
+### self-review
+
+Un revisore a contesto fresco rivede il branch di milestone rispetto a `main`. Non vede la cartella della milestone né i ragionamenti. Per ogni problema trovato decidi tu: correggere, scartare con un motivo o rimandare. Si ripete finché il branch è pronto per il merge.
+
+- **Prende:** il branch `m01-fetch-dedupe` con tutti i task dentro; le regole di review del progetto in `docs/SELF-REVIEW-RULES.md`, se c'è.
+- **Comando:** `/self-review`
+- **Restituisce:** `docs/milestones/01-fetch-dedupe/SELF-REVIEW.md`, da committare sul branch di milestone come archivio.
+
+[Leggi lo SKILL.md →](.claude/skills/self-review/SKILL.md)
+
+### Bozza del messaggio di merge
+
+Nessuna skill: un prompt dopo la review.
+
+- **Prende:** `REQUIREMENTS.md`, `PLAN.md`, `DECISIONS.md` e `SELF-REVIEW.md` della milestone.
+- **Comando:** "scrivi la bozza del messaggio di merge di `m01-fetch-dedupe` su `main`: cosa è stato consegnato, come verificarlo, cosa resta aperto"
+- **Restituisce:** il testo del messaggio, in chat.
+
+## Learn: le lezioni e il merge
+
+### Chiudere la milestone
+
+Nessuna skill: un prompt sul branch di milestone.
+
+- **Prende:** `DECISIONS.md`, le correzioni che hai dato durante la milestone e i documenti vivi.
+- **Comando:** "segna `m01-fetch-dedupe` come chiusa in `ROADMAP.md` e aggiorna `IDEA.md`, `ARCHITECTURE.md`, `GLOSSARY.md` o gli ADR dove il lavoro li ha smentiti"
+- **Restituisce:** i documenti di progetto aggiornati.
+
+### self-improve
+
+Trasforma una correzione in una modifica alla skill, alla regola o al documento che avrebbe dovuto guidare l'agente, così la sessione successiva non ripete l'errore. Una lezione che vale solo per questo progetto va in `AGENTS.md`, `GLOSSARY.md` o in un ADR; una che vale anche per altri progetti va in questo toolkit.
+
+- **Prende:** le lezioni della milestone.
+- **Comando:** `/self-improve le lezioni di m01-fetch-dedupe`
+- **Restituisce:** la modifica proposta come diff, applicata solo con il tuo ok.
+
+[Leggi lo SKILL.md →](.claude/skills/self-improve/SKILL.md)
+
+### update-agents-md
+
+La stessa skill di Scheletro: riallinea `AGENTS.md` al codice dopo la milestone. Vedi [update-agents-md](#update-agents-md).
+
+### Merge su main
+
+Nessuna skill: il merge lo faccio io, oppure lo chiedo esplicitamente. Chiude il ciclo.
+
+- **Prende:** il branch di milestone e il messaggio di merge approvato.
+- **Comando:** "fai il merge `--no-ff` di `m01-fetch-dedupe` su `main` con il messaggio approvato"
+- **Restituisce:** la milestone su `main`. Il ciclo riparte da Refine con la milestone successiva.
+
+## In qualsiasi momento: le procedure fuori ciclo
 
 Non fanno parte della sequenza delle fasi: si usano solo quando servono.
 
-### Handoff: interrompere a metà
+### handoff
 
-**Quando:** devo lasciare il lavoro a metà di una fase, tipicamente durante un task di Act, e riprenderlo in un'altra sessione.
+Per fermarsi a metà di una fase, tipicamente durante un task di Act. La sessione successiva non si fida del file alla cieca: prima di riprendere lo confronta con il branch, `git status` e i test.
 
-**Output:** `HANDOFF.md` nella cartella della fase in corso (per esempio `docs/milestones/01-nome/HANDOFF.md`, oppure `docs/skeleton/HANDOFF.md` durante Scheletro). Contiene:
+- **Prende:** la sessione in corso.
+- **Comando:** `/handoff finire il task 1.2`
+- **Restituisce:** `HANDOFF.md` nella cartella della fase in corso, con fase, milestone, task, branch, cosa è fatto, cosa manca, modifiche non committate e prossimo passo. Si cancella quando la fase si chiude.
 
-- fase, milestone e task in corso; branch attivo;
-- cosa è fatto e cosa manca;
-- modifiche non ancora committate (i commit li faccio io, quindi possono essercene);
-- decisioni prese nella sessione e non ancora scritte altrove;
-- il prossimo passo concreto.
+[Leggi lo SKILL.md →](.claude/skills/handoff/SKILL.md)
 
-**Ripresa:** la nuova sessione legge `HANDOFF.md`, confronta quello che c'è scritto con lo stato reale (branch, `git status`, test) e riprende dalla fase indicata. C'è un solo `HANDOFF.md` per cartella e ogni interruzione lo sovrascrive. Quando la fase si chiude, il file si cancella: quello che conta è già passato in `PLAN.md` e `DECISIONS.md`.
+### diagnosing-bugs
 
-### Bug: correggere un comportamento su main
+Per un comportamento sbagliato già su `main`. Un errore sul branch di una milestone aperta non è un bug: si corregge dentro Act. Prima costruisce un modo rapido per riprodurre il bug, poi cerca la causa con ipotesi e verifiche. Per il workflow, il fix parte solo dopo che hai approvato la causa.
 
-**Quando:** un comportamento già su main è sbagliato. Un errore trovato sul branch di una milestone aperta non è un bug: si corregge dentro Act.
+- **Prende:** il sintomo e come riprodurlo.
+- **Comando:** "diagnostica: dopo il riavvio i duplicati ricompaiono"
+- **Restituisce:** la causa, con le prove. `docs/bugs/01-duplicati-al-riavvio/BUG.md` non lo scrive la skill: va chiesto nel prompt.
 
-**Output:** `docs/bugs/NN-nome/BUG.md`, un solo file che cresce a ogni passo.
+[Leggi lo SKILL.md →](.claude/skills/diagnosing-bugs/SKILL.md)
 
-1. **Sintomo.** Cosa succede, cosa dovrebbe succedere, come si riproduce.
-2. **Diagnosi.** Si cerca la causa con ipotesi e verifiche, senza modificare il codice a tentativi. *Gate:* si corregge solo dopo che approvo la causa trovata.
-3. **Fix.** Branch `fix-nome` da main. Prima si scrive un test che riproduce il bug e fallisce, poi la correzione minima che lo fa passare.
-4. **Review e merge.** Review del branch, poi merge su main. Se c'è una milestone aperta, si porta main dentro il suo branch.
-5. **Lezione.** Learn in piccolo: se la causa rivela un problema di progetto, si aggiornano `ARCHITECTURE.md`, `GLOSSARY.md` o gli ADR; se rivela un errore nel modo di lavorare, si aggiorna il toolkit.
+### tdd
 
-**Se il fix è grande** (richiede un nuovo disegno o più di una sessione): non è più un bug ma una milestone. Si aggiunge a `ROADMAP.md` e si passa per il ciclo.
+Per il fix di un bug, e ogni volta che serve in Act: prima il test che fallisce, poi il codice che lo fa passare.
 
-### Skill di progetto: insegnare all'agente una procedura
+- **Prende:** la causa approvata, o il comportamento da costruire.
+- **Comando:** "con tdd scrivi il test che riproduce il bug, poi la correzione minima"
+- **Restituisce:** il test e il codice, sul branch `fix-…` partito da `main`.
 
-**Quando:** ripeto all'agente le stesse istruzioni per un'operazione tipica del progetto (es. "aggiungi un nuovo tipo di feed", "fai il deploy"), oppure Learn trova una lezione che richiede una procedura e non basta una regola. Vale anche per migliorare una skill che ha sbagliato.
+[Leggi lo SKILL.md →](.claude/skills/tdd/SKILL.md)
 
-**Prima si sceglie lo strumento più leggero che basta:**
+### compact-skill-creator
 
-| La lezione è… | Strumento |
-|---|---|
-| meccanica (API vietata, posizione di un file) | un **controllo** automatico: lint, test, hook |
-| un vincolo permanente | una **regola** |
-| una procedura che si ripete | una **skill** |
+Per una skill di progetto, quando ripeti all'agente le stesse istruzioni. Prima si sceglie lo strumento più leggero che basta: un controllo automatico (lint, test, hook) per una lezione meccanica, una regola per un vincolo permanente, una skill solo per una procedura che si ripete.
 
-**Poi dove va**, con lo stesso criterio di Learn: *varrebbe anche in un altro progetto?* Se sì, va in questo toolkit. Se no, è una skill del progetto in `.claude/skills/<nome>/SKILL.md`.
+- **Prende:** la procedura che ripeti.
+- **Comando:** `/compact-skill-creator una skill per aggiungere un nuovo tipo di feed`
+- **Restituisce:** `.claude/skills/<nome>/SKILL.md`, applicato solo con il tuo ok. Poi una riga in `AGENTS.md` che rimanda alla skill.
 
-1. **Intervista:** scopo, quando si attiva (la chiamo io o parte da sola), cosa riceve, cosa produce.
-2. **Bozza compatta:** ogni frase deve cambiare il comportamento dell'agente; ciò che fa già da solo non si scrive.
-3. **Test del trigger:** tre richieste su cui deve attivarsi e tre simili su cui non deve.
-4. **Gate:** approvo il diff.
-5. **Registrazione:** una riga in `AGENTS.md` del progetto rimanda alla skill.
+[Leggi lo SKILL.md →](.claude/skills/compact-skill-creator/SKILL.md)
 
-### Review a occhi freschi: un controllo indipendente
+### fresh-eyes-review
 
-**Quando:** in qualsiasi momento, su qualsiasi oggetto: il branch di un task, `PLAN.md` rispetto a `REQUIREMENTS.md`, `ARCHITECTURE.md` rispetto a `IDEA.md`, una zona di codice di cui non mi fido. Consolidate è questa procedura applicata al branch di milestone.
+Un sub-agent rivede un oggetto senza la chat e senza i ragionamenti di chi l'ha prodotto, così non ne eredita i punti ciechi. L'oggetto può essere un branch, un documento confrontato con la sua fonte o una zona di codice. Consolidate è questa procedura applicata al branch di milestone.
 
-**Come funziona:** un sub-agent rivede l'oggetto senza conoscere il ragionamento di chi l'ha prodotto, così non ne eredita i punti ciechi.
+- **Prende:** l'oggetto da rivedere e una riga su cosa dovrebbe fare.
+- **Comando:** `/fresh-eyes-review docs/milestones/01-fetch-dedupe/PLAN.md rispetto a REQUIREMENTS.md`
+- **Restituisce:** i problemi trovati, ognuno con la posizione e uno scenario concreto in cui qualcosa si rompe. Per ognuno decidi tu: correggere, scartare o rimandare. `REVIEW.md` non lo scrive la skill: va chiesto alla fine.
 
-- **Riceve:** l'oggetto, una riga sullo scopo, il mandato (errori, omissioni, contraddizioni, ciò che non fa quello che dichiara).
-- **Non riceve:** la chat, i ragionamenti, e quando rivede codice nemmeno `PLAN.md` e `DECISIONS.md`.
-- **Regole del revisore:** non modifica nulla; ogni problema ha una posizione e uno scenario concreto in cui qualcosa si rompe; niente osservazioni di stile; zero problemi è un risultato valido.
+[Leggi lo SKILL.md →](.claude/skills/fresh-eyes-review/SKILL.md)
 
-**Poi decido io, un problema alla volta.** L'agente propone per ognuno una strada:
+## Continua
 
-- **correggere** subito;
-- **scartare**, con il motivo scritto;
-- **rimandare**, indicando dove finisce (`ROADMAP.md`, un `BUG.md`, un task di `PLAN.md`).
-
-**Output:** `REVIEW.md` nella cartella dell'oggetto rivisto, con problemi trovati e decisioni prese. Se il codice rivisto non appartiene a una milestone, `docs/reviews/NN-oggetto/REVIEW.md`. In Consolidate il file si chiama `SELF-REVIEW.md`.
-
-## Dove stanno i file
-
-```
-AGENTS.md                   radice: l'agente lo carica da qui
-.claude/skills/             skill del progetto (collegamento simbolico se serve)
-GLOSSARY.md                  radice: glossario del dominio
-docs/
-  ideation/                 IDEA.md + appunti dell'esplorazione
-  skeleton/                 ARCHITECTURE.md, ROADMAP.md + esiti dei prototipi
-  adr/                      0001-…md, 0002-…md
-  milestones/
-    01-nome/                REQUIREMENTS.md, PLAN.md, DECISIONS.md, SELF-REVIEW.md
-  bugs/
-    01-nome/                BUG.md
-  reviews/
-    01-oggetto/             REVIEW.md, per review non legate a una milestone
-
-HANDOFF.md                  solo quando serve, nella cartella della fase in corso
-REVIEW.md                   solo quando serve, nella cartella dell'oggetto rivisto
-```
-
-Ogni cartella di fase raccoglie anche i file di contorno di quella fase.
-
-## Git
-
-Main contiene solo milestone complete e quindi resta sempre stabile. Ogni task ha un branch piccolo, così si può revisionare un pezzo alla volta.
-
-```
-main ─────────────────────────────────────────────●  merge della milestone completa
-  └─ m01-fetch-dedupe ──●────────●────────●───────┘
-        ├─ m01-t1-item-model ─┘   │        │        (squash)
-        ├─ m01-t2-fetcher ────────┘        │
-        └─ m01-t3-store ───────────────────┘
-```
-
-| Ciclo | Git |
-|---|---|
-| Refine | si crea il branch di milestone da main (`m01-fetch-dedupe`) |
-| Act | un branch per task dal branch di milestone (`m01-t1-item-model`), poi review e squash nel branch di milestone |
-| Consolidate | review del branch di milestone rispetto a main, bozza del messaggio di merge |
-| Fine di Learn | merge su main (`--no-ff`): il messaggio di merge è il riassunto della milestone |
-
-Regole:
-
-- **Task in sequenza.** Ogni branch di task parte dal branch di milestone dopo il merge del task precedente.
-- **Squash dei task.** Ogni task diventa un solo commit sul branch di milestone, quindi una milestone di 3 task sono 3 commit leggibili. `git log --merges` su main elenca le milestone consegnate.
-- **Nomi.** Non usare `milestone/task` come nome di un branch: git non ammette un branch che ha per prefisso il nome di un altro branch seguito da `/`.
-- **Bug.** Una correzione di un comportamento su main parte da main in un branch `fix-…` e torna su main. Poi si porta main dentro il branch di milestone aperto. Vedi [Bug](#bug-correggere-un-comportamento-su-main).
-- **Chi fa cosa.** L'agente crea i branch e propone i messaggi di commit e di merge. **Commit e merge li faccio io**; l'agente li esegue solo quando lo chiedo esplicitamente.
+- [README](README.md): perché questo workflow, i principi, dove stanno i file e il modello dei branch.
+- [SKILLS.md](SKILLS.md): tutte le skill e le regole, con installazione e crediti.
