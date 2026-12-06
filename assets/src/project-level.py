@@ -31,7 +31,7 @@ cols = [
                   "Glossario e decisioni (ADR)",
                   "Roadmap divisa in milestone",
                   "Prototipo, se serve"],
-         files=["ARCHITECTURE.md", "ROADMAP.md", "CONTEXT.md", "docs/adr/", "AGENTS.md completo"],
+         files=["ARCHITECTURE.md", "ROADMAP.md", "GLOSSARY.md", "docs/adr/", "AGENTS.md completo"],
          schema="skeleton"),
 ]
 

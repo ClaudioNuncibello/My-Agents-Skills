@@ -27,7 +27,7 @@ Il workflow ha due livelli:
 |---|---|---|---|
 | 1 | **Ideazione** (facoltativa) | il progetto come intenzione | `IDEA.md` |
 | 2 | **Setup** | il contenitore | repo, `AGENTS.md`/`CLAUDE.md` minimi, cartella `docs/` |
-| 3 | **Scheletro** | i componenti e la loro sequenza | `ARCHITECTURE.md`, `ROADMAP.md`, `CONTEXT.md`, ADR, `AGENTS.md` completo |
+| 3 | **Scheletro** | i componenti e la loro sequenza | `ARCHITECTURE.md`, `ROADMAP.md`, `GLOSSARY.md`, ADR, `AGENTS.md` completo |
 
 **1. Ideazione (facoltativa).** Prima si diverge: si esplorano problema, contesto, alternative esistenti, tecnologie e risorse che non si sa ancora di avere. Poi si converge su una direzione.
 `IDEA.md` è il cuore del progetto e contiene: problema, visione, cosa lo rende diverso, strumenti e scoperte, ipotesi da verificare, fuori ambito, domande aperte.
@@ -36,7 +36,7 @@ Il workflow ha due livelli:
 
 **3. Scheletro.** Due documenti separati, prodotti nello stesso passo:
 
-1. `ARCHITECTURE.md`: quali componenti esistono, che responsabilità hanno e come comunicano. Il glossario (`CONTEXT.md`) e gli ADR nascono qui, durante l'intervista sull'architettura.
+1. `ARCHITECTURE.md`: quali componenti esistono, che responsabilità hanno e come comunicano. Il glossario (`GLOSSARY.md`) e gli ADR nascono qui, durante l'intervista sull'architettura.
 2. `ROADMAP.md`: in che ordine si costruiscono i componenti, divisi in milestone. Si ricava dall'architettura, perché le dipendenze tra componenti decidono l'ordine.
 
 Facoltativo: un prototipo o walking skeleton, cioè il minimo codice che attraversa tutti i componenti o verifica le ipotesi più rischiose di `IDEA.md`. L'esito aggiorna `ARCHITECTURE.md`.
@@ -87,7 +87,7 @@ Se un task non sta in una sessione, è un errore di Plan: si torna a Plan e lo s
 **8. Learn.** Si rileggono `DECISIONS.md` e le correzioni ricevute:
 
 - le lezioni vanno in uno di due posti. Il criterio: *varrebbe anche in un altro progetto?*
-  - **No, riguardano solo questo progetto** → documenti del progetto (`AGENTS.md`, `CONTEXT.md`, ADR);
+  - **No, riguardano solo questo progetto** → documenti del progetto (`AGENTS.md`, `GLOSSARY.md`, ADR);
   - **Sì, riguardano il mio modo di lavorare** → regole o skill di questo toolkit;
 - la milestone viene segnata come chiusa in `ROADMAP.md`;
 - se la realtà ha smentito i documenti di progetto, si aggiornano `ARCHITECTURE.md` o `IDEA.md`, oppure si riapre Scheletro.
@@ -115,7 +115,7 @@ Ogni livello ha un orizzonte di vita diverso:
 | Documento | Orizzonte | Quanto spesso cambia |
 |---|---|---|
 | `IDEA.md` | tutta la vita del progetto | raramente, solo se cambia la direzione |
-| `ARCHITECTURE.md`, `CONTEXT.md`, ADR | tutta la vita del progetto | quando un ciclo smentisce il disegno |
+| `ARCHITECTURE.md`, `GLOSSARY.md`, ADR | tutta la vita del progetto | quando un ciclo smentisce il disegno |
 | `ROADMAP.md` | tutta la vita del progetto | a ogni ciclo |
 | `REQUIREMENTS.md`, `PLAN.md`, `DECISIONS.md` | una milestone | durante il ciclo, poi restano come archivio |
 | `SELF-REVIEW.md` | una milestone | scritto una volta, a fine ciclo |
@@ -150,7 +150,7 @@ Non fanno parte della sequenza delle fasi: si usano solo quando servono.
 2. **Diagnosi.** Si cerca la causa con ipotesi e verifiche, senza modificare il codice a tentativi. *Gate:* si corregge solo dopo che approvo la causa trovata.
 3. **Fix.** Branch `fix-nome` da main. Prima si scrive un test che riproduce il bug e fallisce, poi la correzione minima che lo fa passare.
 4. **Review e merge.** Review del branch, poi merge su main. Se c'è una milestone aperta, si porta main dentro il suo branch.
-5. **Lezione.** Learn in piccolo: se la causa rivela un problema di progetto, si aggiornano `ARCHITECTURE.md`, `CONTEXT.md` o gli ADR; se rivela un errore nel modo di lavorare, si aggiorna il toolkit.
+5. **Lezione.** Learn in piccolo: se la causa rivela un problema di progetto, si aggiornano `ARCHITECTURE.md`, `GLOSSARY.md` o gli ADR; se rivela un errore nel modo di lavorare, si aggiorna il toolkit.
 
 **Se il fix è grande** (richiede un nuovo disegno o più di una sessione): non è più un bug ma una milestone. Si aggiunge a `ROADMAP.md` e si passa per il ciclo.
 
@@ -197,7 +197,7 @@ Non fanno parte della sequenza delle fasi: si usano solo quando servono.
 ```
 AGENTS.md, CLAUDE.md        radice: l'agente li carica da qui
 .claude/skills/             skill del progetto (collegamento simbolico se serve)
-CONTEXT.md                  radice: glossario del dominio
+GLOSSARY.md                  radice: glossario del dominio
 docs/
   ideation/                 IDEA.md + appunti dell'esplorazione
   skeleton/                 ARCHITECTURE.md, ROADMAP.md + esiti dei prototipi

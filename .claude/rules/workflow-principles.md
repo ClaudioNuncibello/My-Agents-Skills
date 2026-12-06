@@ -14,7 +14,7 @@ description: The four principles of my workflow. They hold in every phase and ev
    corrections have stopped, list the lessons once and propose for each:
    - **where**: would it hold in another project? Yes → my toolkit, the repo this rule's symlink
      points to (`readlink ~/.claude/rules/my-workflow`). No → this project's `AGENTS.md`,
-     `CONTEXT.md` or an ADR.
+     `GLOSSARY.md` or an ADR.
    - **what**, the lightest that works: an automatic check (lint, test, hook) for a mechanical
      lesson, a rule for a standing constraint, a skill for a recurring procedure.
 

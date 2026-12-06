@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" width="1000" height="550" role="img" aria-labelledby="title desc">
 <title id="title">Il livello progetto: Ideazione, Setup, Scheletro</title>
-<desc id="desc">Ideazione: Cosa voglio costruire, e perché? Esploro problema, contesto, alternative; Cerco strumenti che non conosco; Scelgo una direzione. Produce IDEA.md, appunti di esplorazione. Setup: Dove vivrà il progetto? Creo la repo; AGENTS.md e CLAUDE.md minimi; docs/ pronta per le fasi. Produce AGENTS.md, CLAUDE.md, docs/. Scheletro: Di quali parti è fatto, e in che ordine le costruisco? Intervista sull'architettura; Glossario e decisioni (ADR); Roadmap divisa in milestone; Prototipo, se serve. Produce ARCHITECTURE.md, ROADMAP.md, CONTEXT.md, docs/adr/, AGENTS.md completo.</desc>
+<desc id="desc">Ideazione: Cosa voglio costruire, e perché? Esploro problema, contesto, alternative; Cerco strumenti che non conosco; Scelgo una direzione. Produce IDEA.md, appunti di esplorazione. Setup: Dove vivrà il progetto? Creo la repo; AGENTS.md e CLAUDE.md minimi; docs/ pronta per le fasi. Produce AGENTS.md, CLAUDE.md, docs/. Scheletro: Di quali parti è fatto, e in che ordine le costruisco? Intervista sull'architettura; Glossario e decisioni (ADR); Roadmap divisa in milestone; Prototipo, se serve. Produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/, AGENTS.md completo.</desc>
 <style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .card{fill:#f6f8fa;stroke:#d0d7de}
@@ -117,10 +117,10 @@
 <text x="708.0" y="437.5" class="t mono" font-size="11.5">ARCHITECTURE.md</text>
 <rect x="832.2" y="420.0" width="93.5" height="26" rx="7" class="p" stroke-width="1.2"/>
 <text x="844.2" y="437.5" class="t mono" font-size="11.5">ROADMAP.md</text>
-<rect x="696.0" y="454.0" width="93.5" height="26" rx="7" class="p" stroke-width="1.2"/>
-<text x="708.0" y="471.5" class="t mono" font-size="11.5">CONTEXT.md</text>
-<rect x="797.5" y="454.0" width="86.6" height="26" rx="7" class="p" stroke-width="1.2"/>
-<text x="809.5" y="471.5" class="t mono" font-size="11.5">docs/adr/</text>
+<rect x="696.0" y="454.0" width="100.5" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="708.0" y="471.5" class="t mono" font-size="11.5">GLOSSARY.md</text>
+<rect x="804.5" y="454.0" width="86.6" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="816.5" y="471.5" class="t mono" font-size="11.5">docs/adr/</text>
 <rect x="696.0" y="488.0" width="149.1" height="26" rx="7" class="p" stroke-width="1.2"/>
 <text x="708.0" y="505.5" class="t mono" font-size="11.5">AGENTS.md completo</text>
 <path d="M329.0 68 H346.0" class="pl" stroke-width="1.8" marker-end="url(#ah)"/>

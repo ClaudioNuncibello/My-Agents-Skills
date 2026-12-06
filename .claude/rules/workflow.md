@@ -12,7 +12,7 @@ Document names are English and uppercase; their content is Italian (see use-my-m
    tools discovered, hypotheses to verify, out of scope, open questions. Diverge first, then converge.
 2. **Setup** → repo, minimal `AGENTS.md` and `CLAUDE.md`, empty `docs/`.
 3. **Skeleton** → `docs/skeleton/ARCHITECTURE.md` (components, responsibilities, how they talk),
-   `docs/skeleton/ROADMAP.md` (milestones in build order), `CONTEXT.md` (glossary) and `docs/adr/`.
+   `docs/skeleton/ROADMAP.md` (milestones in build order), `GLOSSARY.md` (glossary) and `docs/adr/`.
    Optional prototype for the riskiest hypotheses of `IDEA.md`. Then complete `AGENTS.md` with
    stack and commands.
 
@@ -30,7 +30,7 @@ Document names are English and uppercase; their content is Italian (see use-my-m
 7. **Consolidate** → fresh-eyes review of the milestone branch against main → `SELF-REVIEW.md`;
    then draft the merge message: what was delivered, how to verify it, what is left open.
 8. **Learn** → close the milestone in `ROADMAP.md`; update `IDEA.md`, `ARCHITECTURE.md`,
-   `CONTEXT.md` or the ADRs where the work contradicted them; route lessons per the principles.
+   `GLOSSARY.md` or the ADRs where the work contradicted them; route lessons per the principles.
    Then the merge to main closes the cycle.
 
 Requirement or plan? If the text would change with a different technology, it is plan.

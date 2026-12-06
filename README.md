@@ -51,7 +51,7 @@ Il primo e il secondo principio si sostengono a vicenda: siccome ogni passaggio 
 Si percorre una volta sola, all'inizio. Costruisce i documenti che descrivono il progetto intero e che il ciclo userà come bussola.
 
 <p align="center">
-  <img src="assets/project-level.svg" alt="Le tre fasi del livello progetto. 01 Ideazione, facoltativa: cosa voglio costruire e perché; si diverge esplorando problema, contesto, alternative e strumenti, poi si converge su una direzione; produce IDEA.md e gli appunti di esplorazione. 02 Setup: dove vivrà il progetto; si crea la repo con AGENTS.md e CLAUDE.md minimi e la cartella docs/. 03 Scheletro: di quali parti è fatto e in che ordine costruirle; con un'intervista sull'architettura nascono glossario, decisioni e roadmap a milestone, più un prototipo se serve; produce ARCHITECTURE.md, ROADMAP.md, CONTEXT.md, docs/adr/ e AGENTS.md completo." width="100%">
+  <img src="assets/project-level.svg" alt="Le tre fasi del livello progetto. 01 Ideazione, facoltativa: cosa voglio costruire e perché; si diverge esplorando problema, contesto, alternative e strumenti, poi si converge su una direzione; produce IDEA.md e gli appunti di esplorazione. 02 Setup: dove vivrà il progetto; si crea la repo con AGENTS.md e CLAUDE.md minimi e la cartella docs/. 03 Scheletro: di quali parti è fatto e in che ordine costruirle; con un'intervista sull'architettura nascono glossario, decisioni e roadmap a milestone, più un prototipo se serve; produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/ e AGENTS.md completo." width="100%">
 </p>
 
 - **Ideazione** è l'unica fase *divergente* del workflow: prima allarga il campo, poi lo restringe. Il risultato, `IDEA.md`, è il cuore del progetto: problema, visione, cosa lo rende diverso, ipotesi da verificare, cosa resta fuori. Se l'idea è già chiara, la si può saltare.
@@ -81,7 +81,7 @@ Alcune regole che tengono il ciclo sotto controllo:
 - **Il task è l'ultimo livello scritto.** Act non crea sotto-task. Se un task non sta in una sessione, si torna a Plan e lo si divide.
 - **Milestone troppo grande?** Se i requisiti descrivono più comportamenti consegnabili separatamente, o servono più di ~5 task, Refine la divide in milestone più piccole. Ognuna deve consegnare qualcosa di osservabile.
 - **Le deviazioni si scrivono.** Ogni scelta presa in Act diversa dal piano finisce in `DECISIONS.md`.
-- **Learn ha due destinazioni.** Se la lezione vale solo per questo progetto, va in `AGENTS.md`, `CONTEXT.md` o negli ADR. Se vale anche per altri progetti, diventa una regola o una skill di questo toolkit.
+- **Learn ha due destinazioni.** Se la lezione vale solo per questo progetto, va in `AGENTS.md`, `GLOSSARY.md` o negli ADR. Se vale anche per altri progetti, diventa una regola o una skill di questo toolkit.
 
 ## Procedure fuori ciclo
 
@@ -101,10 +101,10 @@ Non fanno parte della sequenza delle fasi: si usano solo quando servono, in qual
 Ogni documento ha un posto fisso, così sia io sia l'agente sappiamo dove cercarlo.
 
 <p align="center">
-  <img src="assets/files.svg" alt="La disposizione dei file in un progetto. Il colore dice chi scrive il file: livello progetto, ciclo o fuori ciclo. L'etichetta dice quanto vive: vivo se Learn lo tiene aggiornato, archivio se non cambia più, temporaneo se si cancella. Nella radice AGENTS.md, CLAUDE.md e CONTEXT.md, vivi. In .claude/skills/nome/ SKILL.md, vivo. In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con una decisione per file, tutti vivi; milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d'archivio. HANDOFF.md, temporaneo, sta nella cartella della fase in corso." width="100%">
+  <img src="assets/files.svg" alt="La disposizione dei file in un progetto. Il colore dice chi scrive il file: livello progetto, ciclo o fuori ciclo. L'etichetta dice quanto vive: vivo se Learn lo tiene aggiornato, archivio se non cambia più, temporaneo se si cancella. Nella radice AGENTS.md, CLAUDE.md e GLOSSARY.md, vivi. In .claude/skills/nome/ SKILL.md, vivo. In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con una decisione per file, tutti vivi; milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d'archivio. HANDOFF.md, temporaneo, sta nella cartella della fase in corso." width="100%">
 </p>
 
-- **Nella radice** restano solo i file che l'agente deve trovare da solo: `AGENTS.md`, `CLAUDE.md`, `CONTEXT.md` e le skill del progetto. Tutto il resto sta in `docs/`.
+- **Nella radice** restano solo i file che l'agente deve trovare da solo: `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md` e le skill del progetto. Tutto il resto sta in `docs/`.
 - **Una cartella per unità di lavoro:** una per fase del livello progetto, una per milestone, una per bug, una per review. Ogni cartella raccoglie anche i file di contorno di quel lavoro.
 - **Vivi e d'archivio.** I documenti vivi descrivono il progetto com'è oggi, e li tiene aggiornati Learn. Quelli d'archivio servono a passare il lavoro da una sessione all'altra, poi restano a raccontare com'è andata ogni milestone.
 
