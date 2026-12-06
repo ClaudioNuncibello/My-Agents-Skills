@@ -8,7 +8,7 @@ Il perché del workflow, i principi e il modello dei branch sono nel [README](RE
 
 Ideazione, Setup e Scheletro si fanno una volta sola, all'inizio del progetto. Da Refine a Learn è il ciclo, che si ripete per ogni milestone della roadmap.
 
-Ogni passo parte in una sessione nuova e riceve un file, non la chat. Prima di passare al passo successivo approvo il file.
+Ogni passo parte in una sessione nuova e riceve un file, non la chat. Prima di passare al passo successivo approvo il file e lo committo: su `main` nel livello progetto, sul branch di milestone nel ciclo. La sessione propone il messaggio di commit, il commit lo faccio io.
 
 Gli esempi seguono un progetto immaginario, un lettore di feed RSS, e la sua prima milestone `m01-fetch-dedupe`: scaricare i feed ed eliminare gli articoli duplicati.
 
@@ -84,7 +84,7 @@ Nessuna skill: un prompt nella stessa sessione dell'intervista, perché le decis
 
 - **Prende:** `IDEA.md`, `GLOSSARY.md`, gli ADR e le decisioni dell'intervista.
 - **Comando:** "scrivi `docs/skeleton/ARCHITECTURE.md` con componenti, responsabilità e come comunicano, e `docs/skeleton/ROADMAP.md` con le milestone in ordine di costruzione"
-- **Restituisce:** `docs/skeleton/ARCHITECTURE.md` e `docs/skeleton/ROADMAP.md`.
+- **Restituisce:** `docs/skeleton/ARCHITECTURE.md` e `docs/skeleton/ROADMAP.md`, da committare su `main` insieme a `GLOSSARY.md` e agli ADR: Refine crea il branch di milestone partendo da lì.
 
 ### prototype
 
@@ -114,7 +114,7 @@ Trasforma una milestone di `ROADMAP.md` nei suoi requisiti: cosa deve essere ver
 
 - **Prende:** `docs/skeleton/ROADMAP.md`; come contesto `IDEA.md`, `ARCHITECTURE.md`, `GLOSSARY.md`, gli ADR e i requisiti delle milestone precedenti.
 - **Comando:** `/refine-milestone` (senza argomento prende la prima milestone aperta)
-- **Restituisce:** `docs/milestones/01-fetch-dedupe/REQUIREMENTS.md` sul branch `m01-fetch-dedupe`, e il comando per il passo successivo.
+- **Restituisce:** `docs/milestones/01-fetch-dedupe/REQUIREMENTS.md` sul branch `m01-fetch-dedupe`, la proposta del messaggio di commit e il comando per il passo successivo.
 
 [Leggi lo SKILL.md →](.claude/skills/refine-milestone/SKILL.md)
 
@@ -126,7 +126,7 @@ Decide il come: le scelte tecniche che i requisiti lasciano aperte, verificate s
 
 - **Prende:** `docs/milestones/01-fetch-dedupe/REQUIREMENTS.md`, più `ARCHITECTURE.md`, `GLOSSARY.md`, gli ADR e il codice.
 - **Comando:** `/create-implementation-plan docs/milestones/01-fetch-dedupe/REQUIREMENTS.md`
-- **Restituisce:** `docs/milestones/01-fetch-dedupe/PLAN.md`, un piano a step che una sessione nuova può eseguire, e il comando per il passo successivo.
+- **Restituisce:** `docs/milestones/01-fetch-dedupe/PLAN.md`, un piano a step che una sessione nuova può eseguire, la proposta del messaggio di commit e il comando per il passo successivo.
 
 [Leggi lo SKILL.md →](.claude/skills/create-implementation-plan/SKILL.md)
 
@@ -136,7 +136,7 @@ Raggruppa gli step del piano in task piccoli. Ogni task lascia il progetto funzi
 
 - **Prende:** `PLAN.md`.
 - **Comando:** `/split-plan-tasks docs/milestones/01-fetch-dedupe/PLAN.md`
-- **Restituisce:** una sezione `## Tasks` in fondo a `PLAN.md`; per ogni task, il controllo di completamento e l'oggetto del commit. Poi il comando per Act.
+- **Restituisce:** una sezione `## Tasks` in fondo a `PLAN.md`; per ogni task, il controllo di completamento e l'oggetto del commit. Poi la proposta del messaggio di commit, perché `execute-plan-tasks` si ferma se trova modifiche non committate, e il comando per Act.
 
 [Leggi lo SKILL.md →](.claude/skills/split-plan-tasks/SKILL.md)
 

@@ -3,7 +3,7 @@ name: create-implementation-plan
 description: Turn a milestone's REQUIREMENTS.md into a structured implementation PLAN.md a fresh session can execute. Planning only — decides the "how", not the "what". Invoke manually only.
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
   adapted-from: "create-implementation-plan 1.26 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -189,7 +189,8 @@ something is a decision or a mechanical detail, put it in.
 - Create no branch; never commit.
 
 When done, state that the plan file is ready, by its **project-relative path** (relative to the
-working directory, never absolute), and ask the user to approve it before it is split into tasks.
+working directory, never absolute), propose a commit message in the repo's style for it, and ask
+the user to approve and commit it before it is split into tasks.
 Then, when `split-plan-tasks` is available (look in the agent's skills and plugin dirs, as
 manual-only skills are missing from the in-session list), hand off in a fenced block holding the
 bare prompt, under the label "Split it into tasks, for small reviewable increments:", after one

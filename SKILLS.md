@@ -138,7 +138,7 @@ Le licenze complete sono in [`licenses/`](licenses/).
 - `refine-milestone`, da [`refine-ticket`](https://github.com/eai-org/agent-toolkit/tree/main/skills/refine-ticket): adattata, parte da una milestone di `ROADMAP.md` invece che da un ticket.
 - [`self-improve`](https://github.com/eai-org/agent-toolkit/tree/main/skills/self-improve): invariata.
 - [`self-review`](https://github.com/eai-org/agent-toolkit/tree/main/skills/self-review): adattata, rivede il branch di milestone rispetto a `main` e scrive `SELF-REVIEW.md` nella cartella della milestone.
-- [`split-plan-tasks`](https://github.com/eai-org/agent-toolkit/tree/main/skills/split-plan-tasks): invariata.
+- [`split-plan-tasks`](https://github.com/eai-org/agent-toolkit/tree/main/skills/split-plan-tasks): adattata, propone il messaggio di commit dei task, che `execute-plan-tasks` richiede prima di partire.
 - Regole `no-ai-attribution`, `no-nonsense-comments`, `read-other-repos-governing-docs`, `self-contained-docs`: invariate.
 - Regola `git-workflow`: adattata da `git-read-only-by-default`.
 - Regola `use-my-mothertongue`: adattata dallo snippet in `docs/use-my-mothertongue-rule.md`.

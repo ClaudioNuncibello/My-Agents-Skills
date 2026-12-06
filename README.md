@@ -116,7 +116,7 @@ I branch seguono il ciclo: uno per milestone, uno piccolo per ogni task. Su main
   <img src="assets/git.svg" alt="I branch lungo una milestone. In Refine si crea da main il branch di milestone m01-fetch-dedupe. In Act ogni task ha un branch piccolo che parte dal branch di milestone dopo il task precedente; dopo la review il task diventa un solo commit sul branch di milestone (squash): t1, t2, t3. Un bug su main si corregge in un branch fix che parte da main e torna su main, poi main entra nel branch di milestone. In Consolidate si rivede il branch di milestone rispetto a main. A fine Learn il branch di milestone entra in main con un merge --no-ff. L'agente crea i branch e propone i messaggi; commit e merge li faccio io." width="100%">
 </p>
 
-- **Main resta stabile.** Contiene solo milestone complete, e `git log --merges` su main elenca le milestone consegnate.
+- **Main resta stabile.** Contiene solo milestone complete, più i documenti del livello progetto, e `git log --merges` su main elenca le milestone consegnate.
 - **Un task, un commit.** I task vanno in sequenza: ogni branch di task parte dal branch di milestone dopo lo squash del precedente. Una milestone di tre task diventa tre commit leggibili.
 - **I bug partono da main.** Il branch `fix-…` torna su main, poi main entra nel branch della milestone aperta.
 - **Nomi con il trattino:** `m01-t1-item-model`, non `m01/t1`. Git non ammette un branch che ha per prefisso il nome di un altro branch seguito da `/`.

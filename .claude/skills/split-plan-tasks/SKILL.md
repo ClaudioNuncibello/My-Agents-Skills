@@ -5,7 +5,8 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "0.8"
+  version: "1.0"
+  adapted-from: "split-plan-tasks 0.8 of https://github.com/eai-org/agent-toolkit"
 ---
 
 # Split plan into tasks
@@ -76,15 +77,16 @@ Done when every task from the approved breakdown is in the file.
 
 ## Close
 
-State the plan's project-relative path and the tally (tasks, groups). Then hand off as one fenced
-block holding the bare prompt, after one line saying to run it in a fresh session or after
-clearing this one (`/clear` is only the example):
+State the plan's project-relative path and the tally (tasks, groups), and propose a commit message
+in the repo's style for the task section: `/execute-plan-tasks` stops on uncommitted changes. Then
+hand off as one fenced block holding the bare prompt, after one line saying to run it in a fresh
+session or after clearing this one (`/clear` is only the example):
 
 ```
 /execute-plan-tasks <plan-path>
 ```
 
-Done when the path, the tally, and the prompt are printed.
+Done when the path, the tally, the commit message and the prompt are printed.
 
 ## Boundaries
 
