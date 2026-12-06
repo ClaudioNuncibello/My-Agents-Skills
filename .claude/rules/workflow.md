@@ -21,9 +21,9 @@ Document names are English and uppercase; their content is Italian (see use-my-m
 4. **Refine**, the what → `REQUIREMENTS.md`: observable behaviour, acceptance criteria, out of
    scope; nothing about technology. If the milestone holds behaviours deliverable on their own,
    or needs more than ~5 tasks, propose splitting it and update `ROADMAP.md` once approved.
-5. **Plan**, the how → `PLAN.md`: technical decisions and a task checklist. Each task fits one
-   session, has a done check and leaves the system working. A requirement that proves impossible
-   goes back to Refine; never change it silently.
+5. **Plan**, the how → `PLAN.md`: technical decisions, steps, and a task checklist grouping them.
+   Each task fits one session, has a done check and leaves the system working. A requirement that
+   proves impossible goes back to Refine; never change it silently.
 6. **Act** → one task per session: implement, run the done check and project checks, tick the task
    in `PLAN.md`, log every deviation from the plan in `DECISIONS.md`, stop for review. Never split
    a task inside Act: a task too big goes back to Plan.

@@ -1,28 +1,29 @@
 ---
 name: execute-plan-tasks
-description: Execute one task of a plan's task breakdown, then stop for review.
+description: Execute one task of a milestone's PLAN.md on its own task branch, then stop for review.
 disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "0.9"
+  version: "1.0"
+  adapted-from: "execute-plan-tasks 0.9 of https://github.com/eai-org/agent-toolkit"
 ---
 
 # Execute plan tasks
 
-One task per run — implement it, verify it, tick it, stop. The review between tasks is the point;
-never carry on into the next.
+The **Act** phase. One task per run — implement it, verify it, tick it, stop. The review between
+tasks is the point; never carry on into the next.
 
-Invocation: `/execute-plan-tasks <plan-path> [task-id]`
+Invocation: `/execute-plan-tasks <plan-path> [task-id]`, `<plan-path>` being
+`docs/milestones/NN-<slug>/PLAN.md`.
 
 ## Pick the task
 
 Read the plan whole — summary, conventions and overrides, the steps the task cites, acceptance
-criteria — then its `## Tasks` section, and the decisions log beside it when it exists
-(`<id>-<slug>.DECISIONS.md`, `<id>-<slug>` being the plan filename without `.PLAN.md`): a logged
-deviation outranks the plan text it deviates from. Ambiguous or missing plan path → ask. Several
-task sections → ask which one this run works from. No task section → stop and point at
-`/split-plan-tasks`.
+criteria — then its `## Tasks` section, and the decisions log `DECISIONS.md` beside it when it
+exists: a logged deviation outranks the plan text it deviates from. Ambiguous or missing plan path
+→ ask. Several task sections → ask which one this run works from. No task section → stop and
+point at `/split-plan-tasks`.
 
 `task-id` given → that task; none → the first unticked one in order. A range or a whole group → run
 its first task only, saying the rest need their own runs; a task already ticked → say so and ask
@@ -31,6 +32,16 @@ whether to redo it. Its dependencies — earlier tasks in its group, plus every 
 
 Done when the chosen task, its steps, its acceptance criteria, its dependency state and any logged
 deviation that touches it are stated.
+
+## Branch
+
+Read the plan on the milestone branch `mNN-<slug>`: a task enters it as one squash commit, so a
+dependency unticked there has not entered it yet → name it and ask. Uncommitted changes in the
+working tree → ask first. Then create the task branch `mNN-t<task-id>-<slug>` from the milestone
+branch (`<slug>` kebab-case from the task's title, e.g. `m01-t1.2-item-model`); a redo whose
+branch exists → switch to it.
+
+Done when the session is on the task branch.
 
 ## Execute
 
@@ -97,38 +108,35 @@ remaining failure is reported as predating the task or outside its scope, never 
 check handed to the user never holds the task's tick back, while a manual-only AC
 stays unticked even when its tasks are ticked; both are listed as pending the user's check. Then
 print the files touched, any deviation logged, any fail-first test's failure seen in one line, and
-the task's *Commit* subject (absent → propose one in the repo's style) to commit once the change is
-reviewed. Finally hand off the next unticked task as its own fenced block under the label "Next
-task:", holding the bare prompt:
+the task's *Commit* subject (absent → propose one in the repo's style) for its squash into the
+milestone branch once reviewed. Finally hand off the next unticked task as its own fenced block
+under the label "Next task:", holding the bare prompt:
 
 ```
 /execute-plan-tasks <plan-path> <next-task-id>
 ```
 
-When the finished task completes its group, say so first: the group is one PR, so its tasks get
-committed and reviewed before the next group starts. With `/self-review` available (look in the
-agent's skills and plugin dirs, as manual-only skills are missing from the in-session list), add
-ahead of the next-task block a block labelled "Review the group first:", also when the no-task-left
-line replaces the next-task block:
+When the finished task completes its group, say so first. When no task is left, say in place of
+the next-task block that the plan is done, or, while an AC is pending the user's check, that its
+tasks are done and acceptance is pending; then, with `/self-review` available (look in the
+agent's skills and plugin dirs, as manual-only skills are missing from the in-session list), add a
+block labelled "Consolidate the milestone, once every task is squashed into it:":
 
 ```
 /self-review
 ```
 
-When no task is left, say in place of the next-task block that the plan is done, or, while an
-AC is pending the user's check, that its tasks are done and acceptance is pending.
-
 One line before the blocks says to run one in a fresh session or after clearing this one (`/clear`
 is only the example).
 
 Done when the touched files, any fail-first test's failure seen, the commit subject, the checks
-pending the user, the `/self-review` block when a group completed and it is available, either the
-next-task block or the no-task-left line, and the line before any block are printed.
+pending the user, either the next-task block or the no-task-left line, the `/self-review` block
+when no task is left and it is available, and the line before any block are printed.
 
 ## Stop to re-plan
 
 Reached only from the stop in Execute or Verify, in place of Close: no checkbox changes — a redone
-task stays ticked — and no *Commit* subject, "Next task:" or "Review the group first:" block is
+task stays ticked — and no *Commit* subject, "Next task:" or "Consolidate the milestone" block is
 printed. Write no file — the report lives in the session output only, with no plan edit and no
 decisions-log line; lines logged earlier in the run stay as they are.
 
@@ -140,39 +148,27 @@ Report, in order:
    each with whether it is worth keeping and a one-line why; one recording an approach that then
    failed is not, since a later run reads it as outranking the plan. Leave them all in place,
    never revert on your own.
-3. A recommendation to revisit the plan, as next-phase hand-off blocks in Close's form, the line
-   before them included, each printed only when its skill is available:
-   - "Re-plan from the requirements, when the task's approach has to change:", on the plan's
-     upstream (`<upstream-path>`): its name with `.PLAN` replaced by `.REQUIREMENTS` when that
-     exists, else with `.PLAN` removed when that exists. Printed → warn ahead of the blocks that
-     re-planning overwrites this plan file, `## Tasks` and ticks included, while its decisions log
-     keeps this plan's entries, which a later run would read as outranking the new plan — move
-     both aside first. No upstream found → no block; with the skill available, say instead to
-     re-plan with `create-implementation-plan` from the requirements document this plan was
-     written from.
+3. A recommendation to revisit the plan, as a next-phase hand-off block in Close's form, the line
+   before it included, printed only when `create-implementation-plan` is available and
+   `REQUIREMENTS.md` exists beside the plan, under the label "Re-plan from the requirements, when
+   the task's approach has to change:". Printed → warn ahead of it that re-planning can replace
+   this plan file, `## Tasks` and ticks included, while `DECISIONS.md` keeps this plan's entries,
+   which a later run would read as outranking the new plan — move both aside first.
 
-     ```
-     /create-implementation-plan <upstream-path>
-     ```
+   ```
+   /create-implementation-plan docs/milestones/NN-<slug>/REQUIREMENTS.md
+   ```
 
-   - "or harden the plan, so a fresh reviewer checks it against its ticket and the code:" —
-     starting "or" only after the re-plan block:
-
-     ```
-     /harden-artifact <plan-path>
-     ```
-
-   No block and no in-words re-plan line → recommend revisiting the plan in words.
+   No block → recommend revisiting the plan in words.
 4. Last, tell the user to pass what happened on to the session they start, and to discard the
    edits not worth keeping before starting it; a redone task → also that it stays ticked, so later
    runs take it as done until they untick it.
 
-Done when what happened, every edit with its keep verdict, the recommendation — the printed blocks
-with the line before them, the re-plan one warned, and each in-words line its case calls for — and
-the closing advice are printed.
+Done when what happened, every edit with its keep verdict, the recommendation — the block with
+the line before it and its warning, or the in-words line — and the closing advice are printed.
 
 ## Boundaries
 
-- Never commit, push, or open a PR.
+- Create only the task branch; never commit, push, or open a PR.
 - The plan file's only changes are those checkboxes; the decisions log is appended to, never
   rewritten.

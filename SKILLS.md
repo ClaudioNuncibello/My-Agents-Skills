@@ -34,7 +34,7 @@ Il nome `my-workflow` serve: la regola sui principi lo usa per trovare questa re
 | **Refine** | `refine-milestone` | Trasforma una milestone di `ROADMAP.md` in `REQUIREMENTS.md`: il *cosa*, verificato sul codice e sui documenti di progetto. Se la milestone è troppo grande, propone come dividerla. |
 | **Plan** | `create-implementation-plan` | Trasforma i requisiti in `PLAN.md`, un piano a step che una sessione nuova può eseguire. Decide il *come*, non il *cosa*. |
 | | `split-plan-tasks` | Raggruppa gli step del piano in task piccoli, ognuno revisionabile e committabile da solo, e li aggiunge a `PLAN.md`. |
-| **Act** | `execute-plan-tasks` | Esegue un solo task del piano, poi si ferma per la review. |
+| **Act** | `execute-plan-tasks` | Esegue un solo task del piano sul suo branch, poi si ferma per la review. |
 | **Consolidate** | `self-review` | Fa rivedere il branch della milestone a un revisore a contesto fresco, finché è pronto per il merge, e scrive `SELF-REVIEW.md`. |
 | **Learn** | `self-improve` | Trasforma una correzione ricevuta in una modifica alla skill, al documento o al controllo che la governa, oppure propone una skill nuova. |
 
@@ -110,7 +110,7 @@ Le licenze complete sono in [`licenses/`](licenses/).
 | [`compact-docs-writer`](https://github.com/eai-org/agent-toolkit/tree/main/skills/compact-docs-writer) | invariata |
 | [`compact-skill-creator`](https://github.com/eai-org/agent-toolkit/tree/main/skills/compact-skill-creator) | invariata |
 | [`create-implementation-plan`](https://github.com/eai-org/agent-toolkit/tree/main/skills/create-implementation-plan) | adattata: parte dal `REQUIREMENTS.md` di una milestone e scrive `PLAN.md` nella stessa cartella |
-| [`execute-plan-tasks`](https://github.com/eai-org/agent-toolkit/tree/main/skills/execute-plan-tasks) | invariata, da adattare |
+| [`execute-plan-tasks`](https://github.com/eai-org/agent-toolkit/tree/main/skills/execute-plan-tasks) | adattata: lavora su un branch per task e propone `/self-review` solo alla fine del piano |
 | [`explain-in-simple-language`](https://github.com/eai-org/agent-toolkit/tree/main/skills/explain-in-simple-language) | invariata |
 | [`fresh-eyes-review`](https://github.com/eai-org/agent-toolkit/tree/main/skills/fresh-eyes-review) | invariata |
 | `refine-milestone`, da [`refine-ticket`](https://github.com/eai-org/agent-toolkit/tree/main/skills/refine-ticket) | adattata: parte da una milestone di `ROADMAP.md` invece che da un ticket |

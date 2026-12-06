@@ -59,7 +59,8 @@ I file del ciclo vivono in `docs/milestones/NN-nome/`. Ogni milestone ha il suo 
 **Termini del ciclo:**
 
 - **Milestone**: un pezzo di `ROADMAP.md`. È l'unità di lavoro di Refine e Plan.
-- **Task**: una parte in cui Plan divide la milestone. È l'unità di lavoro di Act, ed è l'ultimo livello di scomposizione scritto in un documento.
+- **Task**: una parte in cui Plan divide la milestone, fatta di uno o più step. È l'unità di lavoro di Act: lascia il sistema funzionante e diventa un commit.
+- **Step**: una singola modifica descritta in `PLAN.md` (cosa, dove, come). È l'ultimo livello di scomposizione scritto in un documento. Act esegue gli step di un task insieme, mai uno alla volta.
 
 **4. Refine: il *cosa*.** Si sceglie la prossima milestone da `ROADMAP.md`, si crea il suo branch da main e si descrive cosa deve essere vero quando è finita: comportamenti osservabili, criteri di accettazione, cosa resta fuori. Non si dice nulla su come costruirla. Si leggono `IDEA.md` e `ARCHITECTURE.md` come contesto. Le domande riguardano il comportamento ("se un feed è irraggiungibile, cosa succede?").
 
@@ -69,13 +70,15 @@ I file del ciclo vivono in `docs/milestones/NN-nome/`. Ogni milestone ha il suo 
 
 **5. Plan: il *come*.** Si prendono le decisioni tecniche che i requisiti lasciano aperte (librerie, dove stanno i dati, file toccati) e si divide la milestone in task. Ogni task sta in una sessione, ha un controllo di completamento e lascia il sistema funzionante. Le domande sono tecniche ("JSON o SQLite?"). Se un requisito si rivela impossibile o troppo costoso, si torna a Refine; non lo si cambia in silenzio dentro il piano.
 
+Plan ha due passaggi: prima il piano a step (`create-implementation-plan`), poi gli step si raggruppano in task piccoli (`split-plan-tasks`), aggiunti in fondo a `PLAN.md`. I task possono essere riuniti in gruppi: sono solo un segnale di avanzamento.
+
 > **Test per distinguere Refine da Plan:** se cambiassi tecnologia, il testo cambierebbe?
 > No → è un requisito (Refine). Sì → è piano (Plan).
 
 **6. Act: l'esecuzione.** Act non scompone ulteriormente: esegue un task di `PLAN.md` così com'è. Una sessione per task:
 
-1. si crea il branch del task dal branch di milestone; si leggono il task, `REQUIREMENTS.md` e il codice coinvolto;
-2. si lavora a piccoli passi (per esempio test → codice → test verde); i passi sono il ritmo di lavoro, non documenti;
+1. si crea il branch del task dal branch di milestone; si leggono `PLAN.md`, che basta da solo, e il codice coinvolto;
+2. si implementano gli step del task a piccoli incrementi (per esempio test → codice → test verde);
 3. si eseguono il controllo di completamento del task e i controlli del progetto;
 4. si spunta il task in `PLAN.md` e ogni deviazione dal piano va in `DECISIONS.md`;
 5. ci si ferma per la review del branch del task; dopo l'approvazione il task entra nel branch di milestone (squash).
@@ -96,14 +99,14 @@ Learn lavora ancora sul branch di milestone. **Il merge su main chiude il ciclo*
 
 ### Come cambia la granularità del dato
 
-Lungo il workflow il dato si scompone scendendo verso il codice, poi si ricompone risalendo verso i documenti di progetto. Il task è l'ultimo livello scritto in un documento: sotto ci sono solo le modifiche al codice.
+Lungo il workflow il dato si scompone scendendo verso il codice, poi si ricompone risalendo verso i documenti di progetto. Lo step è l'ultimo livello scritto in un documento: sotto ci sono solo le modifiche al codice.
 
 ```
 IDEA.md            il progetto            perché, per chi            ─┐
 ARCHITECTURE.md    i componenti           di quali parti è fatto      │ scomposizione
 ROADMAP.md         le milestone           in che ordine               │
 REQUIREMENTS.md    i comportamenti        cosa deve fare la milestone │
-PLAN.md            i task                 come, in che passi          │
+PLAN.md            step e task            come, in che passi          │
 codice + test      le singole modifiche   il dettaglio massimo       ─┘
 SELF-REVIEW.md     il changeset           è corretto?                ─┐
 merge su main      la milestone           cosa è stato consegnato     │ ricomposizione

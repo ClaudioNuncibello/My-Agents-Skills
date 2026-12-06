@@ -78,7 +78,7 @@ Si ripete per ogni milestone della roadmap. Ogni giro porta una milestone dall'i
 
 Alcune regole che tengono il ciclo sotto controllo:
 
-- **Il task è l'ultimo livello scritto.** Act non crea sotto-task. Se un task non sta in una sessione, si torna a Plan e lo si divide.
+- **Il task è l'unità di Act.** Plan scrive gli step e li raggruppa in task; Act esegue un task intero e non crea sotto-task. Se un task non sta in una sessione, si torna a Plan e lo si divide.
 - **Milestone troppo grande?** Se i requisiti descrivono più comportamenti consegnabili separatamente, o servono più di ~5 task, Refine la divide in milestone più piccole. Ognuna deve consegnare qualcosa di osservabile.
 - **Le deviazioni si scrivono.** Ogni scelta presa in Act diversa dal piano finisce in `DECISIONS.md`.
 - **Learn ha due destinazioni.** Se la lezione vale solo per questo progetto, va in `AGENTS.md`, `GLOSSARY.md` o negli ADR. Se vale anche per altri progetti, diventa una regola o una skill di questo toolkit.
