@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 568" width="1000" height="568" role="img" aria-labelledby="title desc">
 <title id="title">Dove stanno i file</title>
-<desc id="desc">Il colore dice chi scrive il file: livello progetto, ciclo o procedure fuori ciclo. L'etichetta dice quanto vive: vivo se Learn lo tiene aggiornato, archivio se resta com'era a fine lavoro, temporaneo se si cancella a fine fase. Nella radice: AGENTS.md, CLAUDE.md e GLOSSARY.md, vivi. In .claude/skills/nome/: SKILL.md, vivo. In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con un file per decisione, tutti vivi; milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, d'archivio; bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d'archivio. HANDOFF.md è temporaneo e sta nella cartella della fase in corso.</desc>
+<desc id="desc">Il colore dice chi scrive il file: livello progetto, ciclo o procedure fuori ciclo. L'etichetta dice quanto vive: vivo se Learn lo tiene aggiornato, archivio se resta com'era a fine lavoro, temporaneo se si cancella a fine fase. Nella radice: AGENTS.md e GLOSSARY.md, vivi. In .claude/skills/nome/: SKILL.md, vivo. In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con un file per decisione, tutti vivi; milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, d'archivio; bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d'archivio. HANDOFF.md è temporaneo e sta nella cartella della fase in corso.</desc>
 <style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .tree{stroke:#afb8c1;fill:none}
@@ -45,11 +45,9 @@
 <path d="M118.0 148.0 H292" class="tree" stroke-width="1" stroke-dasharray="1 4"/>
 <rect x="300.0" y="135.0" width="84.6" height="26" rx="7" class="p" stroke-width="1.2"/>
 <text x="311.0" y="152.5" class="t mono" font-size="11.5">AGENTS.md</text>
-<rect x="392.6" y="135.0" width="84.6" height="26" rx="7" class="p" stroke-width="1.2"/>
-<text x="403.6" y="152.5" class="t mono" font-size="11.5">CLAUDE.md</text>
-<rect x="485.1" y="135.0" width="98.5" height="26" rx="7" class="p" stroke-width="1.2"/>
-<text x="496.1" y="152.5" class="t mono" font-size="11.5">GLOSSARY.md</text>
-<text x="597.6" y="152.5" class="m" font-size="12.5">l'agente li carica da qui</text>
+<rect x="392.6" y="135.0" width="98.5" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="403.6" y="152.5" class="t mono" font-size="11.5">GLOSSARY.md</text>
+<text x="505.0" y="152.5" class="m" font-size="12.5">l'agente li carica da qui</text>
 <rect x="860.0" y="136.0" width="100" height="24" rx="12" class="live" stroke-width="1.3"/>
 <text x="910.0" y="152.5" text-anchor="middle" class="t" font-size="12.5" font-weight="650">vivo</text>
 <path d="M46 188.0 H60" class="tree" stroke-width="1.4"/>

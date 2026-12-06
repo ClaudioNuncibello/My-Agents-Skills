@@ -22,9 +22,8 @@ cols = [
     dict(n="02", name="Setup", tag=None, dashed=False,
          q=["Dove vivrà il progetto?", ""],
          bullets=["Creo la repo",
-                  "AGENTS.md e CLAUDE.md minimi",
-                  "docs/ pronta per le fasi"],
-         files=["AGENTS.md", "CLAUDE.md", "docs/"], schema="tree"),
+                  "AGENTS.md minimo"],
+         files=["AGENTS.md"], schema="tree"),
     dict(n="03", name="Scheletro", tag=None, dashed=False,
          q=["Di quali parti è fatto,", "e in che ordine le costruisco?"],
          bullets=["Intervista sull'architettura",
@@ -85,7 +84,7 @@ def schema_diverge(x, y, w):
     a(f'<text x="{(mx+rx)/2}" y="{y+SH+2}" text-anchor="middle" class="m" font-size="12">converge</text>')
 
 def schema_tree(x, y, w):
-    lines = [("progetto/", ""), ("├─ AGENTS.md", "minimo"), ("├─ CLAUDE.md", "→ AGENTS.md"), ("└─ docs/", "vuota")]
+    lines = [("progetto/", ""), ("├─ .git/", "repo"), ("└─ AGENTS.md", "minimo")]
     bx, by, bw, bh = x + 8, y + 6, w - 16, SH - 14
     a(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="10" class="p" stroke-width="1.3"/>')
     for i, (l, note) in enumerate(lines):

@@ -7,8 +7,9 @@ description: The four principles of my workflow. They hold in every phase and ev
    document, not from chat history, so write it to be actionable with no prior context.
 2. **Human gate.** When a phase's document is ready, stop and ask for my approval. Do not start
    the next phase, or merge, without it.
-3. **Never guess.** Read the code and docs first. If doubt remains, ask: one question at a time,
-   each with your recommended answer.
+3. **Never guess.** Read the code and docs first; a claim about how an agent or tool behaves is
+   checked against its current official docs, never memory. If doubt remains, ask: one question
+   at a time, each with your recommended answer.
 4. **Mistakes become lessons.** When I correct, revert or override something a rule, skill or
    project doc governs, and the lesson generalizes, note it. Once the task is done and the
    corrections have stopped, list the lessons once and propose for each:

@@ -15,7 +15,7 @@ LABEL_W = 7.55           # larghezza media carattere mono 12.5px
 
 # profondità, cartella, file, livello (p, c, o), durata, nota
 rows = [
-    (0, "progetto/", ["AGENTS.md", "CLAUDE.md", "GLOSSARY.md"], "p", "vivo", "l'agente li carica da qui"),
+    (0, "progetto/", ["AGENTS.md", "GLOSSARY.md"], "p", "vivo", "l'agente li carica da qui"),
     (1, ".claude/skills/&lt;nome&gt;/", ["SKILL.md"], "o", "vivo", "skill del progetto"),
     (1, "docs/", [], None, None, None),
     (2, "ideation/", ["IDEA.md"], "p", "vivo", "+ appunti dell'esplorazione"),
@@ -40,7 +40,7 @@ a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" he
 a('<title id="title">Dove stanno i file</title>')
 a('<desc id="desc">Il colore dice chi scrive il file: livello progetto, ciclo o procedure fuori ciclo. '
   'L\'etichetta dice quanto vive: vivo se Learn lo tiene aggiornato, archivio se resta com\'era a fine lavoro, temporaneo se si cancella a fine fase. '
-  'Nella radice: AGENTS.md, CLAUDE.md e GLOSSARY.md, vivi. In .claude/skills/nome/: SKILL.md, vivo. '
+  'Nella radice: AGENTS.md e GLOSSARY.md, vivi. In .claude/skills/nome/: SKILL.md, vivo. '
   'In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con un file per decisione, tutti vivi; '
   'milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, d\'archivio; '
   'bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d\'archivio. '

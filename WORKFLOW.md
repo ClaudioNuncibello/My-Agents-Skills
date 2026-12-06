@@ -11,7 +11,7 @@ Valgono in ogni fase e in ogni situazione.
 
 1. **Ogni fase finisce con un file.** La fase successiva parte in una sessione nuova e legge quel file, non la cronologia della chat.
 2. **Gate umano.** Si passa alla fase successiva solo dopo l'approvazione esplicita del documento prodotto.
-3. **Mai tirare a indovinare.** Prima si legge il codice; se il dubbio resta, si chiede.
+3. **Mai tirare a indovinare.** Prima si legge il codice; come funziona un agente o uno strumento si verifica sulla sua documentazione ufficiale attuale, non a memoria. Se il dubbio resta, si chiede.
 4. **Gli errori diventano lezioni.** Quando correggo l'agente su qualcosa che un documento governa, la correzione finisce in una regola o in una skill.
 
 ## Fasi
@@ -26,13 +26,13 @@ Il workflow ha due livelli:
 | # | Fase | Unità di lavoro | Output |
 |---|---|---|---|
 | 1 | **Ideazione** (facoltativa) | il progetto come intenzione | `IDEA.md` |
-| 2 | **Setup** | il contenitore | repo, `AGENTS.md`/`CLAUDE.md` minimi, cartella `docs/` |
+| 2 | **Setup** | il contenitore | repo, `AGENTS.md` minimo |
 | 3 | **Scheletro** | i componenti e la loro sequenza | `ARCHITECTURE.md`, `ROADMAP.md`, `GLOSSARY.md`, ADR, `AGENTS.md` completo |
 
 **1. Ideazione (facoltativa).** Prima si diverge: si esplorano problema, contesto, alternative esistenti, tecnologie e risorse che non si sa ancora di avere. Poi si converge su una direzione.
 `IDEA.md` è il cuore del progetto e contiene: problema, visione, cosa lo rende diverso, strumenti e scoperte, ipotesi da verificare, fuori ambito, domande aperte.
 
-**2. Setup.** Prepara solo il contenitore: repo, `AGENTS.md`/`CLAUDE.md` minimi, cartella `docs/`. Il contenuto vero arriva nella fase successiva.
+**2. Setup.** Prepara solo il contenitore: repo e `AGENTS.md` minimo. Il contenuto vero arriva nella fase successiva. Nessuna cartella vuota: ogni fase crea la sua cartella in `docs/` quando scrive il primo documento.
 
 **3. Scheletro.** Due documenti separati, prodotti nello stesso passo:
 
@@ -198,7 +198,7 @@ Non fanno parte della sequenza delle fasi: si usano solo quando servono.
 ## Dove stanno i file
 
 ```
-AGENTS.md, CLAUDE.md        radice: l'agente li carica da qui
+AGENTS.md                   radice: l'agente lo carica da qui
 .claude/skills/             skill del progetto (collegamento simbolico se serve)
 GLOSSARY.md                  radice: glossario del dominio
 docs/

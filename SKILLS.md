@@ -26,17 +26,20 @@ Il nome `my-workflow` serve: la regola sui principi lo usa per trovare questa re
 
 | Fase | Skill | Cosa fa |
 |---|---|---|
-| **Ideazione** | `research` | Cerca su fonti primarie affidabili e salva quello che trova in un file Markdown. Serve ad allargare il campo: problema, alternative, strumenti. |
+| **Ideazione** | `brainstorm-idea` | Porta un'idea grezza fino a `IDEA.md`: prima apre almeno tre direzioni diverse, poi ne sceglie una con te. |
+| | `research` | Cerca su fonti primarie affidabili e salva quello che trova in un file Markdown. Serve ad allargare il campo: problema, alternative, strumenti. |
 | | `grill-me` | Un'intervista serrata che affina l'idea, una domanda alla volta. Serve a convergere su una direzione. |
-| **Setup** | — | Nessuna, per ora: vedi [Cosa manca](#cosa-manca). |
+| **Setup** | `setup-project` | Prepara il contenitore: la repo, se manca, e un `AGENTS.md` minimo. Segnala un `CLAUDE.md` che nasconderebbe `AGENTS.md`. |
 | **Scheletro** | `grill-with-docs` | Come `grill-me`, ma durante l'intervista sull'architettura scrive glossario e ADR. |
 | | `prototype` | Costruisce un prototipo usa e getta per verificare un'ipotesi rischiosa, di logica o di interfaccia. |
+| | `update-agents-md` | Riallinea `AGENTS.md` al codice: comandi verificati, documenti vivi, regole contraddette dal codice. |
 | **Refine** | `refine-milestone` | Trasforma una milestone di `ROADMAP.md` in `REQUIREMENTS.md`: il *cosa*, verificato sul codice e sui documenti di progetto. Se la milestone è troppo grande, propone come dividerla. |
 | **Plan** | `create-implementation-plan` | Trasforma i requisiti in `PLAN.md`, un piano a step che una sessione nuova può eseguire. Decide il *come*, non il *cosa*. |
 | | `split-plan-tasks` | Raggruppa gli step del piano in task piccoli, ognuno revisionabile e committabile da solo, e li aggiunge a `PLAN.md`. |
 | **Act** | `execute-plan-tasks` | Esegue un solo task del piano sul suo branch, poi si ferma per la review. |
 | **Consolidate** | `self-review` | Fa rivedere il branch della milestone a un revisore a contesto fresco, finché è pronto per il merge, e scrive `SELF-REVIEW.md`. |
 | **Learn** | `self-improve` | Trasforma una correzione ricevuta in una modifica alla skill, al documento o al controllo che la governa, oppure propone una skill nuova. |
+| | `update-agents-md` | Riallinea `AGENTS.md` al codice: comandi verificati, documenti vivi, regole contraddette dal codice. |
 
 ## Skill primitive
 
@@ -79,9 +82,7 @@ Le regole valgono sempre, senza bisogno di richiamarle. Stanno in `.claude/rules
 
 ## Cosa manca
 
-- **Una skill di brainstorming per l'Ideazione.** `research` e `grill-me` aiutano a esplorare e a convergere, ma nessuna skill guida la parte divergente: generare alternative prima di sceglierne una.
-- **Una skill di Setup** (`setup-project`). Setup si ripete uguale in ogni progetto: una piccola skill potrebbe creare la struttura di [Dove stanno i file](README.md#dove-stanno-i-file).
-- **Riallineare `handoff`**: oggi salva `docs/handoff.md`, il workflow vuole `HANDOFF.md` nella cartella della fase in corso.
+Niente, per ora.
 
 ## Fonti e crediti
 
@@ -97,7 +98,7 @@ Le licenze complete sono in [`licenses/`](licenses/).
 | [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) | invariata |
 | [`grill-with-docs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs) | invariata |
 | [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling) | invariata |
-| [`handoff`](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | adattata: salva il documento nella repo invece che in una cartella temporanea |
+| [`handoff`](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff) | adattata: salva `HANDOFF.md` nella cartella della fase in corso, con i campi che il workflow chiede |
 | [`prototype`](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype) | invariata |
 | [`research`](https://github.com/mattpocock/skills/tree/main/skills/engineering/research) | invariata |
 | [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd) | invariata |
@@ -126,4 +127,4 @@ Le licenze complete sono in [`licenses/`](licenses/).
 |---|---|
 | [`karpathy-guidelines`](https://github.com/multica-ai/andrej-karpathy-skills/tree/main/skills/karpathy-guidelines) | invariata |
 
-**Mie:** le regole `workflow` e `workflow-principles`, il workflow descritto in [WORKFLOW.md](WORKFLOW.md) e i grafici del [README](README.md).
+**Mie:** le skill `brainstorm-idea` (ispirata a [`brainstorming`](https://github.com/obra/superpowers/tree/main/skills/brainstorming) di [obra/superpowers](https://github.com/obra/superpowers), da cui non copia testo), `setup-project` e `update-agents-md`; le regole `workflow` e `workflow-principles`, il workflow descritto in [WORKFLOW.md](WORKFLOW.md) e i grafici del [README](README.md).

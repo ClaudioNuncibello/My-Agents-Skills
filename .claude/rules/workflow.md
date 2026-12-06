@@ -10,7 +10,8 @@ Document names are English and uppercase; their content is Italian (see use-my-m
 
 1. **Ideation** (optional) → `docs/ideation/IDEA.md`: problem, vision, what makes it different,
    tools discovered, hypotheses to verify, out of scope, open questions. Diverge first, then converge.
-2. **Setup** → repo, minimal `AGENTS.md` and `CLAUDE.md`, empty `docs/`.
+2. **Setup** → repo, minimal `AGENTS.md`; each phase creates its `docs/` folder with its first
+   document.
 3. **Skeleton** → `docs/skeleton/ARCHITECTURE.md` (components, responsibilities, how they talk),
    `docs/skeleton/ROADMAP.md` (milestones in build order), `GLOSSARY.md` (glossary) and `docs/adr/`.
    Optional prototype for the riskiest hypotheses of `IDEA.md`. Then complete `AGENTS.md` with

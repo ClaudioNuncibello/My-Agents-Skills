@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" width="1000" height="550" role="img" aria-labelledby="title desc">
 <title id="title">Il livello progetto: Ideazione, Setup, Scheletro</title>
-<desc id="desc">Ideazione: Cosa voglio costruire, e perché? Esploro problema, contesto, alternative; Cerco strumenti che non conosco; Scelgo una direzione. Produce IDEA.md, appunti di esplorazione. Setup: Dove vivrà il progetto? Creo la repo; AGENTS.md e CLAUDE.md minimi; docs/ pronta per le fasi. Produce AGENTS.md, CLAUDE.md, docs/. Scheletro: Di quali parti è fatto, e in che ordine le costruisco? Intervista sull'architettura; Glossario e decisioni (ADR); Roadmap divisa in milestone; Prototipo, se serve. Produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/, AGENTS.md completo.</desc>
+<desc id="desc">Ideazione: Cosa voglio costruire, e perché? Esploro problema, contesto, alternative; Cerco strumenti che non conosco; Scelgo una direzione. Produce IDEA.md, appunti di esplorazione. Setup: Dove vivrà il progetto? Creo la repo; AGENTS.md minimo. Produce AGENTS.md. Scheletro: Di quali parti è fatto, e in che ordine le costruisco? Intervista sull'architettura; Glossario e decisioni (ADR); Roadmap divisa in milestone; Prototipo, se serve. Produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/, AGENTS.md completo.</desc>
 <style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .card{fill:#f6f8fa;stroke:#d0d7de}
@@ -60,26 +60,18 @@
 <text x="370.0" y="102" class="m" font-size="14" font-style="italic">Dove vivrà il progetto?</text>
 <rect x="378.0" y="150" width="244.0" height="106" rx="10" class="p" stroke-width="1.3"/>
 <text x="394.0" y="178" class="t mono" font-size="12.5">progetto/</text>
-<text x="394.0" y="200" class="t mono" font-size="12.5">├─ AGENTS.md</text>
-<text x="608.0" y="200" text-anchor="end" class="m" font-size="11.5">minimo</text>
-<text x="394.0" y="222" class="t mono" font-size="12.5">├─ CLAUDE.md</text>
-<text x="608.0" y="222" text-anchor="end" class="m" font-size="11.5">→ AGENTS.md</text>
-<text x="394.0" y="244" class="t mono" font-size="12.5">└─ docs/</text>
-<text x="608.0" y="244" text-anchor="end" class="m" font-size="11.5">vuota</text>
+<text x="394.0" y="200" class="t mono" font-size="12.5">├─ .git/</text>
+<text x="608.0" y="200" text-anchor="end" class="m" font-size="11.5">repo</text>
+<text x="394.0" y="222" class="t mono" font-size="12.5">└─ AGENTS.md</text>
+<text x="608.0" y="222" text-anchor="end" class="m" font-size="11.5">minimo</text>
 <line x1="370.0" y1="274" x2="630.0" y2="274" class="sep" stroke-width="1"/>
 <circle cx="374.0" cy="293.5" r="2.6" class="pt"/>
 <text x="386.0" y="298" class="t" font-size="13.5">Creo la repo</text>
 <circle cx="374.0" cy="317.5" r="2.6" class="pt"/>
-<text x="386.0" y="322" class="t" font-size="13.5">AGENTS.md e CLAUDE.md minimi</text>
-<circle cx="374.0" cy="341.5" r="2.6" class="pt"/>
-<text x="386.0" y="346" class="t" font-size="13.5">docs/ pronta per le fasi</text>
+<text x="386.0" y="322" class="t" font-size="13.5">AGENTS.md minimo</text>
 <text x="370.0" y="408" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>
 <rect x="370.0" y="420.0" width="86.6" height="26" rx="7" class="p" stroke-width="1.2"/>
 <text x="382.0" y="437.5" class="t mono" font-size="11.5">AGENTS.md</text>
-<rect x="464.6" y="420.0" width="86.6" height="26" rx="7" class="p" stroke-width="1.2"/>
-<text x="476.6" y="437.5" class="t mono" font-size="11.5">CLAUDE.md</text>
-<rect x="559.1" y="420.0" width="58.8" height="26" rx="7" class="p" stroke-width="1.2"/>
-<text x="571.1" y="437.5" class="t mono" font-size="11.5">docs/</text>
 <rect x="676.0" y="16" width="300.0" height="518" rx="16" class="card" stroke-width="1.3"/>
 <text x="696.0" y="50" class="pt" font-size="12" font-weight="700" letter-spacing="1.5">03</text>
 <text x="696.0" y="74" class="t" font-size="19" font-weight="700">Scheletro</text>
