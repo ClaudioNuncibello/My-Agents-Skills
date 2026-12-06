@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
   adapted-from: "execute-plan-tasks 0.9 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -51,7 +51,7 @@ Done when the session is on the task branch.
 - **Never guess.** What the code settles, settle by reading it; what it doesn't goes to the user as
   one question carrying your recommendation, worded via `explain-in-simple-language` when
   available. Append each settled deviation from the plan, and its why, as one line to the
-  decisions log beside the plan (`<id>-<slug>.DECISIONS.md`), creating it if absent. Only a
+  decisions log `DECISIONS.md` beside the plan, creating it if absent. Only a
   deviation confined to the task's own steps and result (an equivalent call, a local adjustment, a
   corrected attempt departing from the plan text) takes this path; a shape-changing one goes to
   Stop to re-plan. Correcting your own implementation needs no question.
