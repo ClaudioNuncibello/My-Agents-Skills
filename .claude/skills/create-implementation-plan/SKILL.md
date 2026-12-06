@@ -1,19 +1,27 @@
 ---
 name: create-implementation-plan
-description: Turn a refined requirements document into a structured implementation PLAN.md a fresh session can execute. Planning only — decides the "how", not the "what". Invoke manually only.
+description: Turn a milestone's REQUIREMENTS.md into a structured implementation PLAN.md a fresh session can execute. Planning only — decides the "how", not the "what". Invoke manually only.
 license: MIT
 metadata:
-  version: "1.26"
+  version: "1.0"
+  adapted-from: "create-implementation-plan 1.26 of https://github.com/eai-org/agent-toolkit"
 ---
 
 # Create Implementation Plan
 
-**Planning only** — no code changes, no implementing. You produce one document: an implementation
-plan that is the contract for a later execution session.
+The **Plan** phase, **planning only** — no code changes, no implementing. You produce one
+document: an implementation plan that is the contract for a later execution session.
 
-This is the **"how", not the "what"**. The "what" was settled in an earlier refinement step and
-lives in the requirements document you're given; do not redefine scope. But you **must flag** any
-gap, ambiguity, or inconsistency you find in the requirements — surface it, never paper over it.
+This is the **"how", not the "what"**. The "what" was settled in the Refine phase and lives in the
+milestone's `REQUIREMENTS.md`; do not redefine scope. But you **must flag** any gap, ambiguity, or
+inconsistency you find in the requirements — surface it, never paper over it. A requirement that
+proves impossible or too costly, or work clearly beyond ~5 one-session tasks (the milestone needs
+splitting), goes to the user; once agreed, stop and hand off `/refine-milestone` in place of the
+plan — never change a requirement silently.
+
+Work on the milestone branch `mNN-<slug>` that Refine created: switch to it when needed;
+uncommitted changes in the working tree → ask first. `PLAN.md` already there (a re-plan) → ask
+once: **update in place** (recommended: keep settled decisions and ticks) or **start over**.
 
 ## Golden rule
 
@@ -26,10 +34,12 @@ Your task is to **produce the implementation plan**. The steps below build towar
 user — interviewing relentlessly to resolve anything the code can't settle — is woven through the
 design, not a separate phase that runs before planning starts.
 
-1. **Read the requirements document** the user references (e.g. a `*.REQUIREMENTS.md`). If the path
-   is ambiguous, ask. Its Open questions are forks to grill in step 3, each with its tentative
-   answer as the recommendation; none stays open in the plan. Its Overrides carry over into part
-   2's Overrides.
+1. **Read the requirements document** the user references
+   (`docs/milestones/NN-<slug>/REQUIREMENTS.md`). If the path is ambiguous, ask. Its Open
+   questions are forks to grill in step 3, each with its tentative answer as the recommendation;
+   none stays open in the plan. Its Deviations that bear on the "how" carry over into part 2's
+   Overrides. Read also `docs/skeleton/ARCHITECTURE.md`, `GLOSSARY.md` and `docs/adr/`: docs, in
+   step 3's sense.
 
 2. **Verify against the actual codebase.** Open the files the requirements cite and confirm the
    prior-art references still hold; note anything that has shifted since the requirements were
@@ -38,16 +48,13 @@ design, not a separate phase that runs before planning starts.
    check cheap: `git diff <commit>..HEAD -- <cited paths>`). If the requirements gate
    implementation on missing data or upstream work, verify that gate independently — stale gating
    claims are a common failure mode and easily inflate into a plan's first step when the data is
-   in fact already addressable. Check, read-only, which open PRs and recently active branches
-   touch the files the plan will edit (those the requirements cite, and again any step 3 adds);
-   each overlap goes in the How of the step editing that file, with how that step keeps the later
-   rebase small.
+   in fact already addressable.
 
 3. **Work out the approach.** This is the core of the task: design the "how" — what existing code to
    reuse, what to introduce, where each change goes, and the order of operations that avoids broken
-   intermediate states (data model before its consumers, code before its tests, a bug's regression
-   test aside: see the Plan file's Steps). Track dependencies between steps. Working this out
-   surfaces the **decision tree**: the forks where more than one reasonable approach exists.
+   intermediate states (data model before its consumers, code before its tests). Track
+   dependencies between steps. Working this out surfaces the **decision tree**: the forks where
+   more than one reasonable approach exists.
    Typical forks to design through (and grill on when the code can't settle them): whether to
    refactor existing code to reuse it or build anew; which API or interface to call; which unit
    tests to add; code style, file names, and folder structure.
@@ -111,16 +118,13 @@ design, not a separate phase that runs before planning starts.
 ## Plan file
 
 The output must be self-contained and ready for a **fresh session** that reads **only the plan
-file** and starts implementing — it should not need to read the requirements document or the
-ticket. This is the single most important constraint. Anything the execution session needs
-(acceptance criteria, prior-art citations, file paths, naming/string conventions, type signatures,
-override notes) must appear in the plan itself. Repetition from the requirements is intentional:
+file** and starts implementing — it should not need to read the requirements document. This is
+the single most important constraint. Anything the execution session needs (acceptance
+criteria, prior-art citations, file paths, naming/string conventions, type signatures, override
+notes) must appear in the plan itself. Repetition from the requirements is intentional:
 the plan is the contract, not a diff against the requirements.
 
-Create the file in the **same directory as the requirements document**, named by replacing
-`.REQUIREMENTS` with `.PLAN` (e.g. `FOO.REQUIREMENTS.md` → `FOO.PLAN.md`). If the input doesn't
-follow that convention, append `.PLAN` before `.md`. `<id>-<slug>` is the plan filename without
-`.PLAN.md` (`123-report-approval`); the id is absent when the task has no ticket.
+Write it as `PLAN.md` beside the requirements: `docs/milestones/NN-<slug>/PLAN.md`.
 
 Structure — five parts:
 
@@ -150,16 +154,6 @@ Structure — five parts:
    restating what step 2 did. Step 1 must never be discovery work ("find the field names", "explore
    where this lives") — discovery already happened in the steps above. A small deterministic sanity
    check of a known fact is fine; open-ended investigation is not.
-
-   When the requirements carry a Reproduction part, step 1 is a regression test or a scripted
-   reproduction asserting the expected behaviour that part records, whether or not the bug was
-   reproduced, so it is not discovery; the fix follows in later steps. It is the smallest test that
-   shows the bug (unit before integration before e2e), a larger one only when the bug lies in how
-   parts connect. Its How says (the executor may know no such rule) that the test must be seen
-   failing on the bug before the fix is written (its assertion, or the error the bug raises; a
-   broken import or fixture is no failure seen), the failure seen is reported in one line, and a
-   test that cannot be made to fail that way stops the run before any fix, with the reason
-   reported. The step writing the fix says to rerun that test afterwards and see it pass.
 4. **Acceptance criteria** — flat `- [ ] AC-n` checklist the implementation must satisfy, copied
    from the requirements' AC section. If unnumbered, number them (`AC-1`, …). Each references the
    step number(s) that satisfy it (e.g. "AC-3 → steps 4, 7"). Tag any AC that needs manual
@@ -174,7 +168,7 @@ Structure — five parts:
    remove.
 5. **Decisions log** — a standing instruction copied into the plan for the execution session:
    "When a settled decision deviates from or extends this plan, append one line — the decision
-   and its why — to `<id>-<slug>.DECISIONS.md` beside this plan, the moment it's settled." Without
+   and its why — to `DECISIONS.md` beside this plan, the moment it's settled." Without
    it, the why behind mid-implementation pivots is lost to later handover and review.
 
 The plan must capture **all the thinking** — every decision needed to implement the feature, so the
@@ -190,34 +184,17 @@ something is a decision or a mechanical detail, put it in.
   working out the approach may leave side outputs (a build folder, a cache) only in scratch space or
   git-ignored paths; one that would write elsewhere is not run.
 - Do **not** start implementing.
-- When preparing the plan from a `*.REQUIREMENTS.md` file, you normally shouldn't need to go back to
-  the `*.TICKET.md` — close any gaps with the user instead. Never assume a requirement; ask.
+- Close any gap in the requirements with the user; never assume a requirement.
 - Write the plan to disk only after every open question is resolved.
+- Create no branch; never commit.
 
 When done, state that the plan file is ready, by its **project-relative path** (relative to the
-working directory, never absolute), and offer these ways forward, each as its own fenced block under
-the label quoted below, holding the bare prompt, after one line saying to run one in a fresh session
-or after clearing this one (`/clear` is only the example):
+working directory, never absolute), and ask the user to approve it before it is split into tasks.
+Then, when `split-plan-tasks` is available (look in the agent's skills and plugin dirs, as
+manual-only skills are missing from the in-session list), hand off in a fenced block holding the
+bare prompt, under the label "Split it into tasks, for small reviewable increments:", after one
+line saying to run it in a fresh session or after clearing this one (`/clear` is only the example):
 
-1. "Execute the plan:" — reads **only the plan file**. `<validation>` is the project's own
-   checks: the commands its governing docs name, else the toolchain's (lint, tests, build — only
-   those that exist); nothing runnable → drop the clause:
-
-   ```
-   Execute the plan .agents/plans/123-report-approval/123-report-approval.PLAN.md, then run <validation>; report, never commit
-   ```
-
-2. "or split it into tasks first, for small reviewable increments:" — when `split-plan-tasks` is
-   available (look in the agent's skills and plugin dirs, as manual-only skills are missing from
-   the in-session list):
-
-   ```
-   /split-plan-tasks .agents/plans/123-report-approval/123-report-approval.PLAN.md
-   ```
-
-3. "or harden it first, so a fresh reviewer challenges it before anything is built:" — when
-   `harden-artifact` is available, looked up the same way:
-
-   ```
-   /harden-artifact .agents/plans/123-report-approval/123-report-approval.PLAN.md
-   ```
+```
+/split-plan-tasks docs/milestones/NN-<slug>/PLAN.md
+```

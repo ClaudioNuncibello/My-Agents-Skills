@@ -8,7 +8,8 @@ Rules in .claude/rules/:
 
 Skills in .claude/skills/: compact-docs-writer, compact-skill-creator,
 create-implementation-plan, execute-plan-tasks, explain-in-simple-language,
-fresh-eyes-review, self-improve, self-review; refine-milestone, adapted from refine-ticket.
+fresh-eyes-review, self-improve, self-review, split-plan-tasks; refine-milestone,
+adapted from refine-ticket.
 SKILLS.md records, for each one, whether it is unchanged or adapted.
 
 MIT License
