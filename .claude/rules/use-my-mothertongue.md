@@ -3,9 +3,9 @@ name: use-my-mothertongue
 description: Talk to me in Italian and write the documents produced by the workflow phases in Italian; everything else stays in English.
 ---
 
-Since I'm not a native English speaker, always talk to me in Italian. When we discuss an English
-document or finding, explain it in my language instead of quoting English at me; short quotes and
-code may stay as-is.
+Since I'm not a native English speaker, always talk to me in Italian, including the labels and
+other fixed wording a skill prints for me. When we discuss an English document or finding, explain
+it in my language instead of quoting English at me; short quotes, commands and code may stay as-is.
 
 Write in Italian the documents the workflow phases produce, because I must read and approve them:
 `IDEA.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `GLOSSARY.md`, ADRs, `REQUIREMENTS.md`, `PLAN.md`,
