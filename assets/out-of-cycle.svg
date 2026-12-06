@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860" width="1000" height="860" role="img" aria-labelledby="title desc">
+<title id="title">Le procedure fuori ciclo: Handoff, Bug, Skill di progetto, Review a occhi freschi</title>
+<desc id="desc">Handoff, quando devo fermarmi a metà di una fase: la sessione interrotta scrive HANDOFF.md nella cartella della fase (fase, milestone, task, branch; cosa è fatto e cosa manca; modifiche non committate; decisioni non scritte altrove; prossimo passo); la nuova sessione lo confronta con lo stato reale (branch, git status, test) e riprende. Uno per cartella, si cancella a fine fase. Bug, quando un comportamento già su main è sbagliato: sintomo, diagnosi, gate in cui approvo la causa, fix su un branch fix-nome da main partendo da un test che fallisce, review e merge su main, lezione. Se il fix è grande diventa una milestone in ROADMAP.md. Produce docs/bugs/NN-nome/BUG.md. Skill di progetto, quando ripeto all'agente le stesse istruzioni: si sceglie lo strumento più leggero che basta, cioè un controllo per le lezioni meccaniche, una regola per i vincoli permanenti, una skill per le procedure che si ripetono. Se vale anche in altri progetti va nel toolkit, altrimenti nel progetto. Passi: intervista, bozza, test del trigger con tre richieste sì e tre no, gate, riga in AGENTS.md. Produce .claude/skills/nome/SKILL.md. Review a occhi freschi: un sub-agent rivede l'oggetto ricevendo solo l'oggetto, una riga sullo scopo e il mandato, senza la chat, i ragionamenti e, sul codice, PLAN.md e DECISIONS.md. Per ogni problema decido io: correggere subito, scartare con il motivo, rimandare in ROADMAP.md, BUG.md o PLAN.md. Produce REVIEW.md.</desc>
+<style>
+  .t{fill:#1f2328}.m{fill:#59636e}
+  .card{fill:#f6f8fa;stroke:#d0d7de}
+  .o{fill:#fff6e5;stroke:#c98a1e}.ot{fill:#b07414}.ol{stroke:#c98a1e;fill:none}
+  .of{fill:#c98a1e}.oft{fill:#ffffff}
+  .chip{fill:#ffffff;stroke:#c98a1e}
+  .gate{fill:#ffffff;stroke:#c98a1e}
+  .back{stroke:#c2410c;fill:none}.backt{fill:#c2410c}
+  .sep{stroke:#d0d7de}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){
+    .t{fill:#e6edf3}.m{fill:#9198a1}
+    .card{fill:#161b22;stroke:#30363d}
+    .o{fill:#33270f;stroke:#e0a540}.ot{fill:#f0b95a}.ol{stroke:#e0a540}
+    .of{fill:#e0a540}.oft{fill:#0d1117}
+    .chip{fill:#0d1117;stroke:#e0a540}
+    .gate{fill:#0d1117;stroke:#e0a540}
+    .back{stroke:#f0883e}.backt{fill:#f0883e}
+    .sep{stroke:#30363d}
+  }
+</style>
+<defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ot"/></marker>
+  <marker id="ah-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="backt"/></marker>
+</defs>
+<rect x="24.0" y="24.0" width="463.0" height="393.0" rx="16" class="card" stroke-width="1.3"/>
+<text x="44.0" y="56.0" class="ot" font-size="11.5" font-weight="700" letter-spacing="1.5">INTERROMPERE A METÀ</text>
+<text x="44.0" y="81.0" class="t" font-size="19" font-weight="700">Handoff</text>
+<text x="44.0" y="105.0" class="m" font-size="14" font-style="italic">Devo fermarmi a metà di una fase</text>
+<line x1="255.5" y1="130.0" x2="255.5" y2="228.0" class="sep" stroke-width="1.3" stroke-dasharray="4 4"/>
+<text x="149.8" y="138.0" text-anchor="middle" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">SESSIONE A</text>
+<text x="361.2" y="138.0" text-anchor="middle" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">SESSIONE B</text>
+<path d="M116.9 172.0 L181.6 172.0" class="ol" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M222.6 172.0 L287.4 172.0" class="ol" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M328.4 172.0 L393.1 172.0" class="ol" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="96.9" cy="172.0" r="15" class="o" stroke-width="1.5"/>
+<rect x="92.9" y="166.0" width="3" height="12" rx="1" class="ot"/>
+<rect x="98.9" y="166.0" width="3" height="12" rx="1" class="ot"/>
+<path d="M191.625 158.0 H206.625 L213.625 165.0 V186.0 H191.625 Z" class="o" stroke-width="1.5"/>
+<path d="M206.625 158.0 V165.0 H213.625" class="ol" stroke-width="1.5"/>
+<line x1="196.625" y1="171.0" x2="208.625" y2="171.0" class="ol" stroke-width="1.2" opacity=".7"/>
+<line x1="196.625" y1="176.0" x2="208.625" y2="176.0" class="ol" stroke-width="1.2" opacity=".7"/>
+<line x1="196.625" y1="181.0" x2="208.625" y2="181.0" class="ol" stroke-width="1.2" opacity=".7"/>
+<circle cx="306.4" cy="170.0" r="9" class="o" stroke-width="1.7"/>
+<line x1="312.9" y1="176.5" x2="319.4" y2="183.0" class="ol" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="414.1" cy="172.0" r="15" class="o" stroke-width="1.5"/>
+<path d="M410.1 165.0 L421.1 172.0 L410.1 179.0 Z" class="ot"/>
+<text x="96.9" y="208.0" text-anchor="middle" class="t" font-size="12.5">lavoro</text>
+<text x="96.9" y="224.0" text-anchor="middle" class="m" font-size="12">interrotto</text>
+<text x="202.6" y="208.0" text-anchor="middle" class="t mono" font-size="11.5">HANDOFF.md</text>
+<text x="202.6" y="224.0" text-anchor="middle" class="m" font-size="12">nella fase</text>
+<text x="308.4" y="208.0" text-anchor="middle" class="t" font-size="12.5">confronta con</text>
+<text x="308.4" y="224.0" text-anchor="middle" class="m" font-size="12">lo stato reale</text>
+<text x="414.1" y="208.0" text-anchor="middle" class="t" font-size="12.5">riprende</text>
+<text x="414.1" y="224.0" text-anchor="middle" class="m" font-size="12">dalla fase</text>
+<text x="44.0" y="250.0" class="m" font-size="11" font-weight="700" letter-spacing="1.2">CONTIENE</text>
+<circle cx="48.0" cy="266.0" r="2.4" class="ot"/>
+<text x="58.0" y="270.0" class="t" font-size="12.5">fase, milestone, task, branch</text>
+<circle cx="48.0" cy="284.0" r="2.4" class="ot"/>
+<text x="58.0" y="288.0" class="t" font-size="12.5">cosa è fatto, cosa manca</text>
+<circle cx="48.0" cy="302.0" r="2.4" class="ot"/>
+<text x="58.0" y="306.0" class="t" font-size="12.5">modifiche non committate</text>
+<circle cx="48.0" cy="320.0" r="2.4" class="ot"/>
+<text x="58.0" y="324.0" class="t" font-size="12.5">decisioni non scritte altrove</text>
+<circle cx="48.0" cy="338.0" r="2.4" class="ot"/>
+<text x="58.0" y="342.0" class="t" font-size="12.5">il prossimo passo</text>
+<text x="269.5" y="250.0" class="m" font-size="11" font-weight="700" letter-spacing="1.2">STATO REALE</text>
+<rect x="269.5" y="260.0" width="59.7" height="24" rx="12.0" class="chip" stroke-width="1.2"/>
+<text x="299.4" y="276.2" text-anchor="middle" class="t mono" font-size="11.5">branch</text>
+<rect x="335.2" y="260.0" width="87.5" height="24" rx="12.0" class="chip" stroke-width="1.2"/>
+<text x="378.9" y="276.2" text-anchor="middle" class="t mono" font-size="11.5">git status</text>
+<rect x="428.7" y="260.0" width="45.8" height="24" rx="12.0" class="chip" stroke-width="1.2"/>
+<text x="451.6" y="276.2" text-anchor="middle" class="t mono" font-size="11.5">test</text>
+<text x="269.5" y="314.0" class="m" font-size="12">uno per cartella:</text>
+<text x="269.5" y="330.0" class="m" font-size="12">ogni interruzione lo sovrascrive,</text>
+<text x="269.5" y="346.0" class="m" font-size="12">a fine fase si cancella</text>
+<line x1="44.0" y1="353.0" x2="467.0" y2="353.0" class="sep" stroke-width="1"/>
+<text x="44.0" y="385.0" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>
+<rect x="118.0" y="367.0" width="93.5" height="26" rx="7" class="o" stroke-width="1.2"/>
+<text x="130.0" y="384.5" class="t mono" font-size="11.5">HANDOFF.md</text>
+<text x="223.5" y="384.5" class="m" font-size="12">nella cartella della fase in corso</text>
+<rect x="513.0" y="24.0" width="463.0" height="393.0" rx="16" class="card" stroke-width="1.3"/>
+<text x="533.0" y="56.0" class="ot" font-size="11.5" font-weight="700" letter-spacing="1.5">UN ERRORE SU MAIN</text>
+<text x="533.0" y="81.0" class="t" font-size="19" font-weight="700">Bug</text>
+<text x="533.0" y="105.0" class="m" font-size="14" font-style="italic">Un comportamento già su main è sbagliato</text>
+<path d="M545.0 152.0 L545.0 165.0" class="ol" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M545.0 190.0 L545.0 227.0" class="ol" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M545.0 252.0 L545.0 265.0" class="ol" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M545.0 290.0 L545.0 303.0" class="ol" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="545.0" cy="209.0" r="10" class="gate" stroke-width="1.6"/>
+<path d="M540.5 209.5 L543.8 212.8 L549.8 205.5" class="ol" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="565.0" y="213.5" class="ot" font-size="12.5" font-weight="700">gate: approvo la causa</text>
+<circle cx="545.0" cy="140.0" r="11" class="o" stroke-width="1.5"/>
+<text x="545.0" y="144.2" text-anchor="middle" class="ot" font-size="12" font-weight="700">1</text>
+<text x="567.0" y="144.5" class="t" font-size="13.5" font-weight="650">Sintomo<tspan class="m" font-size="12" font-weight="400" dx="8">come si riproduce</tspan></text>
+<circle cx="545.0" cy="178.0" r="11" class="o" stroke-width="1.5"/>
+<text x="545.0" y="182.2" text-anchor="middle" class="ot" font-size="12" font-weight="700">2</text>
+<text x="567.0" y="182.5" class="t" font-size="13.5" font-weight="650">Diagnosi<tspan class="m" font-size="12" font-weight="400" dx="8">ipotesi e verifiche</tspan></text>
+<circle cx="545.0" cy="240.0" r="11" class="o" stroke-width="1.5"/>
+<text x="545.0" y="244.2" text-anchor="middle" class="ot" font-size="12" font-weight="700">3</text>
+<text x="567.0" y="244.5" class="t" font-size="13.5" font-weight="650">Fix<tspan class="m" font-size="12" font-weight="400" dx="8">prima un test che fallisce</tspan></text>
+<circle cx="545.0" cy="278.0" r="11" class="o" stroke-width="1.5"/>
+<text x="545.0" y="282.2" text-anchor="middle" class="ot" font-size="12" font-weight="700">4</text>
+<text x="567.0" y="282.5" class="t" font-size="13.5" font-weight="650">Review e merge<tspan class="m" font-size="12" font-weight="400" dx="8">su main</tspan></text>
+<circle cx="545.0" cy="316.0" r="11" class="o" stroke-width="1.5"/>
+<text x="545.0" y="320.2" text-anchor="middle" class="ot" font-size="12" font-weight="700">5</text>
+<text x="567.0" y="320.5" class="t" font-size="13.5" font-weight="650">Lezione<tspan class="m" font-size="12" font-weight="400" dx="8">Learn in piccolo</tspan></text>
+<path d="M765.0 178.0 L790.0 178.0" class="back" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ah-b)"/>
+<rect x="794.0" y="148.0" width="162" height="62" rx="10" class="card back" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="808.0" y="169.0" class="backt" font-size="12.5" font-weight="700">fix grande?</text>
+<text x="808.0" y="186.0" class="t" font-size="12">diventa una milestone</text>
+<text x="808.0" y="202.0" class="m" font-size="12">in <tspan class="mono" font-size="11.5">ROADMAP.md</tspan></text>
+<line x1="794.0" y1="306.0" x2="956.0" y2="306.0" class="ol" stroke-width="2"/>
+<path d="M820.0 306.0 C836.0 306.0 832.0 264.0 850.0 264.0 H900.0 C918.0 264.0 914.0 306.0 930.0 306.0" class="ol" stroke-width="1.8" stroke-dasharray="5 3"/>
+<circle cx="802.0" cy="306.0" r="4.5" class="of"/>
+<circle cx="820.0" cy="306.0" r="4.5" class="of"/>
+<circle cx="930.0" cy="306.0" r="4.5" class="of"/>
+<circle cx="866.0" cy="264.0" r="4.5" class="chip" stroke-width="1.8"/>
+<circle cx="884.0" cy="264.0" r="4.5" class="chip" stroke-width="1.8"/>
+<text x="875.0" y="254.0" text-anchor="middle" class="ot mono" font-size="11.5">fix-nome</text>
+<text x="794.0" y="326.0" class="m mono" font-size="11.5">main</text>
+<text x="930.0" y="326.0" text-anchor="middle" class="m" font-size="11.5">merge</text>
+<line x1="533.0" y1="353.0" x2="956.0" y2="353.0" class="sep" stroke-width="1"/>
+<text x="533.0" y="385.0" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>
+<rect x="607.0" y="367.0" width="190.8" height="26" rx="7" class="o" stroke-width="1.2"/>
+<text x="619.0" y="384.5" class="t mono" font-size="11.5">docs/bugs/NN-nome/BUG.md</text>
+<text x="809.8" y="384.5" class="m" font-size="12">cresce a ogni passo</text>
+<rect x="24.0" y="443.0" width="463.0" height="393.0" rx="16" class="card" stroke-width="1.3"/>
+<text x="44.0" y="475.0" class="ot" font-size="11.5" font-weight="700" letter-spacing="1.5">INSEGNARE UNA PROCEDURA</text>
+<text x="44.0" y="500.0" class="t" font-size="19" font-weight="700">Skill di progetto</text>
+<text x="44.0" y="524.0" class="m" font-size="14" font-style="italic">Ripeto all'agente le stesse istruzioni</text>
+<text x="44.0" y="559.0" class="m" font-size="12.5" font-style="italic">lo strumento più leggero che basta</text>
+<rect x="44.0" y="637.0" width="76" height="42" rx="8" class="o" stroke-width="1.4"/>
+<text x="82.0" y="658.0" text-anchor="middle" class="t" font-size="13" font-weight="700">controllo</text>
+<text x="82.0" y="696.0" text-anchor="middle" class="m" font-size="11.5">meccanica:</text>
+<text x="82.0" y="711.0" text-anchor="middle" class="m" font-size="11.5">lint, test, hook</text>
+<rect x="126.0" y="615.0" width="76" height="64" rx="8" class="o" stroke-width="1.4"/>
+<text x="164.0" y="636.0" text-anchor="middle" class="t" font-size="13" font-weight="700">regola</text>
+<text x="164.0" y="696.0" text-anchor="middle" class="m" font-size="11.5">vincolo</text>
+<text x="164.0" y="711.0" text-anchor="middle" class="m" font-size="11.5">permanente</text>
+<rect x="208.0" y="593.0" width="76" height="86" rx="8" class="of" stroke-width="1.4"/>
+<text x="246.0" y="614.0" text-anchor="middle" class="oft" font-size="13" font-weight="700">skill</text>
+<text x="246.0" y="696.0" text-anchor="middle" class="m" font-size="11.5">procedura</text>
+<text x="246.0" y="711.0" text-anchor="middle" class="m" font-size="11.5">che si ripete</text>
+<text x="386.0" y="587.0" text-anchor="middle" class="t" font-size="12.5" font-weight="650">vale anche in un</text>
+<text x="386.0" y="603.0" text-anchor="middle" class="t" font-size="12.5" font-weight="650">altro progetto?</text>
+<path d="M386.0 611.0 V617.0 H315.0 V665.0" class="ol" stroke-width="1.3"/>
+<path d="M315.0 636.0 L329.0 636.0" class="ol" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="333.0" y="623.0" width="134" height="26" rx="13" class="chip" stroke-width="1.2"/>
+<text x="347.0" y="640.5" class="ot" font-size="12.5" font-weight="700">sì<tspan class="t" font-weight="400" dx="8">nel toolkit</tspan></text>
+<path d="M315.0 670.0 L329.0 670.0" class="ol" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="333.0" y="657.0" width="134" height="26" rx="13" class="chip" stroke-width="1.2"/>
+<text x="347.0" y="674.5" class="ot" font-size="12.5" font-weight="700">no<tspan class="t" font-weight="400" dx="8">nel progetto</tspan></text>
+<rect x="44.0" y="723.0" width="72.0" height="26" rx="13.0" class="chip" stroke-width="1.2"/>
+<text x="80.0" y="740.2" text-anchor="middle" class="t" font-size="12">intervista</text>
+<path d="M118.0 736.0 L128.8 736.0" class="ol" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="131.8" y="723.0" width="72.0" height="26" rx="13.0" class="chip" stroke-width="1.2"/>
+<text x="167.8" y="740.2" text-anchor="middle" class="t" font-size="12">bozza</text>
+<path d="M205.8 736.0 L216.5 736.0" class="ol" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="219.5" y="723.0" width="72.0" height="26" rx="13.0" class="chip" stroke-width="1.2"/>
+<text x="255.5" y="740.2" text-anchor="middle" class="t" font-size="12">3 sì, 3 no</text>
+<path d="M293.5 736.0 L304.2 736.0" class="ol" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="307.2" y="723.0" width="72" height="26" rx="13" class="chip" stroke-width="1.2"/>
+<circle cx="325.2" cy="736.0" r="8" class="gate" stroke-width="1.6"/>
+<path d="M320.8 736.5 L324.1 739.8 L330.1 732.5" class="ol" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="339.2" y="740.5" class="ot" font-size="12" font-weight="700">gate</text>
+<path d="M381.2 736.0 L392.0 736.0" class="ol" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="395.0" y="723.0" width="72.0" height="26" rx="13.0" class="chip" stroke-width="1.2"/>
+<text x="431.0" y="740.2" text-anchor="middle" class="t mono" font-size="11">AGENTS.md</text>
+<line x1="44.0" y1="772.0" x2="467.0" y2="772.0" class="sep" stroke-width="1"/>
+<text x="44.0" y="804.0" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>
+<rect x="118.0" y="786.0" width="232.5" height="26" rx="7" class="o" stroke-width="1.2"/>
+<text x="130.0" y="803.5" class="t mono" font-size="11.5">.claude/skills/&lt;nome&gt;/SKILL.md</text>
+<rect x="513.0" y="443.0" width="463.0" height="393.0" rx="16" class="card" stroke-width="1.3"/>
+<text x="533.0" y="475.0" class="ot" font-size="11.5" font-weight="700" letter-spacing="1.5">UN CONTROLLO INDIPENDENTE</text>
+<text x="533.0" y="500.0" class="t" font-size="19" font-weight="700">Review a occhi freschi</text>
+<text x="533.0" y="524.0" class="m" font-size="14" font-style="italic">Un sub-agent rivede senza conoscere il ragionamento</text>
+<rect x="533.0" y="551.0" width="96.0" height="28" rx="14.0" class="chip" stroke-width="1.2"/>
+<text x="581.0" y="569.2" text-anchor="middle" class="t" font-size="12">l'oggetto</text>
+<rect x="657.0" y="551.0" width="106.0" height="28" rx="14.0" class="of" stroke-width="1.2"/>
+<text x="710.0" y="569.2" text-anchor="middle" class="oft" font-size="12" font-weight="650">sub-agent</text>
+<rect x="788.0" y="551.0" width="168.0" height="28" rx="14.0" class="chip" stroke-width="1.2"/>
+<text x="872.0" y="569.2" text-anchor="middle" class="t" font-size="12">problemi trovati</text>
+<path d="M632.0 565.0 L654.0 565.0" class="ol" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M766.0 565.0 L785.0 565.0" class="ol" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="533.0" y="609.0" class="m" font-size="11" font-weight="700" letter-spacing="1.2">RICEVE</text>
+<text x="535.0" y="628.0" class="ot" font-size="13" font-weight="700">+</text>
+<text x="549.0" y="628.0" class="t" font-size="12.5">l'oggetto</text>
+<text x="535.0" y="645.0" class="ot" font-size="13" font-weight="700">+</text>
+<text x="549.0" y="645.0" class="t" font-size="12.5">una riga sullo scopo</text>
+<text x="535.0" y="662.0" class="ot" font-size="13" font-weight="700">+</text>
+<text x="549.0" y="662.0" class="t" font-size="12.5">il mandato: errori, omissioni</text>
+<text x="533.0" y="683.0" class="m" font-size="11" font-weight="700" letter-spacing="1.2">NON RICEVE</text>
+<text x="535.0" y="702.0" class="m" font-size="13" font-weight="700">−</text>
+<text x="549.0" y="702.0" class="t" font-size="12.5">la chat</text>
+<text x="535.0" y="719.0" class="m" font-size="13" font-weight="700">−</text>
+<text x="549.0" y="719.0" class="t" font-size="12.5">i ragionamenti</text>
+<text x="535.0" y="736.0" class="m" font-size="13" font-weight="700">−</text>
+<text x="549.0" y="736.0" class="t" font-size="12.5">PLAN e DECISIONS, sul codice</text>
+<text x="956.0" y="599.0" text-anchor="end" class="m" font-size="12" font-style="italic">decido io, uno per uno</text>
+<path d="M796.0 582.0 V607.0" class="ol" stroke-width="1.3"/>
+<path d="M796.0 607.0 V715.0" class="ol" stroke-width="1.3"/>
+<path d="M796.0 627.0 L811.0 627.0" class="ol" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="814.0" y="609.0" width="142" height="36" rx="9" class="chip" stroke-width="1.2"/>
+<text x="826.0" y="624.0" class="t" font-size="12.5" font-weight="650">correggere</text>
+<text x="826.0" y="638.0" class="m" font-size="11">subito</text>
+<path d="M796.0 671.0 L811.0 671.0" class="ol" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="814.0" y="653.0" width="142" height="36" rx="9" class="chip" stroke-width="1.2"/>
+<text x="826.0" y="668.0" class="t" font-size="12.5" font-weight="650">scartare</text>
+<text x="826.0" y="682.0" class="m" font-size="11">con il motivo</text>
+<path d="M796.0 715.0 L811.0 715.0" class="ol" stroke-width="1.3" marker-end="url(#ah)"/>
+<rect x="814.0" y="697.0" width="142" height="36" rx="9" class="chip" stroke-width="1.2"/>
+<text x="826.0" y="712.0" class="t" font-size="12.5" font-weight="650">rimandare</text>
+<text x="826.0" y="726.0" class="m" font-size="11">ROADMAP, BUG, PLAN</text>
+<line x1="533.0" y1="772.0" x2="956.0" y2="772.0" class="sep" stroke-width="1"/>
+<text x="533.0" y="804.0" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>
+<rect x="607.0" y="786.0" width="86.6" height="26" rx="7" class="o" stroke-width="1.2"/>
+<text x="619.0" y="803.5" class="t mono" font-size="11.5">REVIEW.md</text>
+<text x="705.5" y="803.5" class="m" font-size="12">SELF-REVIEW.md in Consolidate</text>
+</svg>
