@@ -24,3 +24,6 @@ yarn-error.log*
 # Scratch & local temp
 scratch/
 temp/
+
+.trash/
+assets/.cache/
