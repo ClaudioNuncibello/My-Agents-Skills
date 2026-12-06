@@ -70,7 +70,7 @@ Prepara solo il contenitore: la repo git e un `AGENTS.md` minimo. Segnala se c'�
 
 ### grill-with-docs
 
-L'intervista sull'architettura: quali componenti, cosa fa ognuno, come comunicano. Mentre si decide, scrive il glossario e le decisioni importanti.
+L'intervista sull'architettura: quali componenti, cosa fa ognuno, come comunicano. Mentre si decide, scrive il glossario e le decisioni importanti. Si ferma ai componenti: un comportamento osservabile (output, errori, casi limite) non si decide qui, ma si annota sotto la sua milestone in `ROADMAP.md` per Refine.
 
 - **Prende:** `docs/ideation/IDEA.md`.
 - **Comando:** `/grill-with-docs disegniamo l'architettura partendo da docs/ideation/IDEA.md`
@@ -83,7 +83,7 @@ L'intervista sull'architettura: quali componenti, cosa fa ognuno, come comunican
 Nessuna skill: un prompt nella stessa sessione dell'intervista, perché le decisioni sono ancora in chat.
 
 - **Prende:** `IDEA.md`, `GLOSSARY.md`, gli ADR e le decisioni dell'intervista.
-- **Comando:** "scrivi `docs/skeleton/ARCHITECTURE.md` con componenti, responsabilità e come comunicano, e `docs/skeleton/ROADMAP.md` con le milestone in ordine di costruzione"
+- **Comando:** "scrivi `docs/skeleton/ARCHITECTURE.md` con componenti, responsabilità e come comunicano, e `docs/skeleton/ROADMAP.md` con le milestone in ordine di costruzione e, sotto ognuna, le domande sul comportamento lasciate a Refine"
 - **Restituisce:** `docs/skeleton/ARCHITECTURE.md` e `docs/skeleton/ROADMAP.md`, da committare su `main` insieme a `GLOSSARY.md` e agli ADR: Refine crea il branch di milestone partendo da lì.
 
 ### prototype
