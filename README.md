@@ -19,11 +19,11 @@ Ogni fase finisce con un documento, e la fase successiva riparte da quel documen
 
 Molti workflow per agenti AI sono pensati per lavorare **in catena**: il ticket arriva già scritto, lo si raffina, lo si implementa e lo si consegna. Funziona bene quando qualcun altro ha già deciso cosa costruire.
 
-I miei progetti invece nascono **esplorativi**. All'inizio non so ancora con precisione cosa sto costruendo, con quali strumenti e in che ordine. L'idea si chiarisce lavorando, e a volte cambia.
+Il mio workflow invece è pensato per lavorare **in autonomia**.Anche l'idea è parte del lavoro: la curo io, insieme all'agente, prima di scrivere una riga di codice.
 
-| | In catena | Esplorativo |
+| | In catena | In autonomia |
 |---|---|---|
-| **Da dove parte il lavoro** | un ticket assegnato | un'idea da esplorare |
+| **Da dove parte il lavoro** | un ticket assegnato | un'idea mia, da chiarire |
 | **Chi sceglie il prossimo pezzo** | il backlog | la roadmap, che scrivo io |
 | **Dove sta la visione d'insieme** | fuori dal workflow | dentro: `IDEA.md`, `ARCHITECTURE.md`, `ROADMAP.md` |
 | **Se il disegno si rivela sbagliato** | si apre un altro ticket | Learn aggiorna idea, architettura e roadmap |
