@@ -81,7 +81,6 @@ Le regole valgono sempre, senza bisogno di richiamarle. Stanno in `.claude/rules
 
 - **Una skill di brainstorming per l'Ideazione.** `research` e `grill-me` aiutano a esplorare e a convergere, ma nessuna skill guida la parte divergente: generare alternative prima di sceglierne una.
 - **Una skill di Setup** (`setup-project`). Setup si ripete uguale in ogni progetto: una piccola skill potrebbe creare la struttura di [Dove stanno i file](README.md#dove-stanno-i-file).
-- **Adattare le altre skill di agent-toolkit al workflow.** Sono importate invariate e parlano ancora di ticket e PR. Alcune richiamano skill che non ho importato (`fetch-ticket`, `attach-to-ticket`, `harden-artifact`, `create-manual-test-instructions`) o il file `self-review-rules`.
 - **Riallineare `handoff`**: oggi salva `docs/handoff.md`, il workflow vuole `HANDOFF.md` nella cartella della fase in corso.
 
 ## Fonti e crediti
@@ -115,7 +114,7 @@ Le licenze complete sono in [`licenses/`](licenses/).
 | [`fresh-eyes-review`](https://github.com/eai-org/agent-toolkit/tree/main/skills/fresh-eyes-review) | invariata |
 | `refine-milestone`, da [`refine-ticket`](https://github.com/eai-org/agent-toolkit/tree/main/skills/refine-ticket) | adattata: parte da una milestone di `ROADMAP.md` invece che da un ticket |
 | [`self-improve`](https://github.com/eai-org/agent-toolkit/tree/main/skills/self-improve) | invariata |
-| [`self-review`](https://github.com/eai-org/agent-toolkit/tree/main/skills/self-review) | invariata, da adattare |
+| [`self-review`](https://github.com/eai-org/agent-toolkit/tree/main/skills/self-review) | adattata: rivede il branch di milestone rispetto a `main` e scrive `SELF-REVIEW.md` nella cartella della milestone |
 | [`split-plan-tasks`](https://github.com/eai-org/agent-toolkit/tree/main/skills/split-plan-tasks) | invariata |
 | regole `no-ai-attribution`, `no-nonsense-comments`, `read-other-repos-governing-docs`, `self-contained-docs` | invariate |
 | regola `git-workflow` | adattata da `git-read-only-by-default` |

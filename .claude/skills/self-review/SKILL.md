@@ -1,27 +1,29 @@
 ---
 name: self-review
-description: Self-review your changeset until merge-ready, with a fresh-context reviewer and a compact report for the PR.
+description: Self-review the milestone branch until merge-ready, with a fresh-context reviewer and a compact SELF-REVIEW.md report.
 disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.3"
+  version: "1.0"
+  adapted-from: "self-review 1.3 of https://github.com/eai-org/agent-toolkit"
 ---
 
 # Self-review
 
-Make a changeset merge-ready before submission — no regressions, sound code, the project's
-conventions respected — and prove it was scrutinized: a fresh-context reviewer hunts for what
-would block the merge, the author answers every finding, and a compact report — scannable by a
-maintainer in seconds — records the outcome. The report is the review record only; the change's
-what/why belongs to the PR description (e.g. via /handover), never here.
+The **Consolidate** phase: make a changeset merge-ready before submission — no regressions, sound
+code, the project's conventions respected — and prove it was scrutinized: a fresh-context reviewer
+hunts for what would block the merge, the author answers every finding, and a compact report —
+scannable by a maintainer in seconds — records the outcome. The report is the review record only;
+the change's what/why belongs to the merge message, never here.
 
 Only for a changeset you authored. The fresh-context reviewer exists to escape authoring
-blindness, so someone else's PR has nothing to escape and belongs to `maintainer-review`.
+blindness, so someone else's changeset has nothing to escape and is out of scope.
 
 ## Resolve the changeset
 
-1. Resolve source and target. No input → current branch against the auto-detected target: the
+1. Resolve source and target: in Consolidate, the milestone branch `mNN-<slug>` against `main`.
+   No input → current branch against the auto-detected target: the
    default branch of the `upstream` remote when one exists (fork workflow), else of `origin` —
    via `git ls-remote --symref <remote> HEAD`, never the often-absent local
    `refs/remotes/<remote>/HEAD`; that failing (e.g. offline), the sole existing candidate among
@@ -37,9 +39,9 @@ blindness, so someone else's PR has nothing to escape and belongs to `maintainer
    the agent — Disposition walk) — a forgotten one ships unreviewed later. The reports this skill
    writes need no sorting and are always excluded.
    Nothing beyond the tip reviewed → **pinned** to its SHA; otherwise **unpinned** — reviewed,
-   but with no SHA for a maintainer to check the pushed head against, until stamped. Pinned is
-   preferable, so suggest committing first when the work is ready for it — never insist, the
-   stamp closes the gap later.
+   but with no SHA for a maintainer to check the merged or pushed head against, until stamped.
+   Pinned is preferable, so suggest committing first when the work is ready for it — never
+   insist, the stamp closes the gap later.
 3. `git fetch` the target's remote (local-only target → nothing to fetch; a failed fetch → say
    so and ask rather than diff stale refs), then diff from the merge base `<base>` of target and
    source: `git diff <base>` for the working tree, `git diff <base> <source>` for a tip. No merge
@@ -48,19 +50,16 @@ blindness, so someone else's PR has nothing to escape and belongs to `maintainer
    commits as the author's. Empty diff → probably a wrong target (typical: a fork's default
    branch already holding the commits) — say so and ask for the true one; it needs no local
    ref, `git fetch <url> <branch>` works by URL.
-4. Assemble the submission metadata as one block, hashed like the diff: the lines `subjects:`,
-   `title:`, `body:`, `issues:` in that order, each followed by its value's lines verbatim —
-   subjects from `git log --format=%s <base>..<source>`; from the target forge's open PR of source
-   into target, its title, description and the issue ids it lists as linked (as the forge shows
-   them, sorted, one per line); nothing under a label without a value (e.g. no PR yet) — every
-   line LF-terminated, CRLF folded to LF, each value's trailing blank lines dropped.
+4. Assemble the submission metadata as one block, hashed like the diff: the line `subjects:`
+   followed by `git log --format=%s <base>..<source>` verbatim — every line LF-terminated, CRLF
+   folded to LF, trailing blank lines dropped.
 
 Done when source branch, target, reviewed state (SHA, or working tree on SHA), the diff's hash
 (`git diff … | git hash-object --stdin`) and the metadata's are recorded and the diff is non-empty.
 
 ## Project rules file
 
-`.agents/docs/self-review-rules.md`, when the project carries one, adds project-specific rules or
+`docs/SELF-REVIEW-RULES.md`, when the project carries one, adds project-specific rules or
 overrides to the review mandate and process (extra focus areas, round cap, full rounds only, report
 handling, a pinned review required — modified tracked files then block every round, fixes committed
 before the next) — never to the Boundaries below. Absent → skip silently. Either way, the report
@@ -74,16 +73,13 @@ Load and follow [fresh-eyes-review](../fresh-eyes-review/SKILL.md) on the review
 in a changeset's first round, narrowed per Rounds below in any later one — inputs all explicit, so
 it runs without its confirmation step — with:
 
-- an intent statement — one or two sentences distilled from the task's ticket or requirements
-  when the planning home holds them, never the document itself (it carries the author rationale
-  excluded below); else the open PR's title and description, plus the titles of the issues it
-  links when the forge tooling offers them, distilled the same way; else derived from the branch
-  name and commit subjects; derivation yielding noise (`wip` commits, opaque names) → ask the
-  author for a one-liner, proposing a draft.
+- an intent statement — one or two sentences distilled from the milestone's `REQUIREMENTS.md`,
+  never the document itself (it carries the author rationale excluded below); none → derived from
+  the branch name and commit subjects; derivation yielding noise (`wip` commits, opaque names) →
+  ask the author for a one-liner, proposing a draft.
   Either way, state the intent used — the author must see what the change is judged against;
-- excluded paths: the planning home and the reports — author rationale and past dispositions must
-  never reach the reviewer. Planning files the changeset itself touches ship in the PR, so they
-  are reviewed like any other change; the reports stay excluded always;
+- excluded paths: the milestone folder `docs/milestones/NN-<slug>/`, reports included, even though
+  the branch carries it — author rationale and past dispositions must never reach the reviewer;
 - the mandate framed as a maintainer's merge gate — would anything here block the merge? — and
   extended by: the project's own governing docs (contributing, agent instructions, codestyle) run
   as a checklist, not as background reading, against every changed file, the unchanged code the
@@ -99,8 +95,8 @@ coverage.
 
 ## Disposition walk
 
-Before the first finding, check which planning documents the task has (ticket, requirements,
-plan) and read any that exist: recommendations must weigh the full story. These documents still
+Before the first finding, read the milestone's `REQUIREMENTS.md`, `PLAN.md` and `DECISIONS.md`
+that exist: recommendations must weigh the full story. These documents still
 never reach the reviewer, which sees only the distilled intent (Review above).
 
 One finding at a time, recommending a disposition with a one-line why, worded via
@@ -113,15 +109,15 @@ cites with the whole function or section around them — reviewers misread code 
 on trust can be disproved a round later. Three dispositions close one:
 
 - **fix** — apply it to the working tree now; committing stays the author's move. Submission
-  metadata (PR title, description, commit subjects) the agent only drafts — applying it is the
+  metadata (commit subjects) the agent only drafts — applying it is the
   author's (Boundaries).
 - **dismiss** — record the author's reason, pushing once toward one a maintainer can evaluate
   ("the caller already null-checks", not "disagree"); "mirrors the existing pattern" counts only
   once that pattern is verified sound — an unchecked one ratifies its bugs; if the author
   insists, their words go in verbatim.
-- **defer** — not fixed and not dismissed but handed onward: a follow-up ticket, a comment on
-  another PR, a note the author keeps. Record the destination in one line; drafting the text is
-  in scope, filing or posting it is not (Boundaries).
+- **defer** — not fixed and not dismissed but handed onward: `ROADMAP.md`, a `BUG.md`, a task of
+  `PLAN.md`, a note the author keeps. Record the destination in one line; drafting the text is in
+  scope, filing it is not (Boundaries).
 
 Never drop or soften a finding: every one appears in the report with its disposition. Dispositions
 carry forward across rounds: a re-raised finding matching a dismissed or deferred one keeps that
@@ -133,7 +129,7 @@ finding once, with its latest disposition.
 the remaining dispositions of this invocation, later rounds included, to the agent: each finding
 gets the disposition the agent would have recommended, applied as above and printed as its report
 line with the why — a dismissal with the agent's reason, a deferral as a note for the author, its
-ticket or comment text drafted in the session and the finding listed at Wrap up for filing. Only a
+text drafted in the session and the finding listed at Wrap up for filing. Only a
 fix that would reshape the change (a redesign, scope beyond the finding) still asks. Later rounds
 start at once on the working tree, the commit proposal moving to Wrap up; asks before the walk
 (target, intent) stand, except step 2's untracked files: the agent sorts them itself and `git add`s
@@ -167,8 +163,8 @@ possibly none — when the diff hash the walk took still matches at round start,
 round a Stamp with **Diff** equal orders; else `git diff <SHA>` (a tip: `<SHA> <source>`), with
 step 2's exclusions, when the last reviewed state is a commit `<SHA>` whose merge base with the
 target is still `<base>`. Full also whenever the author asks or project rules require it.
-Submission metadata whose hash differs from the last round's (none recorded → differs) — a fix the
-author applied, a new commit's subject — joins the delta as its re-read text, judged against the
+Submission metadata whose hash differs from the last round's (none recorded → differs) — a
+reworded or new commit subject — joins the delta as its re-read text, judged against the
 diff it describes; alone, it still earns a round.
 
 Rounds stop when one earns no fresh round — nothing uncovered, nothing fixed (clean, or every new
@@ -181,16 +177,11 @@ Done when a stop condition has ended the rounds.
 
 ## Report
 
-`<slug>.SELF-REVIEW.md` in the task's planning home, per the project's planning-directory
-convention (e.g. `.agents/plans/<slug>/`); reuse the slug of the task's existing artifacts
-(ticket, requirements, plan) — none → derive it from context (branch name, the changes); no
-planning home resolvable → default to `.agents/plans/<slug>/`, stating the choice rather than
-asking. Later rounds update the file this invocation wrote; a re-invocation carries the latest
-file's dispositions forward into the next free name — `<slug>.SELF-REVIEW-2.md`, `-3`, … —
-holding only its own rounds, numbered on from it, never overwriting; a stamp alone edits the
-latest in place. The newest is the one to paste into the PR description or a comment. None is for
-committing, unless the project rules file says otherwise — either way committing is the author's
-move, never the agent's.
+`SELF-REVIEW.md` in the milestone folder `docs/milestones/NN-<slug>/`. Later rounds update the
+file this invocation wrote; a re-invocation carries the latest file's dispositions forward into
+the next free name — `SELF-REVIEW-2.md`, `-3`, … — holding only its own rounds, numbered on from
+it, never overwriting; a stamp alone edits the latest in place. Each is committed on the milestone
+branch as its archive — committing is the author's move, never the agent's.
 
 Two parts — maintainers drown in AI-generated review walls, so the visible part stays minimal.
 Visible, each line its own paragraph (blank lines between, no blockquote): the heading, **Outcome**,
@@ -227,7 +218,7 @@ recalled; the reviewer's model, when it differs from the session's, appended to 
 
 **Intent** <the intent statement the review ran against>
 
-**Project rules** `.agents/docs/self-review-rules.md` not present
+**Project rules** `docs/SELF-REVIEW-RULES.md` not present
 
 **Diff** `9f2c1e0b7d3a4c5e6f718293a4b5c6d7e8f90123`
 
@@ -238,7 +229,7 @@ recalled; the reviewer's model, when it differs from the session's, appended to 
 1. `src/foo.c:142` — null deref when the timer expires mid-update → **fixed**
 2. `db/updates/xyz.sql:3` — DELETE misses linked_id rows, orphans on re-run → **fixed**
 3. `src/bar.c:210` — retry loop has no backoff, hammers the API during an outage → **deferred**:
-   predates this change, author files it as a follow-up ticket
+   predates this change, goes to `ROADMAP.md` as a later milestone
 4. `src/foo.c:97` — guard duplicates the check 4 lines up → **dismissed**: mirrors the pattern in
    this file, checked sound at :61 and :88; refactor out of scope
 
@@ -263,15 +254,14 @@ the report carries the current state or Review has started.
 
 ## Wrap up
 
-Print: the report's project-relative path, with the instruction to paste its content into the PR
-description or a comment; a warning not to commit the report — a later `git add .` drags it into
-the PR — unless the project rules file says otherwise; a reminder to run the project's usual
-checks (build, lint, tests) before pushing — this skill never runs them; and that the pushed head
-must match the reported SHA: unpinned → commit, then re-invoke to stamp; any later commit or
-metadata edit → the same re-invocation: a stamp when the content held, its changed metadata
-reviewed alone, else a re-run; after autoaccept, also the commit proposal (Rounds) and, first of
-all, the findings as one bullet per disposition, empty ones omitted — each finding in a few words
-with its number and the why, a deferred one also with what to file:
+Print: the report's project-relative path, to commit on the milestone branch — a commit adding
+only reports needs no stamp, as the diff excludes them; a reminder to run the project's usual
+checks (build, lint, tests) before merging or pushing — this skill never runs them; and that the
+merged or pushed head must match the reported SHA: unpinned → commit, then re-invoke to stamp;
+any other later commit or metadata edit → the same re-invocation: a stamp when the content held,
+its changed metadata reviewed alone, else a re-run; after autoaccept, also the commit proposal
+(Rounds) and, first of all, the findings as one bullet per disposition, empty ones omitted — each
+finding in a few words with its number and the why, a deferred one also with what to file:
 
 - Fixed (<count>): …
 - Deferred (<count>): …
