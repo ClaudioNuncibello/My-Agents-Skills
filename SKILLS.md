@@ -31,7 +31,7 @@ Il nome `my-workflow` serve: la regola sui principi lo usa per trovare questa re
 | **Setup** | — | Nessuna, per ora: vedi [Cosa manca](#cosa-manca). |
 | **Scheletro** | `grill-with-docs` | Come `grill-me`, ma durante l'intervista sull'architettura scrive glossario e ADR. |
 | | `prototype` | Costruisce un prototipo usa e getta per verificare un'ipotesi rischiosa, di logica o di interfaccia. |
-| **Refine** | `refine-ticket` | Trasforma la milestone in `REQUIREMENTS.md`: il *cosa*, verificato sul codice. |
+| **Refine** | `refine-milestone` | Trasforma una milestone di `ROADMAP.md` in `REQUIREMENTS.md`: il *cosa*, verificato sul codice e sui documenti di progetto. Se la milestone è troppo grande, propone come dividerla. |
 | **Plan** | `create-implementation-plan` | Trasforma i requisiti in `PLAN.md`, un piano che una sessione nuova può eseguire. Decide il *come*, non il *cosa*. |
 | **Act** | `execute-plan-tasks` | Esegue un solo task del piano, poi si ferma per la review. |
 | **Consolidate** | `self-review` | Fa rivedere il branch della milestone a un revisore a contesto fresco, finché è pronto per il merge, e scrive `SELF-REVIEW.md`. |
@@ -80,9 +80,7 @@ Le regole valgono sempre, senza bisogno di richiamarle. Stanno in `.claude/rules
 
 - **Una skill di brainstorming per l'Ideazione.** `research` e `grill-me` aiutano a esplorare e a convergere, ma nessuna skill guida la parte divergente: generare alternative prima di sceglierne una.
 - **Una skill di Setup** (`setup-project`). Setup si ripete uguale in ogni progetto: una piccola skill potrebbe creare la struttura di [Dove stanno i file](README.md#dove-stanno-i-file).
-- **Adattare le skill di agent-toolkit al workflow.** Sono importate invariate e parlano ancora di ticket e PR:
-  - `refine-ticket` deve partire da una milestone di `ROADMAP.md`, non da un ticket;
-  - alcune skill richiamano skill che non ho importato (`fetch-ticket`, `attach-to-ticket`, `harden-artifact`, `split-plan-tasks`, `create-manual-test-instructions`) o il file `self-review-rules`.
+- **Adattare le altre skill di agent-toolkit al workflow.** Sono importate invariate e parlano ancora di ticket e PR. Alcune richiamano skill che non ho importato (`fetch-ticket`, `attach-to-ticket`, `harden-artifact`, `split-plan-tasks`, `create-manual-test-instructions`) o il file `self-review-rules`.
 - **Riallineare `handoff`**: oggi salva `docs/handoff.md`, il workflow vuole `HANDOFF.md` nella cartella della fase in corso.
 
 ## Fonti e crediti
@@ -114,7 +112,7 @@ Le licenze complete sono in [`licenses/`](licenses/).
 | [`execute-plan-tasks`](https://github.com/eai-org/agent-toolkit/tree/main/skills/execute-plan-tasks) | invariata, da adattare |
 | [`explain-in-simple-language`](https://github.com/eai-org/agent-toolkit/tree/main/skills/explain-in-simple-language) | invariata |
 | [`fresh-eyes-review`](https://github.com/eai-org/agent-toolkit/tree/main/skills/fresh-eyes-review) | invariata |
-| [`refine-ticket`](https://github.com/eai-org/agent-toolkit/tree/main/skills/refine-ticket) | invariata, da adattare |
+| `refine-milestone`, da [`refine-ticket`](https://github.com/eai-org/agent-toolkit/tree/main/skills/refine-ticket) | adattata: parte da una milestone di `ROADMAP.md` invece che da un ticket |
 | [`self-improve`](https://github.com/eai-org/agent-toolkit/tree/main/skills/self-improve) | invariata |
 | [`self-review`](https://github.com/eai-org/agent-toolkit/tree/main/skills/self-review) | invariata, da adattare |
 | regole `no-ai-attribution`, `no-nonsense-comments`, `read-other-repos-governing-docs`, `self-contained-docs` | invariate |
