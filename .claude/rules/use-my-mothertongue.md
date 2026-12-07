@@ -9,8 +9,8 @@ it in my language instead of quoting English at me; short quotes, commands and c
 
 Write in Italian the documents the workflow phases produce, because I must read and approve them:
 `IDEA.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `GLOSSARY.md`, ADRs, `REQUIREMENTS.md`, `PLAN.md`,
-`DECISIONS.md`, `SELF-REVIEW.md`, `REVIEW.md`, `HANDOFF.md`, `BUG.md`, and the merge message
-drafted in Consolidate.
+`DECISIONS.md`, `SELF-REVIEW.md`, `REVIEW.md`, `HANDOFF.md`, `BUG.md`, `ADOPTION.md`, and the merge
+messages drafted in Consolidate and Adoption.
 
 Everything else you write into files or publish stays in English: code, comments, commit messages,
 branch and file names, skills, rules, `AGENTS.md`/`CLAUDE.md`. Exception: a repo whose

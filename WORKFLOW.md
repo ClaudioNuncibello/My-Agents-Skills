@@ -6,7 +6,7 @@ Il perché del workflow, i principi e il modello dei branch sono nel [README](RE
 
 **[Ideazione](#ideazione-cosa-voglio-costruire)** `IDEA.md` → **[Setup](#setup-il-contenitore)** `AGENTS.md` → **[Scheletro](#scheletro-le-parti-e-il-loro-ordine)** `ARCHITECTURE.md`, `ROADMAP.md` → **[Refine](#refine-cosa-deve-essere-vero)** `REQUIREMENTS.md` → **[Plan](#plan-come-e-in-quali-task)** `PLAN.md` → **[Act](#act-un-task-alla-volta)** codice, `DECISIONS.md` → **[Consolidate](#consolidate-pronta-per-main)** `SELF-REVIEW.md` → **[Learn](#learn-le-lezioni-e-il-merge)** documenti aggiornati, merge su main
 
-Ideazione, Setup e Scheletro si fanno una volta sola, all'inizio del progetto. Da Refine a Learn è il ciclo, che si ripete per ogni milestone della roadmap.
+Ideazione, Setup e Scheletro si fanno una volta sola, all'inizio del progetto. Per un progetto già avviato li sostituisce l'[Adozione](#adozione-un-progetto-già-avviato). Da Refine a Learn è il ciclo, che si ripete per ogni milestone della roadmap.
 
 Ogni passo parte in una sessione nuova e riceve un file, non la chat. Prima di passare al passo successivo approvo il file e lo committo: su `main` nel livello progetto, sul branch di milestone nel ciclo. La sessione propone il messaggio di commit, il commit lo faccio io.
 
@@ -105,6 +105,20 @@ Completa `AGENTS.md` ora che lo stack è deciso. Prende i comandi solo dai file 
 - **Restituisce:** le modifiche ad `AGENTS.md` come diff (comandi verificati, regole, link ai documenti), applicate solo con il tuo ok, e la proposta del messaggio di commit.
 
 [Leggi lo SKILL.md →](.claude/skills/update-agents-md/SKILL.md)
+
+## Adozione: un progetto già avviato
+
+Al posto di Ideazione, Setup e Scheletro, quando il progetto ha già codice e documenti. Tutto avviene sul branch `adopt-workflow`, che la skill crea da `main`: ogni risultato approvato lo committi lì, e alla fine fai tu il merge `--no-ff` su `main`.
+
+### adopt-workflow
+
+Lanci sempre lo stesso comando, in una sessione nuova: la skill capisce la fase dallo stato. La prima volta rinomina `docs/` in `docs-legacy/`, confronta i vecchi documenti con il codice e scrive la mappa. Poi scrive un documento per volta. Quando è tutto spuntato chiude: controlla che non si sia perso nulla, fa una `fresh-eyes-review` e ti fa decidere sugli originali.
+
+- **Prende:** il progetto, con i suoi `.md` e il codice.
+- **Comando:** `/adopt-workflow`
+- **Restituisce:** prima `docs/ADOPTION.md`, la mappa con le domande e la checklist; poi un documento per sessione: `IDEA.md` se le fonti lo permettono, `ARCHITECTURE.md`, `ROADMAP.md` con il lavoro a metà come `m01`, `GLOSSARY.md`, gli ADR e `AGENTS.md`; infine `REVIEW.md` e la bozza del messaggio di merge. Il passo successivo è Refine di `m01`.
+
+[Leggi lo SKILL.md →](.claude/skills/adopt-workflow/SKILL.md)
 
 ## Refine: cosa deve essere vero
 

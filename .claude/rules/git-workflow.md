@@ -7,7 +7,8 @@ description: My branch model, and git is read-only except for creating the branc
 
 - `main` holds only finished milestones, plus the project-level documents committed there.
 - A phase's approved document is committed before the next phase starts: on `main` at project
-  level, on the milestone branch in the cycle.
+  level, on `adopt-workflow` during Adoption, on the milestone branch in the cycle.
+- Adoption branch `adopt-workflow` from `main`, back with a `--no-ff` merge.
 - Milestone branch `mNN-slug` from `main`, created at Refine.
 - Task branch `mNN-tK-slug` from the milestone branch, created at Act after the previous task
   entered the milestone. Tasks run in sequence.
@@ -21,8 +22,8 @@ description: My branch model, and git is read-only except for creating the branc
 
 Read-only git is always fine: `status`, `diff`, `log`, `show`, `blame`, plain `fetch`.
 
-You may create and switch to the branch the workflow calls for (milestone branch at Refine, task
-branch at Act). Say which branch you created.
+You may create and switch to the branch the workflow calls for (adoption branch at Adoption,
+milestone branch at Refine, task branch at Act). Say which branch you created.
 
 Anything else that modifies history, refs, the working tree, or a remote needs an EXPLICIT
 instruction from me, in the conversation, for that specific action. A step in a plan or other doc

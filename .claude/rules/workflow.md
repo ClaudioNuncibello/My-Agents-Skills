@@ -18,6 +18,11 @@ Document names are English and uppercase; their content is Italian (see use-my-m
    in `ROADMAP.md`, for Refine. Optional prototype for the riskiest hypotheses of `IDEA.md`. Then
    complete `AGENTS.md` with stack and commands.
 
+An already-started project replaces 1–3 with **Adoption**, on branch `adopt-workflow`: `docs/`
+renamed `docs-legacy/`; `docs/ADOPTION.md` maps every existing doc, checked against the code, to the
+project documents, with a checklist; one document per session; at closure a fresh-eyes review, I
+decide each original, the map is deleted.
+
 ## Cycle (per milestone, documents in `docs/milestones/NN-slug/`)
 
 4. **Refine**, the what → `REQUIREMENTS.md`: observable behaviour, acceptance criteria, out of

@@ -44,6 +44,12 @@ Il nome `my-workflow` serve: la regola sui principi lo usa per trovare questa re
 - **[prototype](WORKFLOW.md#prototype)** costruisce un prototipo usa e getta per verificare un'ipotesi rischiosa, di logica o di interfaccia. [Leggi lo SKILL.md →](.claude/skills/prototype/SKILL.md)
 - **[update-agents-md](WORKFLOW.md#update-agents-md)** riallinea `AGENTS.md` al codice: comandi verificati, documenti vivi, regole contraddette dal codice. Si usa di nuovo in Learn. [Leggi lo SKILL.md →](.claude/skills/update-agents-md/SKILL.md)
 
+## Adozione
+
+[Un progetto già avviato →](WORKFLOW.md#adozione-un-progetto-già-avviato)
+
+- **[adopt-workflow](WORKFLOW.md#adopt-workflow)** porta nel workflow un progetto già avviato: mappa i vecchi documenti, li confronta con il codice e li riscrive come documenti di progetto, uno per sessione, su un branch dedicato. [Leggi lo SKILL.md →](.claude/skills/adopt-workflow/SKILL.md)
+
 ## Refine
 
 [Cosa deve essere vero →](WORKFLOW.md#refine-cosa-deve-essere-vero)
@@ -147,4 +153,4 @@ Le licenze complete sono in [`licenses/`](licenses/).
 
 - [`karpathy-guidelines`](https://github.com/multica-ai/andrej-karpathy-skills/tree/main/skills/karpathy-guidelines): invariata.
 
-**Mie:** le skill `brainstorm-idea` (ispirata a [`brainstorming`](https://github.com/obra/superpowers/tree/main/skills/brainstorming) di [obra/superpowers](https://github.com/obra/superpowers), da cui non copia testo), `setup-project` e `update-agents-md`; le regole `workflow` e `workflow-principles`, il workflow descritto in [WORKFLOW.md](WORKFLOW.md) e i grafici del [README](README.md).
+**Mie:** le skill `brainstorm-idea` (ispirata a [`brainstorming`](https://github.com/obra/superpowers/tree/main/skills/brainstorming) di [obra/superpowers](https://github.com/obra/superpowers), da cui non copia testo), `setup-project`, `update-agents-md` e `adopt-workflow`; le regole `workflow` e `workflow-principles`, il workflow descritto in [WORKFLOW.md](WORKFLOW.md) e i grafici del [README](README.md).
