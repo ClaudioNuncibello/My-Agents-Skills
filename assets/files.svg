@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 568" width="1000" height="568" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 608" width="1000" height="608" role="img" aria-labelledby="title desc">
 <title id="title">Dove stanno i file</title>
-<desc id="desc">Il colore dice chi scrive il file: livello progetto, ciclo o procedure fuori ciclo. L'etichetta dice quanto vive: vivo se Learn lo tiene aggiornato, archivio se resta com'era a fine lavoro, temporaneo se si cancella a fine fase. Nella radice: AGENTS.md e GLOSSARY.md, vivi. In .claude/skills/nome/: SKILL.md, vivo. In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con un file per decisione, tutti vivi; milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, d'archivio; bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d'archivio. HANDOFF.md è temporaneo e sta nella cartella della fase in corso.</desc>
+<desc id="desc">Il colore dice chi scrive il file: livello progetto, ciclo o procedure fuori ciclo. L'etichetta dice quanto vive: vivo se Learn lo tiene aggiornato, archivio se resta com'era a fine lavoro, temporaneo se si cancella a fine fase. Nella radice: AGENTS.md e GLOSSARY.md, vivi. In .claude/skills/nome/: SKILL.md, vivo. In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con un file per decisione, tutti vivi; milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, d'archivio; bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d'archivio. HANDOFF.md è temporaneo e sta nella cartella della fase in corso. Durante l'Adozione di un progetto già avviato ci sono anche docs/ADOPTION.md e docs-legacy/, temporanei.</desc>
 <style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .tree{stroke:#afb8c1;fill:none}
@@ -122,4 +122,11 @@
 <text x="405.5" y="526.5" class="m" font-size="12.5">nella cartella della fase in corso</text>
 <rect x="860.0" y="510.0" width="100" height="24" rx="12" class="tmp" stroke-width="1.3" stroke-dasharray="4 3"/>
 <text x="910.0" y="526.5" text-anchor="middle" class="t" font-size="12.5">temporaneo</text>
+<rect x="300.0" y="549.0" width="133.2" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="311.0" y="566.5" class="t mono" font-size="11.5">docs/ADOPTION.md</text>
+<rect x="441.2" y="549.0" width="105.4" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="452.2" y="566.5" class="t mono" font-size="11.5">docs-legacy/</text>
+<text x="560.6" y="566.5" class="m" font-size="12.5">durante l'Adozione</text>
+<rect x="860.0" y="550.0" width="100" height="24" rx="12" class="tmp" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="910.0" y="566.5" text-anchor="middle" class="t" font-size="12.5">temporaneo</text>
 </svg>

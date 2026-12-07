@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 670" width="1000" height="670" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 710" width="1000" height="710" role="img" aria-labelledby="title desc">
 <title id="title">Panoramica del workflow</title>
-<desc id="desc">Livello progetto: Ideazione (facoltativa), Setup, Scheletro, eseguiti una volta. Poi il ciclo per ogni milestone: Refine, Plan, Act (per ogni task), Consolidate, Learn. Learn aggiorna i documenti di progetto. Fuori ciclo, su necessità: Handoff, Bug, Skill di progetto e Review a occhi freschi.</desc>
+<desc id="desc">Livello progetto: Ideazione (facoltativa), Setup, Scheletro, eseguiti una volta. Poi il ciclo per ogni milestone: Refine, Plan, Act (per ogni task), Consolidate, Learn. Learn aggiorna i documenti di progetto. Per un progetto già avviato, l'Adozione sostituisce le tre fasi del livello progetto e porta allo stesso ciclo. Fuori ciclo, su necessità: Handoff, Bug, Skill di progetto e Review a occhi freschi.</desc>
 <style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .ln{stroke:#8c959f;fill:none}
@@ -36,6 +36,12 @@
 <rect x="50" y="260" width="240" height="64" rx="12" class="p" stroke-width="1.6"/>
 <text x="68" y="287" class="t" font-size="15.5" font-weight="650">Scheletro</text>
 <text x="68" y="308" class="m mono" font-size="11.5">ARCHITECTURE.md · ROADMAP.md</text>
+<text x="50" y="358" class="m" font-size="12" font-style="italic">oppure, per un progetto già avviato</text>
+<rect x="50" y="368" width="240" height="64" rx="12" class="p" stroke-width="1.6"/>
+<text x="68" y="395" class="t" font-size="15.5" font-weight="650">Adozione</text>
+<text x="68" y="416" class="m mono" font-size="11.5">ADOPTION.md · docs-legacy/</text>
+<path d="M293 400.0 H336 Q346 400.0 346 390.0 V292" class="fb" stroke-width="1.6"/>
+<circle cx="346" cy="292" r="3" class="pt"/>
 <path d="M170 147 V166" class="fb" stroke-width="1.6" marker-end="url(#ah-p)"/>
 <path d="M170 237 V256" class="fb" stroke-width="1.6" marker-end="url(#ah-p)"/>
 <circle cx="660" cy="292" r="168" class="track" stroke-width="22"/>
@@ -66,21 +72,21 @@
 <text x="906.9" y="205.3" class="ct" font-size="12" font-weight="600">task</text>
 <path d="M294 292 H411.0" class="fb" stroke-width="1.8" marker-end="url(#ah-p)"/>
 <text x="353.0" y="282" text-anchor="middle" class="m" font-size="12">prossima milestone</text>
-<path d="M528.1 451.8 H186 Q170 451.8 170 435.8 V330.0" class="fb" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-p)"/>
-<text x="359.0" y="441.8" text-anchor="middle" class="m" font-size="12">se la realtà li smentisce, aggiorna i documenti di progetto</text>
-<line x1="50" y1="498" x2="950" y2="498" class="ln" stroke-width="1" stroke-dasharray="2 4"/>
-<text x="50" y="522" class="ot" font-size="12" font-weight="700" letter-spacing="1.5">FUORI CICLO</text>
-<text x="154" y="522" class="m" font-size="12.5">solo quando serve</text>
-<rect x="50" y="536" width="430" height="48" rx="24" class="o" stroke-width="1.6"/>
-<text x="72" y="565" class="t" font-size="15" font-weight="650">Handoff<tspan class="m" font-size="12.5" font-weight="400" dx="10">interrompere a metà e riprendere</tspan></text>
-<text x="460" y="565" text-anchor="end" class="ot mono" font-size="11.5">HANDOFF.md</text>
-<rect x="520" y="536" width="430" height="48" rx="24" class="o" stroke-width="1.6"/>
-<text x="542" y="565" class="t" font-size="15" font-weight="650">Bug<tspan class="m" font-size="12.5" font-weight="400" dx="10">correggere un comportamento su main</tspan></text>
-<text x="930" y="565" text-anchor="end" class="ot mono" font-size="11.5">BUG.md</text>
-<rect x="50" y="596" width="430" height="48" rx="24" class="o" stroke-width="1.6"/>
-<text x="72" y="625" class="t" font-size="15" font-weight="650">Skill di progetto<tspan class="m" font-size="12.5" font-weight="400" dx="10">insegnare una procedura</tspan></text>
-<text x="460" y="625" text-anchor="end" class="ot mono" font-size="11.5">SKILL.md</text>
-<rect x="520" y="596" width="430" height="48" rx="24" class="o" stroke-width="1.6"/>
-<text x="542" y="625" class="t" font-size="15" font-weight="650">Review a occhi freschi<tspan class="m" font-size="12.5" font-weight="400" dx="10">controllo indipendente</tspan></text>
-<text x="930" y="625" text-anchor="end" class="ot mono" font-size="11.5">REVIEW.md</text>
+<path d="M608.1 484.8 V498.7774947375858 Q608.1 512.7774947375858 594.1 512.7774947375858 H42 Q28 512.7774947375858 28 498.7774947375858 V306 Q28 292 42 292 H45" class="fb" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-p)"/>
+<text x="449.0" y="502.7774947375858" text-anchor="middle" class="m" font-size="12">se la realtà li smentisce, aggiorna i documenti di progetto</text>
+<line x1="50" y1="540.7774947375858" x2="950" y2="540.7774947375858" class="ln" stroke-width="1" stroke-dasharray="2 4"/>
+<text x="50" y="564.7774947375858" class="ot" font-size="12" font-weight="700" letter-spacing="1.5">FUORI CICLO</text>
+<text x="154" y="564.7774947375858" class="m" font-size="12.5">solo quando serve</text>
+<rect x="50" y="578.7774947375858" width="430" height="48" rx="24" class="o" stroke-width="1.6"/>
+<text x="72" y="607.7774947375858" class="t" font-size="15" font-weight="650">Handoff<tspan class="m" font-size="12.5" font-weight="400" dx="10">interrompere a metà e riprendere</tspan></text>
+<text x="460" y="607.7774947375858" text-anchor="end" class="ot mono" font-size="11.5">HANDOFF.md</text>
+<rect x="520" y="578.7774947375858" width="430" height="48" rx="24" class="o" stroke-width="1.6"/>
+<text x="542" y="607.7774947375858" class="t" font-size="15" font-weight="650">Bug<tspan class="m" font-size="12.5" font-weight="400" dx="10">correggere un comportamento su main</tspan></text>
+<text x="930" y="607.7774947375858" text-anchor="end" class="ot mono" font-size="11.5">BUG.md</text>
+<rect x="50" y="638.7774947375858" width="430" height="48" rx="24" class="o" stroke-width="1.6"/>
+<text x="72" y="667.7774947375858" class="t" font-size="15" font-weight="650">Skill di progetto<tspan class="m" font-size="12.5" font-weight="400" dx="10">insegnare una procedura</tspan></text>
+<text x="460" y="667.7774947375858" text-anchor="end" class="ot mono" font-size="11.5">SKILL.md</text>
+<rect x="520" y="638.7774947375858" width="430" height="48" rx="24" class="o" stroke-width="1.6"/>
+<text x="542" y="667.7774947375858" class="t" font-size="15" font-weight="650">Review a occhi freschi<tspan class="m" font-size="12.5" font-weight="400" dx="10">controllo indipendente</tspan></text>
+<text x="930" y="667.7774947375858" text-anchor="end" class="ot mono" font-size="11.5">REVIEW.md</text>
 </svg>

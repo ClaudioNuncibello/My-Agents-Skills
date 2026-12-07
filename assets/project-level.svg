@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 550" width="1000" height="550" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 726" width="1000" height="726" role="img" aria-labelledby="title desc">
 <title id="title">Il livello progetto: Ideazione, Setup, Scheletro</title>
-<desc id="desc">Ideazione: Cosa voglio costruire, e perché? Esploro problema, contesto, alternative; Cerco strumenti che non conosco; Scelgo una direzione. Produce IDEA.md, appunti di esplorazione. Setup: Dove vivrà il progetto? Creo la repo; AGENTS.md minimo. Produce AGENTS.md. Scheletro: Di quali parti è fatto, e in che ordine le costruisco? Intervista sull'architettura; Glossario e decisioni (ADR); Roadmap divisa in milestone; Prototipo, se serve. Produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/, AGENTS.md completo.</desc>
+<desc id="desc">Ideazione: Cosa voglio costruire, e perché? Esploro problema, contesto, alternative; Cerco strumenti che non conosco; Scelgo una direzione. Produce IDEA.md, appunti di esplorazione. Setup: Dove vivrà il progetto? Creo la repo; AGENTS.md minimo. Produce AGENTS.md. Scheletro: Di quali parti è fatto, e in che ordine le costruisco? Intervista sull'architettura; Glossario e decisioni (ADR); Roadmap divisa in milestone; Prototipo, se serve. Produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/, AGENTS.md completo. Oppure, per un progetto già avviato, l'Adozione al posto delle tre fasi, sul branch adopt-workflow: mappa (docs/ diventa docs-legacy/, i vecchi documenti confrontati con il codice), un documento per sessione, chiusura con review e decisione sugli originali. Produce ADOPTION.md, temporaneo, e gli stessi documenti delle tre fasi.</desc>
 <style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .card{fill:#f6f8fa;stroke:#d0d7de}
@@ -115,6 +115,29 @@
 <text x="816.5" y="471.5" class="t mono" font-size="11.5">docs/adr/</text>
 <rect x="696.0" y="488.0" width="149.1" height="26" rx="7" class="p" stroke-width="1.2"/>
 <text x="708.0" y="505.5" class="t mono" font-size="11.5">AGENTS.md completo</text>
+<rect x="24" y="560" width="952" height="150" rx="16" class="card" stroke-width="1.3"/>
+<text x="44" y="590" class="pt" font-size="12" font-weight="700" letter-spacing="1.5">OPPURE</text>
+<text x="44" y="616" class="t" font-size="19" font-weight="700">Adozione</text>
+<text x="44" y="642" class="m" font-size="14" font-style="italic">Il progetto ha già</text>
+<text x="44" y="661" class="m" font-size="14" font-style="italic">codice e documenti?</text>
+<rect x="284" y="582" width="196" height="58" rx="10" class="p" stroke-width="1.3"/>
+<text x="298" y="605" class="t" font-size="14.5" font-weight="650">Mappa</text>
+<text x="298" y="626" class="m" font-size="12.5">docs/ diventa docs-legacy/</text>
+<rect x="522" y="582" width="196" height="58" rx="10" class="p" stroke-width="1.3"/>
+<text x="536" y="605" class="t" font-size="14.5" font-weight="650">Scrittura</text>
+<text x="536" y="626" class="m" font-size="12.5">un documento per sessione</text>
+<path d="M485 611 H517" class="pl" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="760" y="582" width="196" height="58" rx="10" class="p" stroke-width="1.3"/>
+<text x="774" y="605" class="t" font-size="14.5" font-weight="650">Chiusura</text>
+<text x="774" y="626" class="m" font-size="12.5">review, poi gli originali</text>
+<path d="M723 611 H755" class="pl" stroke-width="1.6" marker-end="url(#ah)"/>
+<line x1="284" y1="658" x2="956" y2="658" class="sep" stroke-width="1"/>
+<text x="284" y="685" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>
+<rect x="358.0" y="668" width="100.5" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="370.0" y="685.5" class="t mono" font-size="11.5">ADOPTION.md</text>
+<rect x="466.4" y="668" width="234.0" height="26" rx="7" class="p" stroke-width="1.2"/>
+<text x="478.4" y="685.5" class="t" font-size="12">gli stessi documenti delle tre fasi</text>
+<text x="956" y="685" text-anchor="end" class="m mono" font-size="11.5">branch adopt-workflow</text>
 <path d="M329.0 68 H346.0" class="pl" stroke-width="1.8" marker-end="url(#ah)"/>
 <path d="M655.0 68 H672.0" class="pl" stroke-width="1.8" marker-end="url(#ah)"/>
 </svg>

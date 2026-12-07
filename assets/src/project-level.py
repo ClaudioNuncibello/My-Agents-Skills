@@ -1,9 +1,11 @@
-"""Genera assets/project-level.svg: le tre fasi del livello progetto affiancate.
+"""Genera assets/project-level.svg: le tre fasi del livello progetto affiancate, e sotto l'Adozione che le sostituisce.
 Uso: python3 assets/src/project-level.py assets/project-level.svg
 """
 import sys
 
-W, H = 1000, 550
+W, CARD_H = 1000, 518
+BAND_Y, BAND_H = 16 + CARD_H + 26, 150
+H = BAND_Y + BAND_H + 16
 M, G = 24, 26                       # margine esterno, spazio tra colonne
 CW = (W - 2 * M - 2 * G) / 3        # larghezza colonna
 PAD = 20
@@ -38,7 +40,9 @@ a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" he
 a('<title id="title">Il livello progetto: Ideazione, Setup, Scheletro</title>')
 a('<desc id="desc">' + ' '.join(
     f'{c["name"]}: {" ".join(c["q"]).strip()} {"; ".join(c["bullets"])}. Produce {", ".join(c["files"])}.'
-    for c in cols) + '</desc>')
+    for c in cols) + ' Oppure, per un progetto già avviato, l\'Adozione al posto delle tre fasi, sul branch adopt-workflow: '
+  'mappa (docs/ diventa docs-legacy/, i vecchi documenti confrontati con il codice), un documento per sessione, chiusura con review e decisione sugli originali. '
+  'Produce ADOPTION.md, temporaneo, e gli stessi documenti delle tre fasi.</desc>')
 a('''<style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .card{fill:#f6f8fa;stroke:#d0d7de}
@@ -120,7 +124,7 @@ schemas = dict(diverge=schema_diverge, tree=schema_tree, skeleton=schema_skeleto
 for i, c in enumerate(cols):
     x = M + i * (CW + G)
     y = TOP
-    ch = H - TOP - 16
+    ch = CARD_H
     dash = ' stroke-dasharray="6 4"' if c["dashed"] else ''
     a(f'<rect x="{x:.1f}" y="{y}" width="{CW:.1f}" height="{ch}" rx="16" class="{"cardd" if c["dashed"] else "card"}" stroke-width="1.3"{dash}/>')
     ix = x + PAD
@@ -148,6 +152,34 @@ for i, c in enumerate(cols):
         a(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cw:.1f}" height="{CHIP_H}" rx="7" class="p" stroke-width="1.2"/>')
         a(f'<text x="{cx+12:.1f}" y="{cy+17.5:.1f}" class="t{" mono" if mono else ""}" font-size="{11.5 if mono else 12}">{f}</text>')
         cx += cw + 8
+
+# adozione: l'alternativa alle tre fasi
+bx, by, bw = M, BAND_Y, W - 2 * M
+a(f'<rect x="{bx}" y="{by}" width="{bw}" height="{BAND_H}" rx="16" class="card" stroke-width="1.3"/>')
+ix = bx + PAD
+a(f'<text x="{ix}" y="{by+30}" class="pt" font-size="12" font-weight="700" letter-spacing="1.5">OPPURE</text>')
+a(f'<text x="{ix}" y="{by+56}" class="t" font-size="19" font-weight="700">Adozione</text>')
+a(f'<text x="{ix}" y="{by+82}" class="m" font-size="14" font-style="italic">Il progetto ha già</text>')
+a(f'<text x="{ix}" y="{by+101}" class="m" font-size="14" font-style="italic">codice e documenti?</text>')
+steps = [("Mappa", "docs/ diventa docs-legacy/"), ("Scrittura", "un documento per sessione"),
+         ("Chiusura", "review, poi gli originali")]
+SX, SW, SG = ix + 240, 196, 42
+for k, (name, desc) in enumerate(steps):
+    sx = SX + k * (SW + SG)
+    a(f'<rect x="{sx}" y="{by+22}" width="{SW}" height="58" rx="10" class="p" stroke-width="1.3"/>')
+    a(f'<text x="{sx+14}" y="{by+45}" class="t" font-size="14.5" font-weight="650">{name}</text>')
+    a(f'<text x="{sx+14}" y="{by+66}" class="m" font-size="12.5">{desc}</text>')
+    if k:
+        a(f'<path d="M{sx-SG+5} {by+51} H{sx-5}" class="pl" stroke-width="1.6" marker-end="url(#ah)"/>')
+a(f'<line x1="{SX}" y1="{by+98}" x2="{bx+bw-PAD}" y2="{by+98}" class="sep" stroke-width="1"/>')
+a(f'<text x="{SX}" y="{by+125}" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>')
+cx = SX + 74
+for f, mono in (("ADOPTION.md", True), ("gli stessi documenti delle tre fasi", False)):
+    cw = len(f) * (CHAR_W if mono else 6.0) + 24
+    a(f'<rect x="{cx:.1f}" y="{by+108}" width="{cw:.1f}" height="{CHIP_H}" rx="7" class="p" stroke-width="1.2"/>')
+    a(f'<text x="{cx+12:.1f}" y="{by+125.5}" class="t{" mono" if mono else ""}" font-size="{11.5 if mono else 12}">{f}</text>')
+    cx += cw + 8
+a(f'<text x="{bx+bw-PAD}" y="{by+125}" text-anchor="end" class="m mono" font-size="11.5">branch adopt-workflow</text>')
 
 # frecce tra colonne
 for i in range(2):

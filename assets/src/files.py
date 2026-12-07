@@ -26,7 +26,7 @@ rows = [
     (2, "reviews/01-oggetto/", ["REVIEW.md"], "o", "archivio", "review fuori da una milestone"),
 ]
 HY = TY + len(rows) * RH + 34    # riga di HANDOFF.md, sotto la linea
-H = HY + 46
+H = HY + RH + 46
 
 o = []
 a = o.append
@@ -44,7 +44,8 @@ a('<desc id="desc">Il colore dice chi scrive il file: livello progetto, ciclo o 
   'In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con un file per decisione, tutti vivi; '
   'milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, d\'archivio; '
   'bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d\'archivio. '
-  'HANDOFF.md è temporaneo e sta nella cartella della fase in corso.</desc>')
+  'HANDOFF.md è temporaneo e sta nella cartella della fase in corso. '
+  'Durante l\'Adozione di un progetto già avviato ci sono anche docs/ADOPTION.md e docs-legacy/, temporanei.</desc>')
 a('''<style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .tree{stroke:#afb8c1;fill:none}
@@ -140,6 +141,9 @@ a(f'<text x="{X0}" y="{HY+4.5}" class="m" font-size="12.5" font-style="italic">s
 nx = chips(FX, HY - 13, ["HANDOFF.md"], "o")
 a(f'<text x="{nx+6:.1f}" y="{HY+4.5}" class="m" font-size="12.5">nella cartella della fase in corso</text>')
 life(LX, HY - 12, "temporaneo")
+nx = chips(FX, HY + RH - 13, ["docs/ADOPTION.md", "docs-legacy/"], "p")
+a(f'<text x="{nx+6:.1f}" y="{HY+RH+4.5}" class="m" font-size="12.5">durante l\'Adozione</text>')
+life(LX, HY + RH - 12, "temporaneo")
 
 a('</svg>')
 open(sys.argv[1], 'w').write('\n'.join(o) + '\n')

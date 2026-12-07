@@ -1,6 +1,6 @@
 import math, sys
 
-W, H = 1000, 670
+W, H = 1000, 710
 CX, CY, R = 660, 292, 168
 BW, BH = 152, 58          # cycle box
 PW, PH = 240, 64          # project box
@@ -13,7 +13,7 @@ a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" he
 a('<title id="title">Panoramica del workflow</title>')
 a('<desc id="desc">Livello progetto: Ideazione (facoltativa), Setup, Scheletro, eseguiti una volta. '
   'Poi il ciclo per ogni milestone: Refine, Plan, Act (per ogni task), Consolidate, Learn. '
-  'Learn aggiorna i documenti di progetto. Fuori ciclo, su necessità: Handoff, Bug, Skill di progetto e Review a occhi freschi.</desc>')
+  'Learn aggiorna i documenti di progetto. Per un progetto già avviato, l\'Adozione sostituisce le tre fasi del livello progetto e porta allo stesso ciclo. Fuori ciclo, su necessità: Handoff, Bug, Skill di progetto e Review a occhi freschi.</desc>')
 a('''<style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .ln{stroke:#8c959f;fill:none}
@@ -54,6 +54,15 @@ for name, tag, outp, y, dashed in proj:
     a(f'<text x="{PX+18}" y="{y+27}" class="t" font-size="15.5" font-weight="650">{name}'
       + (f'<tspan class="m" font-size="12" font-weight="400" dx="8">{tag}</tspan>' if tag else '') + '</text>')
     a(f'<text x="{PX+18}" y="{y+48}" class="m mono" font-size="11.5">{outp}</text>')
+# adoption: the alternative entry for an already-started project
+AY = CY + PH // 2 + 44
+a(f'<text x="{PX}" y="{AY-10}" class="m" font-size="12" font-style="italic">oppure, per un progetto già avviato</text>')
+a(f'<rect x="{PX}" y="{AY}" width="{PW}" height="{PH}" rx="12" class="p" stroke-width="1.6"/>')
+a(f'<text x="{PX+18}" y="{AY+27}" class="t" font-size="15.5" font-weight="650">Adozione</text>')
+a(f'<text x="{PX+18}" y="{AY+48}" class="m mono" font-size="11.5">ADOPTION.md · docs-legacy/</text>')
+JX = PX + PW + 56
+a(f'<path d="M{PX+PW+3} {AY+PH/2} H{JX-10} Q{JX} {AY+PH/2} {JX} {AY+PH/2-10} V{CY}" class="fb" stroke-width="1.6"/>')
+a(f'<circle cx="{JX}" cy="{CY}" r="3" class="pt"/>')
 # arrows between project boxes
 cxp = PX + PW // 2
 for (_, _, _, y1, _), (_, _, _, y2, _) in zip(proj, proj[1:]):
@@ -118,12 +127,13 @@ a(f'<text x="{mid:.1f}" y="{CY-10}" text-anchor="middle" class="m" font-size="12
 
 # feedback Learn -> project level
 lx2, ly2 = centers[4]
-fx = PX + PW // 2
-a(f'<path d="M{lx2-BW/2-4:.1f} {ly2:.1f} H{fx+16} Q{fx} {ly2:.1f} {fx} {ly2-16:.1f} V{CY+PH/2+6}" class="fb" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-p)"/>')
-a(f'<text x="{(fx+lx2-BW/2)/2+8:.1f}" y="{ly2-10:.1f}" text-anchor="middle" class="m" font-size="12">se la realtà li smentisce, aggiorna i documenti di progetto</text>')
+fx = PX - 22
+FBY = ly2 + BH / 2 + 32
+a(f'<path d="M{lx2:.1f} {ly2+BH/2+4:.1f} V{FBY-14} Q{lx2:.1f} {FBY} {lx2-14:.1f} {FBY} H{fx+14} Q{fx} {FBY} {fx} {FBY-14} V{CY+14} Q{fx} {CY} {fx+14} {CY} H{PX-5}" class="fb" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-p)"/>')
+a(f'<text x="{(PX+PW+lx2)/2:.1f}" y="{FBY-10}" text-anchor="middle" class="m" font-size="12">se la realtà li smentisce, aggiorna i documenti di progetto</text>')
 
 # ---------- out of cycle ----------
-oy = 522
+oy = FBY + 52
 a(f'<line x1="{PX}" y1="{oy-24}" x2="{W-PX}" y2="{oy-24}" class="ln" stroke-width="1" stroke-dasharray="2 4"/>')
 a(f'<text x="{PX}" y="{oy}" class="ot" font-size="12" font-weight="700" letter-spacing="1.5">FUORI CICLO</text>')
 a(f'<text x="{PX+104}" y="{oy}" class="m" font-size="12.5">solo quando serve</text>')

@@ -3,12 +3,12 @@
 **Il mio workflow per costruire progetti insieme a un agente AI**: dall'idea grezza al codice su main, una fase alla volta.
 
 <p align="center">
-  <img src="assets/workflow-overview.svg" alt="Panoramica del workflow: il livello progetto (Ideazione, Setup, Scheletro) porta al ciclo che si ripete per ogni milestone (Refine, Plan, Act, Consolidate, Learn); Handoff, Bug, Skill di progetto e Review a occhi freschi sono procedure fuori ciclo" width="100%">
+  <img src="assets/workflow-overview.svg" alt="Panoramica del workflow: il livello progetto (Ideazione, Setup, Scheletro, oppure l'Adozione per un progetto già avviato) porta al ciclo che si ripete per ogni milestone (Refine, Plan, Act, Consolidate, Learn); Handoff, Bug, Skill di progetto e Review a occhi freschi sono procedure fuori ciclo" width="100%">
 </p>
 
 Ogni progetto attraversa due livelli:
 
-- **Livello progetto**, una volta sola: si esplora l'idea, si prepara il contenitore, si disegnano lo scheletro e la roadmap.
+- **Livello progetto**, una volta sola: si esplora l'idea, si prepara il contenitore, si disegnano lo scheletro e la roadmap. Un progetto già avviato ci arriva con l'Adozione.
 - **Ciclo**, per ogni milestone della roadmap: si decide *cosa* fare, poi *come* farlo, lo si fa un task alla volta, lo si verifica e si impara.
 
 Ogni fase finisce con un documento, e la fase successiva riparte da quel documento, non dalla memoria della chat. Quando il lavoro smentisce il disegno iniziale, Learn riporta la correzione nei documenti di progetto.
@@ -51,12 +51,13 @@ Il primo e il secondo principio si sostengono a vicenda: siccome ogni passaggio 
 Si percorre una volta sola, all'inizio. Costruisce i documenti che descrivono il progetto intero e che il ciclo userà come bussola.
 
 <p align="center">
-  <img src="assets/project-level.svg" alt="Le tre fasi del livello progetto. 01 Ideazione, facoltativa: cosa voglio costruire e perché; si diverge esplorando problema, contesto, alternative e strumenti, poi si converge su una direzione; produce IDEA.md e gli appunti di esplorazione. 02 Setup: dove vivrà il progetto; si crea la repo con un AGENTS.md minimo. 03 Scheletro: di quali parti è fatto e in che ordine costruirle; con un'intervista sull'architettura nascono glossario, decisioni e roadmap a milestone, più un prototipo se serve; produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/ e AGENTS.md completo." width="100%">
+  <img src="assets/project-level.svg" alt="Le tre fasi del livello progetto. 01 Ideazione, facoltativa: cosa voglio costruire e perché; si diverge esplorando problema, contesto, alternative e strumenti, poi si converge su una direzione; produce IDEA.md e gli appunti di esplorazione. 02 Setup: dove vivrà il progetto; si crea la repo con un AGENTS.md minimo. 03 Scheletro: di quali parti è fatto e in che ordine costruirle; con un'intervista sull'architettura nascono glossario, decisioni e roadmap a milestone, più un prototipo se serve; produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/ e AGENTS.md completo. Oppure, per un progetto che ha già codice e documenti, l'Adozione al posto delle tre fasi, sul branch adopt-workflow: mappa, in cui docs/ diventa docs-legacy/; un documento per sessione; chiusura con review e decisione sugli originali; produce ADOPTION.md e gli stessi documenti delle tre fasi." width="100%">
 </p>
 
 - **Ideazione** è l'unica fase *divergente* del workflow: prima allarga il campo, poi lo restringe. Il risultato, `IDEA.md`, è il cuore del progetto: problema, visione, cosa lo rende diverso, ipotesi da verificare, cosa resta fuori. Se l'idea è già chiara, la si può saltare.
 - **Setup** prepara solo il contenitore. `AGENTS.md` resta minimo apposta: stack e comandi non si conoscono ancora.
 - **Scheletro** produce due documenti separati: `ARCHITECTURE.md` (quali componenti, come comunicano) e `ROADMAP.md` (in che ordine costruirli, diviso in milestone). Restano separati perché cambiano a ritmi diversi: l'architettura di rado, la roadmap a ogni ciclo. Se un'ipotesi di `IDEA.md` è rischiosa, un prototipo la verifica prima di investire nel ciclo.
+- **Adozione** sostituisce le tre fasi quando il progetto ha già codice e documenti. I vecchi documenti finiscono in `docs-legacy/` e una mappa, `ADOPTION.md`, dice dove va ogni loro parte dopo averla confrontata con il codice. Poi si scrive un documento per sessione, e alla fine una review a occhi freschi controlla che non si sia perso nulla prima che io decida cosa fare degli originali.
 
 ## Il ciclo
 
@@ -101,7 +102,7 @@ Non fanno parte della sequenza delle fasi: si usano solo quando servono, in qual
 Ogni documento ha un posto fisso, così sia io sia l'agente sappiamo dove cercarlo.
 
 <p align="center">
-  <img src="assets/files.svg" alt="La disposizione dei file in un progetto. Il colore dice chi scrive il file: livello progetto, ciclo o fuori ciclo. L'etichetta dice quanto vive: vivo se Learn lo tiene aggiornato, archivio se non cambia più, temporaneo se si cancella. Nella radice AGENTS.md e GLOSSARY.md, vivi. In .claude/skills/nome/ SKILL.md, vivo. In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con una decisione per file, tutti vivi; milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d'archivio. HANDOFF.md, temporaneo, sta nella cartella della fase in corso." width="100%">
+  <img src="assets/files.svg" alt="La disposizione dei file in un progetto. Il colore dice chi scrive il file: livello progetto, ciclo o fuori ciclo. L'etichetta dice quanto vive: vivo se Learn lo tiene aggiornato, archivio se non cambia più, temporaneo se si cancella. Nella radice AGENTS.md e GLOSSARY.md, vivi. In .claude/skills/nome/ SKILL.md, vivo. In docs/: ideation/ con IDEA.md, skeleton/ con ARCHITECTURE.md e ROADMAP.md, adr/ con una decisione per file, tutti vivi; milestones/01-nome/ con REQUIREMENTS.md, PLAN.md, DECISIONS.md e SELF-REVIEW.md, bugs/01-nome/ con BUG.md e reviews/01-oggetto/ con REVIEW.md, d'archivio. HANDOFF.md, temporaneo, sta nella cartella della fase in corso. Durante l'Adozione ci sono anche docs/ADOPTION.md e docs-legacy/, temporanei." width="100%">
 </p>
 
 - **Nella radice** restano solo i file che l'agente deve trovare da solo: `AGENTS.md`, `GLOSSARY.md` e le skill del progetto. Tutto il resto sta in `docs/`.
@@ -119,4 +120,5 @@ I branch seguono il ciclo: uno per milestone, uno piccolo per ogni task. Su main
 - **Main resta stabile.** Contiene solo milestone complete, più i documenti del livello progetto, e `git log --merges` su main elenca le milestone consegnate.
 - **Un task, un commit.** I task vanno in sequenza: ogni branch di task parte dal branch di milestone dopo lo squash del precedente. Una milestone di tre task diventa tre commit leggibili.
 - **I bug partono da main.** Il branch `fix-…` torna su main, poi main entra nel branch della milestone aperta.
+- **L'Adozione ha il suo branch.** `adopt-workflow` parte da main e ci torna con un merge `--no-ff` quando i documenti sono pronti.
 - **Nomi con il trattino:** `m01-t1-item-model`, non `m01/t1`. Git non ammette un branch che ha per prefisso il nome di un altro branch seguito da `/`.
