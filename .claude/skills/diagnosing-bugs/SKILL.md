@@ -1,6 +1,10 @@
 ---
 name: diagnosing-bugs
 description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+license: MIT
+metadata:
+  version: "1.0"
+  adapted-from: "diagnosing-bugs of https://github.com/mattpocock/skills"
 ---
 
 # Diagnosing Bugs
@@ -14,6 +18,14 @@ When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear me
 This skill has you show commands, outputs and captured artifacts. **Redact every secret first**: write `<REDACTED>` in its place. Build loops against env vars, so the credential stays in the environment rather than in what you show. Captured artifacts carry auth headers: quote only the lines that carry the signal.
 
 If the redacted output is not enough to diagnose the bug, say so and ask the user.
+
+## BUG.md
+
+Wrong behaviour already on `main` gets `docs/bugs/NN-<slug>/BUG.md`, `NN` the next free number. An error found only on an open milestone branch gets none: it is fixed within that branch's task.
+
+- Phase 2 done → write the **symptom** and the **repro**: the minimised scenario and the loop command.
+- Phase 4 done → add the **diagnosis**: the confirmed hypothesis with its evidence, and the falsified ones. Then stop: the user approves the root cause before Phase 5. A fix needing new design or more than one session → propose a milestone in `ROADMAP.md` instead.
+- Phase 6 done → add the **fix** (the regression test, or the missing seam) and the **lesson**, if any.
 
 ## Phase 1: Build a feedback loop
 

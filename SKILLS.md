@@ -117,7 +117,7 @@ Le licenze complete sono in [`licenses/`](licenses/).
 **[Matt Pocock](https://github.com/mattpocock), [mattpocock/skills](https://github.com/mattpocock/skills)** (MIT). Versioni prese il 6 dicembre 2026.
 
 - [`codebase-design`](https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design): invariata.
-- [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs): invariata.
+- [`diagnosing-bugs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs): adattata, per un bug già su `main` scrive `BUG.md` e si ferma finché non approvi la causa.
 - [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling): invariata.
 - [`grill-me`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me): invariata.
 - [`grill-with-docs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs): invariata.
@@ -134,7 +134,7 @@ Le licenze complete sono in [`licenses/`](licenses/).
 - [`create-implementation-plan`](https://github.com/eai-org/agent-toolkit/tree/main/skills/create-implementation-plan): adattata, parte dal `REQUIREMENTS.md` di una milestone e scrive `PLAN.md` nella stessa cartella.
 - [`execute-plan-tasks`](https://github.com/eai-org/agent-toolkit/tree/main/skills/execute-plan-tasks): adattata, lavora su un branch per task e propone `/self-review` solo alla fine del piano.
 - [`explain-in-simple-language`](https://github.com/eai-org/agent-toolkit/tree/main/skills/explain-in-simple-language): invariata.
-- [`fresh-eyes-review`](https://github.com/eai-org/agent-toolkit/tree/main/skills/fresh-eyes-review): invariata.
+- [`fresh-eyes-review`](https://github.com/eai-org/agent-toolkit/tree/main/skills/fresh-eyes-review): adattata, quando la lanci tu ti fa decidere ogni problema e scrive `REVIEW.md`.
 - `refine-milestone`, da [`refine-ticket`](https://github.com/eai-org/agent-toolkit/tree/main/skills/refine-ticket): adattata, parte da una milestone di `ROADMAP.md` invece che da un ticket.
 - [`self-improve`](https://github.com/eai-org/agent-toolkit/tree/main/skills/self-improve): invariata.
 - [`self-review`](https://github.com/eai-org/agent-toolkit/tree/main/skills/self-review): adattata, rivede il branch di milestone rispetto a `main` e scrive `SELF-REVIEW.md` nella cartella della milestone.

@@ -232,7 +232,7 @@ Per un comportamento sbagliato già su `main`. Un errore sul branch di una miles
 
 - **Prende:** il sintomo e come riprodurlo.
 - **Comando:** "diagnostica: dopo il riavvio i duplicati ricompaiono"
-- **Restituisce:** la causa, con le prove. `docs/bugs/01-duplicati-al-riavvio/BUG.md` non lo scrive la skill: va chiesto nel prompt.
+- **Restituisce:** `docs/bugs/01-duplicati-al-riavvio/BUG.md`, con il sintomo, la riproduzione e la causa con le prove. La skill si ferma finché non approvi la causa; dopo il fix aggiunge al file il test di regressione e la lezione.
 
 [Leggi lo SKILL.md →](.claude/skills/diagnosing-bugs/SKILL.md)
 
@@ -262,7 +262,7 @@ Un sub-agent rivede un oggetto senza la chat e senza i ragionamenti di chi l'ha 
 
 - **Prende:** l'oggetto da rivedere e una riga su cosa dovrebbe fare.
 - **Comando:** `/fresh-eyes-review docs/milestones/01-fetch-dedupe/PLAN.md rispetto a REQUIREMENTS.md`
-- **Restituisce:** i problemi trovati, ognuno con la posizione e uno scenario concreto in cui qualcosa si rompe. Per ognuno decidi tu: correggere, scartare o rimandare. `REVIEW.md` non lo scrive la skill: va chiesto alla fine.
+- **Restituisce:** i problemi trovati, ognuno con la posizione e uno scenario concreto in cui qualcosa si rompe. Per ognuno decidi tu: correggere, scartare o rimandare. Poi la skill scrive `REVIEW.md` accanto all'oggetto rivisto, qui `docs/milestones/01-fetch-dedupe/REVIEW.md`; per un branch o una zona di codice, `docs/reviews/NN-nome/REVIEW.md`.
 
 [Leggi lo SKILL.md →](.claude/skills/fresh-eyes-review/SKILL.md)
 

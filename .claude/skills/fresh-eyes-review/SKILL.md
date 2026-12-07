@@ -5,7 +5,8 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.4"
+  version: "1.0"
+  adapted-from: "fresh-eyes-review 1.4 of https://github.com/eai-org/agent-toolkit"
 ---
 
 # Fresh-eyes review
@@ -77,4 +78,14 @@ artifacts.
 4. **Report back.** Relay every finding intact — location and failure scenario included — plus
    whatever else the reviewer was instructed to return; add the session's own assessment when
    useful, but never silently drop or soften a finding. What to do with the findings is the
-   caller's decision, not this skill's. Done when every reviewer finding appears in the report.
+   caller's decision: a driving skill stops here, keeping its own record. Done when every reviewer
+   finding appears in the report.
+5. **Record**, when the user invoked the review. Walk the findings one at a time, recommending a
+   disposition with a one-line why; the user decides: **fix** (applied to the working tree,
+   committing stays the user's), **dismiss** with a reason a maintainer can evaluate, or **defer**
+   with its destination (`ROADMAP.md`, a `BUG.md`, a `PLAN.md` task). Then write `REVIEW.md` beside
+   the reviewed object when it is a document or a folder, else `docs/reviews/NN-<slug>/REVIEW.md`,
+   `NN` the next free number; never overwrite, take the next free `REVIEW-2.md`, `-3`, … instead.
+   It holds the intent, the changeset, what the reviewer did not read, and one line per finding:
+   location, failure, disposition and its why. Done when every finding carries the user's
+   disposition and appears in the file.
