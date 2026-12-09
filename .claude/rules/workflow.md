@@ -17,8 +17,8 @@ Document names are English and uppercase; their content is Italian (see use-my-m
    `GLOSSARY.md` and `docs/adr/`. No observable behaviour (outputs, errors, edge cases): such a
    question waits in a `## Domande per la roadmap` section of it. Then `docs/skeleton/ROADMAP.md`
    (milestones in build order), each question moved under its milestone, for Refine. Optional
-   prototype for the riskiest hypotheses of `IDEA.md`. Then complete `AGENTS.md` with stack and
-   commands.
+   prototype for the riskiest hypotheses of `IDEA.md`. Then complete `AGENTS.md` with commands and
+   links to the docs.
 
 An already-started project replaces 1–3 with **Adoption**, on branch `adopt-workflow`: `docs/`
 renamed `docs-legacy/`; `docs/ADOPTION.md` maps every existing doc, checked against the code, to the

@@ -82,9 +82,9 @@ L'intervista sull'architettura: quali componenti, cosa fa ognuno, come comunican
 
 Facoltativo. Costruisce codice usa e getta per verificare un'ipotesi rischiosa di `IDEA.md` prima di investire nel ciclo. Ha due forme: una per la logica e una per l'interfaccia.
 
-- **Prende:** l'ipotesi da verificare, da `IDEA.md`.
+- **Prende:** un'ipotesi `da verificare` di `ARCHITECTURE.md`.
 - **Comando:** "fammi un prototipo per vedere se il confronto dei titoli basta a trovare i duplicati"
-- **Restituisce:** un prototipo che si avvia con un comando e la risposta alla domanda. L'esito aggiorna `ARCHITECTURE.md`.
+- **Restituisce:** un prototipo che si avvia con un comando e la risposta alla domanda, su un branch `prototype-…` che parte da `main` e non ci torna. Poi `/design-architecture` registra l'esito in `ARCHITECTURE.md`.
 
 [Leggi lo SKILL.md →](.claude/skills/prototype/SKILL.md)
 

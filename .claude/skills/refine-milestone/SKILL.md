@@ -3,7 +3,7 @@ name: refine-milestone
 description: Refine a ROADMAP.md milestone into a validated REQUIREMENTS.md, the "what" verified against the code and the project docs. Invoke manually only.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
   adapted-from: "refine-ticket 1.26 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -28,8 +28,8 @@ milestones it builds on; report a missing one, never invent its content.
 Signals: two or more behaviours that could ship separately, or more than ~5 tasks expected.
 Propose a split, each part delivering something observable, never a technical layer. On approval
 update `ROADMAP.md`: each part a section in its format with its share of the fields, the first
-keeping the number, the rest taking the next ones, later milestones renumbered (their **Dipende
-da** included); then refine only the first part.
+keeping the heading, so its branch stands, the rest taking the next numbers, later milestones
+renumbered (their **Dipende da** included); then refine only the first part.
 
 ## Branch
 

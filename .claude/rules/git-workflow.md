@@ -16,6 +16,7 @@ description: My branch model, and git is read-only except for creating the branc
   `--no-ff` merge whose message summarizes it.
 - A bug fix: `fix-slug` from `main`, back to `main`, then `main` merged into the open milestone
   branch.
+- A prototype: `prototype-slug` from `main`, kept as a record, never merged.
 - Never name a branch `x/y` when `x` is an existing branch: git refuses it.
 
 ## What you may do
@@ -23,7 +24,7 @@ description: My branch model, and git is read-only except for creating the branc
 Read-only git is always fine: `status`, `diff`, `log`, `show`, `blame`, plain `fetch`.
 
 You may create and switch to the branch the workflow calls for (adoption branch at Adoption,
-milestone branch at Refine, task branch at Act). Say which branch you created.
+milestone branch at Refine, task branch at Act, prototype branch). Say which branch you created.
 
 Anything else that modifies history, refs, the working tree, or a remote needs an EXPLICIT
 instruction from me, in the conversation, for that specific action. A step in a plan or other doc

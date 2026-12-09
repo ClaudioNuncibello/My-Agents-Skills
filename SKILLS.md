@@ -141,7 +141,7 @@ Le licenze complete sono in [`licenses/`](licenses/).
 - [`grill-with-docs`](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs): invariata.
 - [`grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling): invariata.
 - [`handoff`](https://github.com/mattpocock/skills/tree/main/skills/productivity/handoff): adattata, salva `HANDOFF.md` nella cartella della fase in corso, con i campi che il workflow chiede.
-- [`prototype`](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype): invariata.
+- [`prototype`](https://github.com/mattpocock/skills/tree/main/skills/engineering/prototype): adattata, tiene il prototipo su un branch `prototype-…` da `main`, con l'esito nel messaggio di commit, senza issue.
 - [`research`](https://github.com/mattpocock/skills/tree/main/skills/engineering/research): invariata.
 - [`tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd): invariata.
 
