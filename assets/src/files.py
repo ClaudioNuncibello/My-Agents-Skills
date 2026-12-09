@@ -19,7 +19,7 @@ rows = [
     (1, ".claude/skills/&lt;nome&gt;/", ["SKILL.md"], "o", "vivo", "skill del progetto"),
     (1, "docs/", [], None, None, None),
     (2, "ideation/", ["IDEA.md"], "p", "vivo", "+ appunti dell'esplorazione"),
-    (2, "skeleton/", ["ARCHITECTURE.md", "ROADMAP.md"], "p", "vivo", "+ esiti dei prototipi"),
+    (2, "skeleton/", ["ARCHITECTURE.md", "ROADMAP.md"], "p", "vivo", "prima l'architettura, poi la roadmap"),
     (2, "adr/", ["0001-….md"], "p", "vivo", "una decisione per file"),
     (2, "milestones/01-nome/", ["REQUIREMENTS.md", "PLAN.md", "DECISIONS.md", "SELF-REVIEW.md"], "c", "archivio", None),
     (2, "bugs/01-nome/", ["BUG.md"], "o", "archivio", "un bug per cartella"),

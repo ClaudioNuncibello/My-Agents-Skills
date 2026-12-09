@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 726" width="1000" height="726" role="img" aria-labelledby="title desc">
 <title id="title">Il livello progetto: Ideazione, Setup, Scheletro</title>
-<desc id="desc">Ideazione: Cosa voglio costruire, e perché? Esploro problema, contesto, alternative; Cerco strumenti che non conosco; Scelgo una direzione. Produce IDEA.md, appunti di esplorazione. Setup: Dove vivrà il progetto? Creo la repo; AGENTS.md minimo. Produce AGENTS.md. Scheletro: Di quali parti è fatto, e in che ordine le costruisco? Intervista sull'architettura; Glossario e decisioni (ADR); Roadmap divisa in milestone; Prototipo, se serve. Produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/, AGENTS.md completo. Oppure, per un progetto già avviato, l'Adozione al posto delle tre fasi, sul branch adopt-workflow: mappa (docs/ diventa docs-legacy/, i vecchi documenti confrontati con il codice), un documento per sessione, chiusura con review e decisione sugli originali. Produce ADOPTION.md, temporaneo, e gli stessi documenti delle tre fasi.</desc>
+<desc id="desc">Ideazione: Cosa voglio costruire, e perché? Esploro problema, contesto, alternative; Cerco strumenti che non conosco; Scelgo una direzione. Produce IDEA.md, appunti di esplorazione. Setup: Dove vivrà il progetto? Creo la repo; AGENTS.md minimo. Produce AGENTS.md. Scheletro: Di quali parti è fatto, e in che ordine le costruisco? Intervista su componenti e stack; Glossario e decisioni (ADR); Prototipo, se serve; Roadmap in una sessione nuova. Produce ARCHITECTURE.md, ROADMAP.md, GLOSSARY.md, docs/adr/, AGENTS.md completo. Oppure, per un progetto già avviato, l'Adozione al posto delle tre fasi, sul branch adopt-workflow: mappa (docs/ diventa docs-legacy/, i vecchi documenti confrontati con il codice), un documento per sessione, chiusura con review e decisione sugli originali. Produce ADOPTION.md, temporaneo, e gli stessi documenti delle tre fasi.</desc>
 <style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .card{fill:#f6f8fa;stroke:#d0d7de}
@@ -74,7 +74,7 @@
 <text x="382.0" y="437.5" class="t mono" font-size="11.5">AGENTS.md</text>
 <rect x="676.0" y="16" width="300.0" height="518" rx="16" class="card" stroke-width="1.3"/>
 <text x="696.0" y="50" class="pt" font-size="12" font-weight="700" letter-spacing="1.5">03</text>
-<text x="696.0" y="74" class="t" font-size="19" font-weight="700">Scheletro</text>
+<text x="696.0" y="74" class="t" font-size="19" font-weight="700">Scheletro<tspan class="m" font-size="12.5" font-weight="400" dx="9">due sessioni</tspan></text>
 <text x="696.0" y="102" class="m" font-size="14" font-style="italic">Di quali parti è fatto,</text>
 <text x="696.0" y="121" class="m" font-size="14" font-style="italic">e in che ordine le costruisco?</text>
 <line x1="733.0" y1="170.0" x2="807.0" y2="200.0" class="pl" stroke-width="1.3" opacity=".7"/>
@@ -89,21 +89,21 @@
 <text x="760.0" y="266" text-anchor="middle" class="m" font-size="12">architettura</text>
 <path d="M844.0 200 H864.0" class="pl" stroke-width="1.5" marker-end="url(#ah)"/>
 <rect x="872.0" y="164" width="13" height="13" rx="3" class="p" stroke-width="1.4"/>
-<text x="893.0" y="175" class="t mono" font-size="12">M1</text>
+<text x="893.0" y="175" class="t mono" font-size="12">m01</text>
 <rect x="872.0" y="192" width="13" height="13" rx="3" class="p" stroke-width="1.4"/>
-<text x="893.0" y="203" class="t mono" font-size="12">M2</text>
+<text x="893.0" y="203" class="t mono" font-size="12">m02</text>
 <rect x="872.0" y="220" width="13" height="13" rx="3" class="p" stroke-width="1.4"/>
-<text x="893.0" y="231" class="t mono" font-size="12">M3</text>
+<text x="893.0" y="231" class="t mono" font-size="12">m03</text>
 <text x="900.0" y="266" text-anchor="middle" class="m" font-size="12">roadmap</text>
 <line x1="696.0" y1="274" x2="956.0" y2="274" class="sep" stroke-width="1"/>
 <circle cx="700.0" cy="293.5" r="2.6" class="pt"/>
-<text x="712.0" y="298" class="t" font-size="13.5">Intervista sull'architettura</text>
+<text x="712.0" y="298" class="t" font-size="13.5">Intervista su componenti e stack</text>
 <circle cx="700.0" cy="317.5" r="2.6" class="pt"/>
 <text x="712.0" y="322" class="t" font-size="13.5">Glossario e decisioni (ADR)</text>
 <circle cx="700.0" cy="341.5" r="2.6" class="pt"/>
-<text x="712.0" y="346" class="t" font-size="13.5">Roadmap divisa in milestone</text>
+<text x="712.0" y="346" class="t" font-size="13.5">Prototipo, se serve</text>
 <circle cx="700.0" cy="365.5" r="2.6" class="pt"/>
-<text x="712.0" y="370" class="t" font-size="13.5">Prototipo, se serve</text>
+<text x="712.0" y="370" class="t" font-size="13.5">Roadmap in una sessione nuova</text>
 <text x="696.0" y="408" class="m" font-size="11.5" font-weight="700" letter-spacing="1.2">PRODUCE</text>
 <rect x="696.0" y="420.0" width="128.2" height="26" rx="7" class="p" stroke-width="1.2"/>
 <text x="708.0" y="437.5" class="t mono" font-size="11.5">ARCHITECTURE.md</text>

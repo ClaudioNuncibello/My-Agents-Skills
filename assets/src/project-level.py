@@ -26,12 +26,12 @@ cols = [
          bullets=["Creo la repo",
                   "AGENTS.md minimo"],
          files=["AGENTS.md"], schema="tree"),
-    dict(n="03", name="Scheletro", tag=None, dashed=False,
+    dict(n="03", name="Scheletro", tag="due sessioni", dashed=False,
          q=["Di quali parti è fatto,", "e in che ordine le costruisco?"],
-         bullets=["Intervista sull'architettura",
+         bullets=["Intervista su componenti e stack",
                   "Glossario e decisioni (ADR)",
-                  "Roadmap divisa in milestone",
-                  "Prototipo, se serve"],
+                  "Prototipo, se serve",
+                  "Roadmap in una sessione nuova"],
          files=["ARCHITECTURE.md", "ROADMAP.md", "GLOSSARY.md", "docs/adr/", "AGENTS.md completo"],
          schema="skeleton"),
 ]
@@ -113,7 +113,7 @@ def schema_skeleton(x, y, w):
     a(f'<path d="M{ax1} {ay} H{ax2}" class="pl" stroke-width="1.5" marker-end="url(#ah)"/>')
     # roadmap
     rx = x + 176
-    for i, l in enumerate(["M1", "M2", "M3"]):
+    for i, l in enumerate(["m01", "m02", "m03"]):
         ry = y + 20 + i * 28
         a(f'<rect x="{rx}" y="{ry}" width="13" height="13" rx="3" class="p" stroke-width="1.4"/>')
         a(f'<text x="{rx+21}" y="{ry+11}" class="t mono" font-size="12">{l}</text>')

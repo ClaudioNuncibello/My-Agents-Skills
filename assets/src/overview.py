@@ -45,8 +45,8 @@ a(f'<text x="{PX}" y="62" class="m" font-size="12.5">una volta, all\'inizio</tex
 
 proj = [
     ("Ideazione", "facoltativa", "IDEA.md", CY - PH // 2 - 2*(PH+26), True),
-    ("Setup", None, "AGENTS.md · docs/", CY - PH // 2 - (PH+26), False),
-    ("Scheletro", None, "ARCHITECTURE.md · ROADMAP.md", CY - PH // 2, False),
+    ("Setup", None, "repo · AGENTS.md", CY - PH // 2 - (PH+26), False),
+    ("Scheletro", "due sessioni", "ARCHITECTURE.md · ROADMAP.md", CY - PH // 2, False),
 ]
 for name, tag, outp, y, dashed in proj:
     dash = ' stroke-dasharray="5 4"' if dashed else ''

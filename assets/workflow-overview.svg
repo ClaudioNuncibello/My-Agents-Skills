@@ -32,9 +32,9 @@
 <text x="68" y="128" class="m mono" font-size="11.5">IDEA.md</text>
 <rect x="50" y="170" width="240" height="64" rx="12" class="p" stroke-width="1.6"/>
 <text x="68" y="197" class="t" font-size="15.5" font-weight="650">Setup</text>
-<text x="68" y="218" class="m mono" font-size="11.5">AGENTS.md · docs/</text>
+<text x="68" y="218" class="m mono" font-size="11.5">repo · AGENTS.md</text>
 <rect x="50" y="260" width="240" height="64" rx="12" class="p" stroke-width="1.6"/>
-<text x="68" y="287" class="t" font-size="15.5" font-weight="650">Scheletro</text>
+<text x="68" y="287" class="t" font-size="15.5" font-weight="650">Scheletro<tspan class="m" font-size="12" font-weight="400" dx="8">due sessioni</tspan></text>
 <text x="68" y="308" class="m mono" font-size="11.5">ARCHITECTURE.md · ROADMAP.md</text>
 <text x="50" y="358" class="m" font-size="12" font-style="italic">oppure, per un progetto già avviato</text>
 <rect x="50" y="368" width="240" height="64" rx="12" class="p" stroke-width="1.6"/>

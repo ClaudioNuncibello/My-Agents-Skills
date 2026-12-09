@@ -62,7 +62,7 @@ Prepara solo il contenitore: la repo git e un `AGENTS.md` minimo. Segnala se c'�
 
 - **Prende:** `docs/ideation/IDEA.md`, se c'è, per il nome e la descrizione del progetto.
 - **Comando:** `/setup-project`
-- **Restituisce:** la repo (crea `git init` solo con il tuo ok), `AGENTS.md` con titolo, una riga di descrizione e il link a `IDEA.md`, e la proposta del primo messaggio di commit.
+- **Restituisce:** la repo (crea `git init` solo con il tuo ok), `AGENTS.md` con titolo, una riga di descrizione e il link a `IDEA.md`, la proposta del primo messaggio di commit e il comando per il passo successivo.
 
 [Leggi lo SKILL.md →](.claude/skills/setup-project/SKILL.md)
 
