@@ -30,7 +30,8 @@ instruction from me, in the conversation, for that specific action. A step in a 
 doesn't count: stop at that step and ask. This covers: commit, amend, squash, merge, rebase,
 cherry-pick, tag, stash; `push`/`pull`/`fetch --prune`; any `reset`/`restore`/`checkout` that
 discards changes; `clean`; force variants; branch deletion; submodule, worktree and config writes.
-When work reaches a commit or merge point, propose the message and stop.
+When work reaches a commit or merge point, propose the message and stop. When it reaches a push
+point, also draft the PR title and description, following the repo's PR template, unasked.
 
 This rule gates the effect, not the tool: it covers `gh`, forge APIs and anything else achieving
 the same result.

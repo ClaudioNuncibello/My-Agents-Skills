@@ -119,7 +119,7 @@ Le regole valgono sempre, senza bisogno di richiamarle.
 
 - **workflow-principles** i quattro principi del workflow, validi in ogni fase e procedura. [Leggi la regola →](.claude/rules/workflow-principles.md)
 - **workflow** le fasi, cosa produce ognuna e dove stanno i suoi documenti. [Leggi la regola →](.claude/rules/workflow.md)
-- **git-workflow** il modello dei branch; git è in sola lettura, tranne per creare i branch previsti, e commit e merge solo su mia richiesta. [Leggi la regola →](.claude/rules/git-workflow.md)
+- **git-workflow** il modello dei branch; git è in sola lettura, tranne per creare i branch previsti, e commit e merge solo su mia richiesta; al push, la bozza della PR. [Leggi la regola →](.claude/rules/git-workflow.md)
 - **use-my-mothertongue** chat e documenti delle fasi in italiano; skill, regole, codice e commit in inglese. [Leggi la regola →](.claude/rules/use-my-mothertongue.md)
 - **no-ai-attribution** nessuna attribuzione all'AI nei commit e nelle PR. [Leggi la regola →](.claude/rules/no-ai-attribution.md)
 - **no-nonsense-comments** i commenti nel codice sono scritti per chi legge dopo, senza contesto sulla sessione. [Leggi la regola →](.claude/rules/no-nonsense-comments.md)
