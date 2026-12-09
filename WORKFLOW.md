@@ -181,7 +181,7 @@ Nessuna skill: lo squash lo faccio io, oppure lo chiedo esplicitamente. Poi si t
 Un revisore a contesto fresco rivede il branch di milestone rispetto a `main`. Non vede la cartella della milestone né i ragionamenti. Per ogni problema trovato decidi tu: correggere, scartare con un motivo o rimandare. Si ripete finché il branch è pronto per il merge.
 
 - **Prende:** il branch `m01-fetch-dedupe` con tutti i task dentro; le regole di review del progetto in `docs/SELF-REVIEW-RULES.md`, se c'è.
-- **Comando:** `/self-review`
+- **Comando:** `/self-review usa come revisore un subagent general-purpose con modello sonnet` (senza indicazioni la sessione sceglie da sé l'agente e il modello). General-purpose perché rivede il codice e può lanciare i test; Explore cerca soltanto, e un fork erediterebbe la chat.
 - **Restituisce:** `docs/milestones/01-fetch-dedupe/SELF-REVIEW.md`, da committare sul branch di milestone come archivio.
 
 [Leggi lo SKILL.md →](.claude/skills/self-review/SKILL.md)
