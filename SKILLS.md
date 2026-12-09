@@ -50,8 +50,9 @@ Il nome `my-workflow` serve: la regola sui principi lo usa per trovare questa re
 
 [Le parti e il loro ordine →](WORKFLOW.md#scheletro-le-parti-e-il-loro-ordine)
 
-- **[grill-with-docs](WORKFLOW.md#grill-with-docs)** come `grill-me`, ma durante l'intervista sull'architettura scrive glossario e ADR. [Leggi lo SKILL.md →](.claude/skills/grill-with-docs/SKILL.md)
+- **[design-architecture](WORKFLOW.md#design-architecture)** con un'intervista su `IDEA.md` decide componenti, comunicazione e stack, e scrive `ARCHITECTURE.md`, glossario e ADR. [Leggi lo SKILL.md →](.claude/skills/design-architecture/SKILL.md)
 - **[prototype](WORKFLOW.md#prototype)** costruisce un prototipo usa e getta per verificare un'ipotesi rischiosa, di logica o di interfaccia. [Leggi lo SKILL.md →](.claude/skills/prototype/SKILL.md)
+- **[plan-roadmap](WORKFLOW.md#plan-roadmap)** divide il progetto in milestone in ordine di costruzione e scrive `ROADMAP.md` in un formato fisso, che Refine legge. [Leggi lo SKILL.md →](.claude/skills/plan-roadmap/SKILL.md)
 - **[update-agents-md](WORKFLOW.md#update-agents-md)** riallinea `AGENTS.md` al codice: comandi verificati, documenti vivi, regole contraddette dal codice. Si usa di nuovo in Learn. [Leggi lo SKILL.md →](.claude/skills/update-agents-md/SKILL.md)
 
 ## Adozione
@@ -106,8 +107,9 @@ Il nome `my-workflow` serve: la regola sui principi lo usa per trovare questa re
 
 Non corrispondono a un passo del workflow: le richiamano altre skill, oppure valgono ogni volta che serve quel tipo di lavoro.
 
-- **grilling** il meccanismo dell'intervista serrata, dentro `grill-me` e `grill-with-docs`. [Leggi lo SKILL.md →](.claude/skills/grilling/SKILL.md)
-- **domain-modeling** costruisce e affina il modello di dominio, glossario e ADR; dentro `grill-with-docs`, e in Learn quando il dominio cambia. [Leggi lo SKILL.md →](.claude/skills/domain-modeling/SKILL.md)
+- **grilling** il meccanismo dell'intervista serrata, dentro `grill-me`, `grill-with-docs`, `design-architecture` e `plan-roadmap`. [Leggi lo SKILL.md →](.claude/skills/grilling/SKILL.md)
+- **grill-with-docs** come `grill-me`, ma durante l'intervista scrive glossario e ADR; per una decisione di design fuori dallo Scheletro. [Leggi lo SKILL.md →](.claude/skills/grill-with-docs/SKILL.md)
+- **domain-modeling** costruisce e affina il modello di dominio, glossario e ADR; dentro `design-architecture` e `grill-with-docs`, e in Learn quando il dominio cambia. [Leggi lo SKILL.md →](.claude/skills/domain-modeling/SKILL.md)
 - **codebase-design** un vocabolario per progettare moduli profondi: interfacce, punti di separazione, testabilità; serve in Scheletro e in Plan. [Leggi lo SKILL.md →](.claude/skills/codebase-design/SKILL.md)
 - **karpathy-guidelines** linee guida contro gli errori tipici degli LLM quando scrivono codice: semplicità, modifiche mirate, assunzioni dichiarate, criteri di successo verificabili. [Leggi lo SKILL.md →](.claude/skills/karpathy-guidelines/SKILL.md)
 - **explain-in-simple-language** spiega codice, decisioni e domande in modo che si capiscano alla prima lettura; vale ogni volta che l'agente spiega o chiede. [Leggi lo SKILL.md →](.claude/skills/explain-in-simple-language/SKILL.md)
@@ -163,4 +165,4 @@ Le licenze complete sono in [`licenses/`](licenses/).
 
 - [`karpathy-guidelines`](https://github.com/multica-ai/andrej-karpathy-skills/tree/main/skills/karpathy-guidelines): invariata.
 
-**Mie:** le skill `brainstorm-idea` (ispirata a [`brainstorming`](https://github.com/obra/superpowers/tree/main/skills/brainstorming) di [obra/superpowers](https://github.com/obra/superpowers), da cui non copia testo), `setup-project`, `update-agents-md` e `adopt-workflow`; le regole `workflow` e `workflow-principles`, il workflow descritto in [WORKFLOW.md](WORKFLOW.md) e i grafici del [README](README.md).
+**Mie:** le skill `brainstorm-idea` (ispirata a [`brainstorming`](https://github.com/obra/superpowers/tree/main/skills/brainstorming) di [obra/superpowers](https://github.com/obra/superpowers), da cui non copia testo), `setup-project`, `design-architecture`, `plan-roadmap`, `update-agents-md` e `adopt-workflow`; le regole `workflow` e `workflow-principles`, il workflow descritto in [WORKFLOW.md](WORKFLOW.md) e i grafici del [README](README.md).

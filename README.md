@@ -56,7 +56,7 @@ Si percorre una volta sola, all'inizio. Costruisce i documenti che descrivono il
 
 - **Ideazione** è l'unica fase *divergente* del workflow: prima allarga il campo, poi lo restringe. Il risultato, `IDEA.md`, è il cuore del progetto: problema, visione, cosa lo rende diverso, ipotesi da verificare, cosa resta fuori. Se l'idea è già chiara, la si può saltare.
 - **Setup** prepara solo il contenitore. `AGENTS.md` resta minimo apposta: stack e comandi non si conoscono ancora.
-- **Scheletro** produce due documenti separati: `ARCHITECTURE.md` (quali componenti, come comunicano) e `ROADMAP.md` (in che ordine costruirli, diviso in milestone). Restano separati perché cambiano a ritmi diversi: l'architettura di rado, la roadmap a ogni ciclo. Se un'ipotesi di `IDEA.md` è rischiosa, un prototipo la verifica prima di investire nel ciclo.
+- **Scheletro** produce due documenti separati, in due sessioni: prima `ARCHITECTURE.md` (quali componenti, come comunicano), da un'intervista su `IDEA.md`; poi `ROADMAP.md` (in che ordine costruirli, diviso in milestone). Restano separati perché cambiano a ritmi diversi: l'architettura di rado, la roadmap a ogni ciclo. Se un'ipotesi di `IDEA.md` è rischiosa, un prototipo la verifica prima di investire nel ciclo.
 - **Adozione** sostituisce le tre fasi quando il progetto ha già codice e documenti. I vecchi documenti finiscono in `docs-legacy/` e una mappa, `ADOPTION.md`, dice dove va ogni loro parte dopo averla confrontata con il codice. Poi si scrive un documento per sessione, e alla fine una review a occhi freschi controlla che non si sia perso nulla prima che io decida cosa fare degli originali.
 
 ## Il ciclo

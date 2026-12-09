@@ -68,23 +68,15 @@ Prepara solo il contenitore: la repo git e un `AGENTS.md` minimo. Segnala se c'�
 
 ## Scheletro: le parti e il loro ordine
 
-### grill-with-docs
+### design-architecture
 
-L'intervista sull'architettura: quali componenti, cosa fa ognuno, come comunicano. Mentre si decide, scrive il glossario e le decisioni importanti. Si ferma ai componenti: un comportamento osservabile (output, errori, casi limite) non si decide qui, ma si annota sotto la sua milestone in `ROADMAP.md` per Refine.
+L'intervista sull'architettura: quali componenti, cosa fa ognuno, come comunicano, con quale stack. Le domande arrivano a giri, ognuna con la risposta consigliata. Mentre si decide, scrive il glossario e propone un ADR per le decisioni difficili da cambiare. Non decide il comportamento osservabile (output, errori, casi limite) né l'ordine di costruzione: quelle domande le lascia in fondo ad `ARCHITECTURE.md`, per la roadmap.
 
-- **Prende:** `docs/ideation/IDEA.md`.
-- **Comando:** `/grill-with-docs disegniamo l'architettura partendo da docs/ideation/IDEA.md`
-- **Restituisce:** `GLOSSARY.md` e un ADR per decisione in `docs/adr/`, scritti durante l'intervista; le altre decisioni restano in chat per il passo successivo.
+- **Prende:** `docs/ideation/IDEA.md`; se manca, ti chiede il problema e cosa resta fuori.
+- **Comando:** `/design-architecture`
+- **Restituisce:** `docs/skeleton/ARCHITECTURE.md` (componenti, come comunicano, stack, stato delle ipotesi e la sezione temporanea "Domande per la roadmap"), `GLOSSARY.md` e gli ADR in `docs/adr/`, scritti durante l'intervista. Poi la proposta del messaggio di commit su `main` e il comando per il passo successivo.
 
-[Leggi lo SKILL.md →](.claude/skills/grill-with-docs/SKILL.md)
-
-### Scrivere architettura e roadmap
-
-Nessuna skill: un prompt nella stessa sessione dell'intervista, perché le decisioni sono ancora in chat.
-
-- **Prende:** `IDEA.md`, `GLOSSARY.md`, gli ADR e le decisioni dell'intervista.
-- **Comando:** "scrivi `docs/skeleton/ARCHITECTURE.md` con componenti, responsabilità e come comunicano, e `docs/skeleton/ROADMAP.md` con le milestone in ordine di costruzione e, sotto ognuna, le domande sul comportamento lasciate a Refine"
-- **Restituisce:** `docs/skeleton/ARCHITECTURE.md` e `docs/skeleton/ROADMAP.md`, da committare su `main` insieme a `GLOSSARY.md` e agli ADR: Refine crea il branch di milestone partendo da lì.
+[Leggi lo SKILL.md →](.claude/skills/design-architecture/SKILL.md)
 
 ### prototype
 
@@ -95,6 +87,16 @@ Facoltativo. Costruisce codice usa e getta per verificare un'ipotesi rischiosa d
 - **Restituisce:** un prototipo che si avvia con un comando e la risposta alla domanda. L'esito aggiorna `ARCHITECTURE.md`.
 
 [Leggi lo SKILL.md →](.claude/skills/prototype/SKILL.md)
+
+### plan-roadmap
+
+Divide il progetto in milestone e le mette in ordine di costruzione. Ogni milestone consegna qualcosa che si vede, mai uno strato tecnico, e le ipotesi più rischiose vengono prima. Prima ti propone l'elenco, una riga per milestone con il motivo della sua posizione; lo correggi tu, poi scrive il file.
+
+- **Prende:** `docs/skeleton/ARCHITECTURE.md`, più `IDEA.md`, `GLOSSARY.md` e gli ADR.
+- **Comando:** `/plan-roadmap`
+- **Restituisce:** `docs/skeleton/ROADMAP.md`: per ogni milestone il nome del branch (`m01-fetch-dedupe`), lo stato, cosa consegna, da cosa dipende, i componenti che tocca, le ipotesi da verificare e le domande per Refine, spostate dalla sezione temporanea di `ARCHITECTURE.md`. Poi la proposta del messaggio di commit su `main`: Refine crea il branch di milestone partendo da lì.
+
+[Leggi lo SKILL.md →](.claude/skills/plan-roadmap/SKILL.md)
 
 ### update-agents-md
 

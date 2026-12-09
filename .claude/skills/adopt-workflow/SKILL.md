@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Adopt workflow
@@ -57,11 +57,12 @@ bind. Write the item only from the sources the map assigns to it, the answers an
 - **IDEA.md**: problem, vision, what makes it different, tools, hypotheses to verify, out of scope,
   open questions; a section the sources don't fill becomes an open question.
 - **ARCHITECTURE.md**: the system as it is today, past work included: components,
-  responsibilities, how they talk. Observable behaviour (outputs, errors, edge cases) goes under
-  its milestone in `ROADMAP.md`, for Refine.
-- **ROADMAP.md**: forward only, never past work as closed milestones. Work in progress → `m01`,
-  then the planned work in build order. No `REQUIREMENTS.md` or `PLAN.md`: each milestone goes
-  through Refine.
+  responsibilities, how they talk, stack. Observable behaviour (outputs, errors, edge cases) goes
+  to a final `## Domande per la roadmap` section, for `ROADMAP.md`.
+- **ROADMAP.md**: in the format of step 3 of [plan-roadmap](../plan-roadmap/SKILL.md), moving
+  `## Domande per la roadmap` as it says. Forward only, never past work as closed milestones. Work
+  in progress → `m01`, then the planned work in build order. No `REQUIREMENTS.md` or `PLAN.md`:
+  each milestone goes through Refine.
 - **GLOSSARY.md, ADRs**: in the formats of [domain-modeling](../domain-modeling/SKILL.md).
 - **AGENTS.md**: load and follow step 3 of [setup-project](../setup-project/SKILL.md) when it is
   missing, then [update-agents-md](../update-agents-md/SKILL.md) through its approval.

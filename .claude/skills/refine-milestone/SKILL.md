@@ -3,7 +3,7 @@ name: refine-milestone
 description: Refine a ROADMAP.md milestone into a validated REQUIREMENTS.md, the "what" verified against the code and the project docs. Invoke manually only.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
   adapted-from: "refine-ticket 1.26 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -16,22 +16,26 @@ change with a different technology, it is plan: leave it out.
 
 ## Input
 
-The milestone the user names, else the first open one in `ROADMAP.md`, confirmed with the user.
-Read as context `docs/ideation/IDEA.md`, `docs/skeleton/ARCHITECTURE.md`, `GLOSSARY.md`,
-`docs/adr/`, and the `REQUIREMENTS.md` of earlier milestones it builds on; report a missing one,
-never invent its content.
+The milestone the user names, else the first with **Stato:** `aperta` in `ROADMAP.md`, confirmed
+with the user. Its **Domande per Refine** enter the grill, a `propensione` as your recommended
+answer; each **Ipotesi da verificare** gets an acceptance criterion showing it holds, its
+threshold asked, never invented. Read as context `docs/ideation/IDEA.md`,
+`docs/skeleton/ARCHITECTURE.md`, `GLOSSARY.md`, `docs/adr/`, and the `REQUIREMENTS.md` of earlier
+milestones it builds on; report a missing one, never invent its content.
 
 ## Milestone too big
 
 Signals: two or more behaviours that could ship separately, or more than ~5 tasks expected.
-Propose a split (e.g. M3 → M3a, M3b), each part delivering something observable, never a
-technical layer. On approval update `ROADMAP.md` and refine only the first part.
+Propose a split, each part delivering something observable, never a technical layer. On approval
+update `ROADMAP.md`: each part a section in its format with its share of the fields, the first
+keeping the number, the rest taking the next ones, later milestones renumbered (their **Dipende
+da** included); then refine only the first part.
 
 ## Branch
 
-Work on the milestone branch `mNN-<slug>` (`NN` the two-digit milestone number, `<slug>` kebab-case
-from its name): create it from `main` when missing, else switch to it; uncommitted changes in the
-working tree → ask first.
+Work on the milestone branch `mNN-<slug>`, as the milestone's heading in `ROADMAP.md` names it
+(else `NN` the two-digit milestone number, `<slug>` kebab-case from its name): create it from
+`main` when missing, else switch to it; uncommitted changes in the working tree → ask first.
 
 ## Existing requirements
 

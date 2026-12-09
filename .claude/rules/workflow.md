@@ -12,11 +12,13 @@ Document names are English and uppercase; their content is Italian (see use-my-m
    tools discovered, hypotheses to verify, out of scope, open questions. Diverge first, then converge.
 2. **Setup** → repo, minimal `AGENTS.md`; each phase creates its `docs/` folder with its first
    document.
-3. **Skeleton** → `docs/skeleton/ARCHITECTURE.md` (components, responsibilities, how they talk),
-   `docs/skeleton/ROADMAP.md` (milestones in build order), `GLOSSARY.md` (glossary) and `docs/adr/`.
-   No observable behaviour (outputs, errors, edge cases): such a question goes under its milestone
-   in `ROADMAP.md`, for Refine. Optional prototype for the riskiest hypotheses of `IDEA.md`. Then
-   complete `AGENTS.md` with stack and commands.
+3. **Skeleton**, two sessions. First, an interview on `IDEA.md` →
+   `docs/skeleton/ARCHITECTURE.md` (components, responsibilities, how they talk, stack),
+   `GLOSSARY.md` and `docs/adr/`. No observable behaviour (outputs, errors, edge cases): such a
+   question waits in a `## Domande per la roadmap` section of it. Then `docs/skeleton/ROADMAP.md`
+   (milestones in build order), each question moved under its milestone, for Refine. Optional
+   prototype for the riskiest hypotheses of `IDEA.md`. Then complete `AGENTS.md` with stack and
+   commands.
 
 An already-started project replaces 1–3 with **Adoption**, on branch `adopt-workflow`: `docs/`
 renamed `docs-legacy/`; `docs/ADOPTION.md` maps every existing doc, checked against the code, to the

@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Setup project
@@ -55,4 +55,5 @@ Create no empty folders: each phase creates its own under `docs/` with its first
 ## 4. Close
 
 Report what changed, propose the first commit message when there is a repo (e.g. `chore: set up
-project for the workflow`), and stop for approval. The next phase is Skeleton, in a fresh session.
+project for the workflow`), and stop for approval. The next phase is Skeleton: hand off
+`/design-architecture` in a fenced block, for a fresh session.
