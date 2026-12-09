@@ -13,11 +13,21 @@ Skill e regole stanno in `.claude/`, già pronte per Claude Code:
 .claude/rules/*.md                le regole
 ```
 
-Per usarle in ogni progetto basta collegarle alla configurazione utente:
+Per usarle in ogni progetto basta collegarle alla configurazione utente, lanciando i comandi dalla radice della repo.
+
+macOS e Linux:
 
 ```sh
 ln -s "$PWD/.claude/skills" ~/.claude/skills
 mkdir -p ~/.claude/rules && ln -s "$PWD/.claude/rules" ~/.claude/rules/my-workflow
+```
+
+Windows, in PowerShell. Le junction non chiedono permessi di amministratore; `ln -s` in Git Bash invece copia le cartelle, e la copia non segue più la repo:
+
+```powershell
+New-Item -ItemType Junction -Path "$HOME\.claude\skills" -Target "$PWD\.claude\skills"
+New-Item -ItemType Directory -Force "$HOME\.claude\rules" | Out-Null
+New-Item -ItemType Junction -Path "$HOME\.claude\rules\my-workflow" -Target "$PWD\.claude\rules"
 ```
 
 Il nome `my-workflow` serve: la regola sui principi lo usa per trovare questa repo quando una lezione va salvata nel toolkit.
