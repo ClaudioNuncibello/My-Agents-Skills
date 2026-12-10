@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Close milestone
@@ -62,16 +62,16 @@ contradicts; what the code doesn't settle → ask.
 - **GLOSSARY.md, ADRs**: load and follow [domain-modeling](../domain-modeling/SKILL.md).
 
 A doc in another format keeps it: write each change in its own fields and vocabulary; no field or
-value fits → ask. Show each change as a diff, applied on approval.
+value fits → ask. Edit the working tree and show the diff; nothing is committed before step 5.
 
 Done when every item of step 1 but those for `AGENTS.md` is applied or declined, and each doc
 above is checked.
 
 ## 3. AGENTS.md
 
-Load and follow [update-agents-md](../update-agents-md/SKILL.md) through its approval, with step
-1's items for `AGENTS.md` as input; its commit joins step 5's first. Done when each such item is
-applied or declined.
+Load and follow [update-agents-md](../update-agents-md/SKILL.md) through its approval, its audit
+run in full even when step 1 has no item for `AGENTS.md`; such items join its input, and its
+commit joins step 5's first. Done when its audit is done and each such item is applied or declined.
 
 ## 4. Lessons
 
