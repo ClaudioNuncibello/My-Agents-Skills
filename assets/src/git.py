@@ -14,7 +14,7 @@ a = o.append
 
 a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="title desc">')
 a('<title id="title">I branch lungo una milestone</title>')
-a('<desc id="desc">In Refine si crea da main il branch di milestone m01-fetch-dedupe. '
+a('<desc id="desc">In Refine si crea da main il branch di milestone m01-nome. '
   'In Act ogni task ha un branch piccolo che parte dal branch di milestone dopo il task precedente; '
   'dopo la review il task diventa un solo commit sul branch di milestone (squash): t1, t2, t3. '
   'Un bug su main si corregge in un branch fix che parte da main e torna su main; poi main entra nel branch di milestone. '
@@ -65,7 +65,7 @@ def label(x, y, text, cls="m", size=12, anchor="middle", weight=None, mono=False
 
 
 # ---------- etichette delle corsie ----------
-lanes = [("fix", "fix-…", "ot", 470), ("main", "main", "t", X0), ("ms", "m01-fetch-dedupe", "ct", 270),
+lanes = [("fix", "fix-…", "ot", 470), ("main", "main", "t", X0), ("ms", "m01-nome", "ct", 270),
          ("task", "m01-tN-…", "ct", 330)]
 for key, name, cls, start in lanes:
     label(LX, Y[key] + 4.5, name, cls=cls, size=12.5, anchor="start", weight=700, mono=True)
@@ -141,4 +141,4 @@ label(W - LX, ly, "l'agente crea i branch e propone i messaggi · commit e merge
       cls="t", size=12, anchor="end", weight=600)
 
 a('</svg>')
-open(sys.argv[1], 'w').write('\n'.join(o) + '\n')
+open(sys.argv[1], 'w', encoding='utf-8').write('\n'.join(o) + '\n')

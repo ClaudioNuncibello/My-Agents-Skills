@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 476" width="1000" height="476" role="img" aria-labelledby="title desc">
 <title id="title">I branch lungo una milestone</title>
-<desc id="desc">In Refine si crea da main il branch di milestone m01-fetch-dedupe. In Act ogni task ha un branch piccolo che parte dal branch di milestone dopo il task precedente; dopo la review il task diventa un solo commit sul branch di milestone (squash): t1, t2, t3. Un bug su main si corregge in un branch fix che parte da main e torna su main; poi main entra nel branch di milestone. In Consolidate si rivede il branch di milestone rispetto a main. A fine Learn il branch di milestone entra in main con un merge --no-ff: su main ci sono solo milestone complete. L'agente crea i branch e propone i messaggi; commit e merge li faccio io.</desc>
+<desc id="desc">In Refine si crea da main il branch di milestone m01-nome. In Act ogni task ha un branch piccolo che parte dal branch di milestone dopo il task precedente; dopo la review il task diventa un solo commit sul branch di milestone (squash): t1, t2, t3. Un bug su main si corregge in un branch fix che parte da main e torna su main; poi main entra nel branch di milestone. In Consolidate si rivede il branch di milestone rispetto a main. A fine Learn il branch di milestone entra in main con un merge --no-ff: su main ci sono solo milestone complete. L'agente crea i branch e propone i messaggi; commit e merge li faccio io.</desc>
 <style>
   .t{fill:#1f2328}.m{fill:#59636e}
   .g{stroke:#57606a;fill:none}.gf{fill:#57606a}
@@ -25,8 +25,8 @@
 <path d="M88 64 H458" class="lead" stroke-width="1.2" stroke-dasharray="1 4"/>
 <text x="40" y="132.5" text-anchor="start" class="t mono" font-size="12.5" font-weight="700">main</text>
 <path d="M80 128 H188" class="lead" stroke-width="1.2" stroke-dasharray="1 4"/>
-<text x="40" y="216.5" text-anchor="start" class="ct mono" font-size="12.5" font-weight="700">m01-fetch-dedupe</text>
-<path d="M172 212 H258" class="lead" stroke-width="1.2" stroke-dasharray="1 4"/>
+<text x="40" y="216.5" text-anchor="start" class="ct mono" font-size="12.5" font-weight="700">m01-nome</text>
+<path d="M111 212 H258" class="lead" stroke-width="1.2" stroke-dasharray="1 4"/>
 <text x="40" y="288.5" text-anchor="start" class="ct mono" font-size="12.5" font-weight="700">m01-tN-…</text>
 <path d="M111 284 H318" class="lead" stroke-width="1.2" stroke-dasharray="1 4"/>
 <path d="M200 128 H964" class="g" stroke-width="3"/>

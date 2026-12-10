@@ -1,45 +1,50 @@
-"""Genera assets/cycle.svg: il ciclo per ogni milestone, con gate, ritorni e sotto-ciclo di Act.
+"""Genera assets/cycle.svg: il ciclo per ogni milestone, con skill, file, gate, ritorni e sotto-ciclo di Act.
 Uso: python3 assets/src/cycle.py assets/cycle.svg
 """
 import math, sys
 
 W, H = 1000, 790
 CX, CY, R = 420, 395, 270
-BW, BH = 220, 92
+BW = 220
 CHAR = 6.6                     # larghezza media carattere mono 11px
+SKILL_H = 18                   # altezza di una riga /skill
 
 o = []
 a = o.append
 
-nodes = [  # nome, tag, domanda, file, angolo
-    ("Refine", "il cosa", "Cosa deve essere vero?", ["REQUIREMENTS.md"], -90),
-    ("Plan", "il come", "Come, e in quali task?", ["PLAN.md"], -18),
-    ("Act", "l'esecuzione", "Un task per sessione", ["codice", "DECISIONS.md"], 54),
-    ("Consolidate", "la verifica", "È pronta per main?", ["SELF-REVIEW.md"], 126),
-    ("Learn", "le lezioni", "Cosa ho imparato?", ["lezioni", "merge"], 198),
+nodes = [  # nome, skill, file, angolo
+    ("Refine", ["/refine-milestone"], ["REQUIREMENTS.md"], -90),
+    ("Plan", ["/create-implementation-plan", "/split-plan-tasks"], ["PLAN.md"], -18),
+    ("Act", ["/execute-plan-tasks"], ["codice", "DECISIONS.md"], 54),
+    ("Consolidate", ["/self-review"], ["SELF-REVIEW.md"], 126),
+    ("Learn", ["/self-improve", "/update-agents-md"], ["ROADMAP.md", "merge su main"], 198),
 ]
+
+def bh(node):
+    return 80 + len(node[1]) * SKILL_H
 
 def pt(deg, r=R):
     t = math.radians(deg)
     return CX + r * math.cos(t), CY + r * math.sin(t)
 
-centers = [pt(n[4]) for n in nodes]
+centers = [pt(n[3]) for n in nodes]
+heights = [bh(n) for n in nodes]
 
-def inside(x, y, c, pad=8):
-    return abs(x - c[0]) < BW / 2 + pad and abs(y - c[1]) < BH / 2 + pad
+def inside(x, y, c, h, pad=8):
+    return abs(x - c[0]) < BW / 2 + pad and abs(y - c[1]) < h / 2 + pad
 
-def gap(deg, c, d):
+def gap(deg, c, h, d):
     g = 0.0
-    while inside(*pt(deg + d * g), c):
+    while inside(*pt(deg + d * g), c, h):
         g += 0.25
     return g
 
 a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="title desc">')
 a('<title id="title">Il ciclo per ogni milestone</title>')
 a('<desc id="desc">Il ciclo prende la milestone corrente da ROADMAP.md. '
-  'Refine, il cosa: produce REQUIREMENTS.md. Plan, il come: produce PLAN.md; se un requisito è impossibile si torna a Refine. '
-  'Act: un task per sessione, produce codice, test e DECISIONS.md; per ogni task: branch del task, lavoro e controlli, review, squash nel branch della milestone. '
-  'Consolidate, la verifica: produce SELF-REVIEW.md. Learn, le lezioni: chiude la milestone in ROADMAP.md, aggiorna i documenti di progetto, poi merge su main. '
+  'Refine: /refine-milestone, produce REQUIREMENTS.md. Plan: /create-implementation-plan e /split-plan-tasks, producono PLAN.md; se un requisito è impossibile si torna a Refine. '
+  'Act: /execute-plan-tasks, produce codice e DECISIONS.md; per ogni task: branch del task, lavoro e controlli, review, squash nel branch della milestone. '
+  'Consolidate: /self-review, produce SELF-REVIEW.md. Learn: /self-improve e /update-agents-md, chiude la milestone in ROADMAP.md, poi merge su main. '
   'Tra una fase e la successiva c\'è un gate: si prosegue solo con la mia approvazione.</desc>')
 a('''<style>
   .t{fill:#1f2328}.m{fill:#59636e}
@@ -81,11 +86,12 @@ a('<text x="24" y="56" class="m" font-size="12.5">si ripete per ogni milestone</
 a(f'<circle cx="{CX}" cy="{CY}" r="{R}" class="track" stroke-width="24"/>')
 n = len(nodes)
 for i in range(n):
-    d1, d2 = nodes[i][4], nodes[(i + 1) % n][4]
+    j = (i + 1) % n
+    d1, d2 = nodes[i][3], nodes[j][3]
     if d2 < d1:
         d2 += 360
-    s = d1 + gap(d1, centers[i], +1)
-    e = d2 - gap(d2 % 360, centers[(i + 1) % n], -1)
+    s = d1 + gap(d1, centers[i], heights[i], +1)
+    e = d2 - gap(d2 % 360, centers[j], heights[j], -1)
     x1, y1 = pt(s); x2, y2 = pt(e)
     a(f'<path d="M{x1:.1f} {y1:.1f} A{R} {R} 0 0 1 {x2:.1f} {y2:.1f}" class="cl" stroke-width="1.9" marker-end="url(#ah-c)"/>')
     gx, gy = pt((s + e) / 2)
@@ -94,18 +100,19 @@ for i in range(n):
         a(f'<text x="{gx-18:.1f}" y="{gy-16:.1f}" text-anchor="end" class="ct" font-size="12" font-weight="600">merge su main</text>')
 
 # card
-for (name, tag, q, files, _), (x, y) in zip(nodes, centers):
-    l, t = x - BW / 2, y - BH / 2
-    a(f'<rect x="{l:.1f}" y="{t:.1f}" width="{BW}" height="{BH}" rx="13" class="c" stroke-width="1.6"/>')
-    a(f'<text x="{l+16:.1f}" y="{t+27:.1f}" class="t" font-size="16.5" font-weight="700">{name}'
-      f'<tspan class="ct" font-size="12" font-weight="600" dx="8">{tag}</tspan></text>')
-    a(f'<text x="{l+16:.1f}" y="{t+48:.1f}" class="m" font-size="12.5" font-style="italic">{q}</text>')
+for (name, skills, files, _), (x, y), h in zip(nodes, centers, heights):
+    l, t = x - BW / 2, y - h / 2
+    a(f'<rect x="{l:.1f}" y="{t:.1f}" width="{BW}" height="{h}" rx="13" class="c" stroke-width="1.6"/>')
+    a(f'<text x="{l+16:.1f}" y="{t+27:.1f}" class="t" font-size="16.5" font-weight="700">{name}</text>')
+    for k, sk in enumerate(skills):
+        a(f'<text x="{l+16:.1f}" y="{t+48+k*SKILL_H:.1f}" class="ct mono" font-size="12" font-weight="600">{sk}</text>')
+    ct = t + 42 + len(skills) * SKILL_H
     cx = l + 16
     for f in files:
         mono = f.endswith(".md")
         w = len(f) * (CHAR if mono else 6.3) + 20
-        a(f'<rect x="{cx:.1f}" y="{t+60:.1f}" width="{w:.1f}" height="24" rx="6" class="chip" stroke-width="1.1"/>')
-        a(f'<text x="{cx+10:.1f}" y="{t+76:.1f}" class="t{" mono" if mono else ""}" font-size="{11 if mono else 12}">{f}</text>')
+        a(f'<rect x="{cx:.1f}" y="{ct:.1f}" width="{w:.1f}" height="24" rx="6" class="chip" stroke-width="1.1"/>')
+        a(f'<text x="{cx+10:.1f}" y="{ct+16:.1f}" class="t{" mono" if mono else ""}" font-size="{11 if mono else 12}">{f}</text>')
         cx += w + 8
 
 # centro: ROADMAP
@@ -115,8 +122,8 @@ a(f'<rect x="{rl}" y="{rt}" width="{rw}" height="{rh}" rx="12" class="p" stroke-
 a(f'<text x="{CX}" y="{rt+26}" text-anchor="middle" class="t mono" font-size="12.5">ROADMAP.md</text>')
 a(f'<text x="{CX}" y="{rt+46}" text-anchor="middle" class="m" font-size="12.5">milestone corrente</text>')
 rx_, ry_ = centers[0]
-a(f'<path d="M{CX} {rt-4} V{ry_+BH/2+8:.1f}" class="pl" stroke-width="1.7" marker-end="url(#ah-p)"/>')
-a(f'<text x="{CX-10}" y="{(rt+ry_+BH/2)/2+4:.1f}" text-anchor="end" class="pt" font-size="12" font-weight="600">prende la prossima</text>')
+a(f'<path d="M{CX} {rt-4} V{ry_+heights[0]/2+8:.1f}" class="pl" stroke-width="1.7" marker-end="url(#ah-p)"/>')
+a(f'<text x="{CX-10}" y="{(rt+ry_+heights[0]/2)/2+4:.1f}" text-anchor="end" class="pt" font-size="12" font-weight="600">prende la prossima</text>')
 # Learn -> ROADMAP (tratteggiato)
 lx, ly = centers[4]
 a(f'<path d="M{lx+BW/2+4:.1f} {ly+24:.1f} C{lx+BW/2+40:.1f} {ly+30:.1f} {rl-36:.1f} {rt+rh/2:.1f} {rl-5:.1f} {rt+rh/2:.1f}" class="pl" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-p)"/>')
@@ -125,7 +132,7 @@ a(f'<text x="{CX}" y="{rt+rh+40:.1f}" text-anchor="middle" class="pt" font-size=
 
 # Plan -> Refine (ritorno)
 px, py = centers[1]
-a(f'<path d="M{px-BW/2+14:.1f} {py-BH/2-5:.1f} Q{px-BW/2-30:.1f} {py-BH/2-20:.1f} {centers[0][0]+BW/2-34:.1f} {centers[0][1]+BH/2+6:.1f}" class="back" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-b)"/>')
+a(f'<path d="M{px-BW/2+14:.1f} {py-heights[1]/2-5:.1f} Q{px-BW/2-30:.1f} {py-heights[1]/2-20:.1f} {centers[0][0]+BW/2-34:.1f} {centers[0][1]+heights[0]/2+6:.1f}" class="back" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah-b)"/>')
 
 # pannello sotto-ciclo di Act
 ax, ay = centers[2]
@@ -154,4 +161,4 @@ a(f'<path d="M352 {ly0-4} H388" class="back" stroke-width="1.6" stroke-dasharray
 a(f'<text x="398" y="{ly0}" class="m" font-size="12.5">ritorno: se un requisito si rivela impossibile, Plan torna a Refine</text>')
 
 a('</svg>')
-open(sys.argv[1], 'w').write('\n'.join(o) + '\n')
+open(sys.argv[1], 'w', encoding='utf-8').write('\n'.join(o) + '\n')
