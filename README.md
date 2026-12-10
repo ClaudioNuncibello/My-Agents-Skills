@@ -68,7 +68,7 @@ Si percorre una volta sola, all'inizio. Costruisce i documenti che descrivono il
 Si ripete per ogni milestone della roadmap. Ogni giro porta una milestone dall'intenzione al codice su main.
 
 <p align="center">
-  <img src="assets/cycle.svg" alt="Il ciclo per ogni milestone. Dal centro, ROADMAP.md fornisce la milestone corrente a Refine. Refine: /refine-milestone, produce REQUIREMENTS.md. Plan: /create-implementation-plan e /split-plan-tasks, producono PLAN.md; se un requisito si rivela impossibile si torna a Refine. Act: /execute-plan-tasks, produce codice e DECISIONS.md; per ogni task: branch del task, lavoro e controlli, review, squash nella milestone. Consolidate: /self-review, produce SELF-REVIEW.md. Learn: /self-improve e /update-agents-md, chiude la milestone in ROADMAP.md, poi merge su main. Tra ogni fase c'è un gate: si prosegue solo con la mia approvazione." width="100%">
+  <img src="assets/cycle.svg" alt="Il ciclo per ogni milestone. Dal centro, ROADMAP.md fornisce la milestone corrente a Refine. Refine: /refine-milestone, produce REQUIREMENTS.md. Plan: /create-implementation-plan e /split-plan-tasks, producono PLAN.md; se un requisito si rivela impossibile si torna a Refine. Act: /execute-plan-tasks, produce codice e DECISIONS.md; per ogni task: branch del task, lavoro e controlli, review, squash nella milestone. Consolidate: /self-review, produce SELF-REVIEW.md. Learn: /close-milestone, esegue i rimandi, chiude la milestone in ROADMAP.md, aggiorna i documenti di progetto e instrada le lezioni, poi merge su main. Tra ogni fase c'è un gate: si prosegue solo con la mia approvazione." width="100%">
 </p>
 
 | Fase | Domanda | Unità di lavoro | Produce |
@@ -76,8 +76,8 @@ Si ripete per ogni milestone della roadmap. Ogni giro porta una milestone dall'i
 | **Refine** | Cosa deve essere vero quando la milestone è finita? | una milestone | `REQUIREMENTS.md` |
 | **Plan** | Come ci arrivo, e in quali task? | i task della milestone | `PLAN.md` |
 | **Act** | Implementare un task | un task per sessione | codice + test, `DECISIONS.md` |
-| **Consolidate** | La milestone è corretta e pronta per main? | la milestone ricomposta | `SELF-REVIEW.md`, bozza del messaggio di merge |
-| **Learn** | Cosa ho imparato? | le lezioni del ciclo | regole aggiornate, documenti di progetto aggiornati, merge su main |
+| **Consolidate** | La milestone è corretta e pronta per main? | la milestone ricomposta | `SELF-REVIEW.md` |
+| **Learn** | Cosa ho imparato? | le lezioni del ciclo | documenti di progetto aggiornati, regole aggiornate, messaggio di merge, merge su main |
 
 **Refine o Plan?** Basta chiedersi: *se cambiassi tecnologia, questo testo cambierebbe?* Se no, è un requisito e sta in Refine. Se sì, è una scelta tecnica e sta in Plan.
 

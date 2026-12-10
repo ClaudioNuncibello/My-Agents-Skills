@@ -36,11 +36,12 @@ decide each original, the map is deleted.
 6. **Act** → one task per session: implement, run the done check and project checks, tick the task
    in `PLAN.md`, log every deviation from the plan in `DECISIONS.md`, stop for review. Never split
    a task inside Act: a task too big goes back to Plan.
-7. **Consolidate** → fresh-eyes review of the milestone branch against main → `SELF-REVIEW.md`;
-   then draft the merge message: what was delivered, how to verify it, what is left open.
-8. **Learn** → close the milestone in `ROADMAP.md`; update `IDEA.md`, `ARCHITECTURE.md`,
-   `GLOSSARY.md` or the ADRs where the work contradicted them; route lessons per the principles.
-   Then the merge to main closes the cycle.
+7. **Consolidate** → fresh-eyes review of the milestone branch against main → `SELF-REVIEW.md`,
+   each deferred finding with what a fresh session needs to carry it out.
+8. **Learn**, one run → carry out what the milestone's documents leave to it; close the milestone
+   in `ROADMAP.md`; update `IDEA.md`, `ARCHITECTURE.md`, `GLOSSARY.md` or the ADRs where the work
+   contradicted them; route lessons per the principles; draft the merge message: what was
+   delivered, how to verify it, what is left open. Then the merge to main closes the cycle.
 
 Requirement or plan? If the text would change with a different technology, it is plan.
 

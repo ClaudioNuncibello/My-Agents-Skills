@@ -11,9 +11,9 @@ Come uso le skill, fase per fase: per ognuna il comando da lanciare e cosa produ
 **[Refine](#refine)**: [refine-milestone](#refine-milestone)\
 **[Plan](#plan)**: [create-implementation-plan](#create-implementation-plan), [split-plan-tasks](#split-plan-tasks)\
 **[Act](#act)**: [execute-plan-tasks](#execute-plan-tasks), [Portare il task nella milestone](#portare-il-task-nella-milestone)\
-**[Consolidate](#consolidate)**: [self-review](#self-review), [Bozza del messaggio di merge](#bozza-del-messaggio-di-merge)\
-**[Learn](#learn)**: [Chiudere la milestone](#chiudere-la-milestone), [self-improve](#self-improve), [update-agents-md](#update-agents-md-1), [Merge su main](#merge-su-main)\
-**[In qualsiasi momento](#in-qualsiasi-momento)**: [handoff](#handoff), [diagnosing-bugs](#diagnosing-bugs), [tdd](#tdd), [compact-skill-creator](#compact-skill-creator), [fresh-eyes-review](#fresh-eyes-review)
+**[Consolidate](#consolidate)**: [self-review](#self-review)\
+**[Learn](#learn)**: [close-milestone](#close-milestone)\
+**[In qualsiasi momento](#in-qualsiasi-momento)**: [handoff](#handoff), [diagnosing-bugs](#diagnosing-bugs), [tdd](#tdd), [compact-skill-creator](#compact-skill-creator), [self-improve](#self-improve), [fresh-eyes-review](#fresh-eyes-review)
 
 ## Ideazione
 
@@ -161,7 +161,7 @@ Un solo commit sul branch di milestone; poi `execute-plan-tasks` per il task suc
 
 ## Consolidate
 
-*La milestone è pronta per main?* Un revisore a contesto fresco rivede il branch, poi si scrive il messaggio di merge.
+*La milestone è pronta per main?* Un revisore a contesto fresco rivede il branch, e ogni finding rimandato resta scritto con quanto serve a eseguirlo.
 
 ### self-review
 
@@ -171,51 +171,21 @@ Un solo commit sul branch di milestone; poi `execute-plan-tasks` per il task suc
 
 Senza indicazioni la sessione sceglie da sé l'agente e il modello. General-purpose perché rivede il codice e può lanciare i test; Explore cerca soltanto, e un fork erediterebbe la chat.
 
-`docs/milestones/01-nome/SELF-REVIEW.md`, da committare sul branch di milestone.
-
-### Bozza del messaggio di merge
-
-```
-scrivi la bozza del messaggio di merge di m01-nome su main: cosa è stato consegnato, come verificarlo, cosa resta aperto
-```
-
-Il testo del messaggio, in chat, da approvare prima del merge.
+`docs/milestones/01-nome/SELF-REVIEW.md`, da committare sul branch di milestone: i suoi rimandi e le sue lezioni sono l'input di Learn.
 
 ## Learn
 
-*Cosa ho imparato?* Si aggiornano i documenti di progetto e le regole, poi il merge su main chiude il ciclo.
+*Cosa ho imparato?* Un solo comando: si esegue quello che la milestone ha lasciato a Learn, si aggiornano documenti di progetto, `AGENTS.md` e regole, poi il merge su main chiude il ciclo.
 
-### Chiudere la milestone
-
-```
-segna m01-nome come chiusa in ROADMAP.md e aggiorna IDEA.md, ARCHITECTURE.md, GLOSSARY.md o gli ADR dove il lavoro li ha smentiti
-```
-
-I documenti di progetto aggiornati, sul branch di milestone.
-
-### self-improve
+### close-milestone
 
 ```
-/self-improve le lezioni di m01-nome
+/close-milestone
 ```
 
-La modifica alla skill, alla regola o al documento, proposta come diff e applicata solo con il tuo ok.
+Senza argomento prende la milestone del branch corrente. Raccoglie i rimandi di `SELF-REVIEW.md`, le deviazioni di `REQUIREMENTS.md`, `PLAN.md` e `DECISIONS.md`; aggiorna `ROADMAP.md` e gli altri documenti di progetto, poi `AGENTS.md` con `update-agents-md`; propone le lezioni con `self-improve`.
 
-### update-agents-md
-
-```
-/update-agents-md
-```
-
-`AGENTS.md` riallineato al codice dopo la milestone.
-
-### Merge su main
-
-```
-fai il merge --no-ff di m01-nome su main con il messaggio approvato
-```
-
-La milestone su `main`; il ciclo riparte da Refine con la milestone successiva.
+Si ferma tre volte, ognuna con il messaggio proposto: il commit sul branch di milestone, quello nel toolkit se una lezione ci è finita, il merge `--no-ff` su `main`. Poi il ciclo riparte da Refine con la milestone successiva.
 
 ## In qualsiasi momento
 
@@ -252,6 +222,14 @@ Prima il test che fallisce, poi il codice che lo fa passare; per un bug, sul bra
 ```
 
 `.claude/skills/nome/SKILL.md`, applicato solo con il tuo ok, e una riga in `AGENTS.md` che lo richiama.
+
+### self-improve
+
+```
+/self-improve <la correzione da ricordare>
+```
+
+La modifica alla skill, alla regola o al documento, proposta come diff e applicata solo con il tuo ok.
 
 ### fresh-eyes-review
 

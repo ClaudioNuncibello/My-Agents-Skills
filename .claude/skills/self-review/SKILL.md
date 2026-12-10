@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
   adapted-from: "self-review 1.3 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -116,8 +116,8 @@ on trust can be disproved a round later. Three dispositions close one:
   once that pattern is verified sound — an unchecked one ratifies its bugs; if the author
   insists, their words go in verbatim.
 - **defer** — not fixed and not dismissed but handed onward: `ROADMAP.md`, a `BUG.md`, a task of
-  `PLAN.md`, a note the author keeps. Record the destination in one line; drafting the text is in
-  scope, filing it is not (Boundaries).
+  `PLAN.md`, a note the author keeps. Record it in the report's to-execute section (Report);
+  drafting the text is in scope, filing it is not (Boundaries).
 
 Never drop or soften a finding: every one appears in the report with its disposition. Dispositions
 carry forward across rounds: a re-raised finding matching a dismissed or deferred one keeps that
@@ -128,8 +128,8 @@ finding once, with its latest disposition.
 **Autoaccept** — the word `autoaccept`, in the invocation or said at any point of the walk, hands
 the remaining dispositions of this invocation, later rounds included, to the agent: each finding
 gets the disposition the agent would have recommended, applied as above and printed as its report
-line with the why — a dismissal with the agent's reason, a deferral as a note for the author, its
-text drafted in the session and the finding listed at Wrap up for filing. Only a
+line with the why — a dismissal with the agent's reason, a deferral in the to-execute section and
+listed at Wrap up for filing. Only a
 fix that would reshape the change (a redesign, scope beyond the finding) still asks. Later rounds
 start at once on the working tree, the commit proposal moving to Wrap up; asks before the walk
 (target, intent) stand, except step 2's untracked files: the agent sorts them itself and `git add`s
@@ -187,17 +187,26 @@ Two parts — maintainers drown in AI-generated review walls, so the visible par
 Visible, each line its own paragraph (blank lines between, no blockquote): the heading, **Outcome**,
 outcome-weakening caveats, **Reviewed**, **By**, verification evidence (e.g. testing performed).
 Everything else collapses into `<details>`, in order: **Intent**, **Project rules**, **Diff**,
-**Metadata**, procedural caveats, the rounds; the blank line after `</summary>` is required —
-without it the markdown inside won't render. Placement, unless project rules explicitly override:
-a caveat is visible iff it weakens what **Outcome** claims (fixes not re-reviewed, incomplete
-coverage naming the unreviewed files, a same-context fallback), procedural confirmations (e.g.
-files confirmed local-only) collapse; any other line is visible iff it records verification
-performed or qualifies the outcome — proof-of-process collapses.
+**Metadata**, procedural caveats, the rounds, to-execute, lessons; the blank line after `</summary>`
+is required — without it the markdown inside won't render. Placement, unless project rules
+explicitly override: a caveat is visible iff it weakens what **Outcome** claims (fixes not
+re-reviewed, incomplete coverage naming the unreviewed files, a same-context fallback), procedural
+confirmations (e.g. files confirmed local-only) collapse; any other line is visible iff it records
+verification performed or qualifies the outcome — proof-of-process collapses.
 
 Compact above all: one line per finding, fusing location and concrete failure; the full prose stays
-in the session. The **Reviewed** line always carries the latest round's state (`working tree on
-<SHA>`, marked `unpinned`, when not a commit; once stamped, the new SHA with `stamped from <that
-state>`) and diffstat; **Diff** and **Metadata** their full hashes (never a later fix's), for the
+in the session, except what the two closing sections need to stand without it:
+
+- **To execute**: one entry per deferred finding and per unapplied metadata draft, its round line
+  pointing to it: the destination file, the exact change (what the walk settled included), and the
+  phase that makes it (Learn, Refine of a later milestone, a bug). None → omitted.
+- **Lessons**: fixed or deferred findings sharing a cause that a governing skill or doc covers, or
+  should (a rule missing, or present yet not followed), one line each: the general rule, its
+  findings, the skill or doc governing it. One-off slips are none. None → omitted.
+
+The **Reviewed** line always carries the latest round's state (`working tree on <SHA>`, marked
+`unpinned`, when not a commit; once stamped, the new SHA with `stamped from <that state>`) and
+diffstat; **Diff** and **Metadata** their full hashes (never a later fix's), for the
 Stamp; history lives in the round headings, each naming the state it reviewed and, after the
 first, its scope — full with its reason.
 Provenance exactly as the environment reports it, `unknown` when it doesn't — never guessed or
@@ -229,19 +238,28 @@ recalled; the reviewer's model, when it differs from the session's, appended to 
 1. `src/foo.c:142` — null deref when the timer expires mid-update → **fixed**
 2. `db/updates/xyz.sql:3` — DELETE misses linked_id rows, orphans on re-run → **fixed**
 3. `src/bar.c:210` — retry loop has no backoff, hammers the API during an outage → **deferred**:
-   predates this change, goes to `ROADMAP.md` as a later milestone
+   predates this change (To execute 1)
 4. `src/foo.c:97` — guard duplicates the check 4 lines up → **dismissed**: mirrors the pattern in
    this file, checked sound at :61 and :88; refactor out of scope
 
 ## Round 2 — `def5678`, round 1 fixes, clean
 
+## To execute
+
+1. Finding 3 → `ROADMAP.md`, new milestone after the current ones: "an API outage no longer floods
+   it with retries", components and question as settled in the walk — Learn
+
+## Lessons
+
+- Every external call retries with backoff — findings 1, 3; governed by `AGENTS.md`
+
 </details>
 ```
 
 Done when the report holds the outcome line, intent, changeset refs with diffstat, diff and
-metadata hashes, provenance with skill version and date, rules-file status, and every round with
-its reviewed state, scope (after the first) and dispositioned findings — each on its mandated side
-of the split.
+metadata hashes, provenance with skill version and date, rules-file status, every round with its
+reviewed state, scope (after the first) and dispositioned findings, a to-execute entry per deferral
+and unapplied draft, and the lessons — each on its mandated side of the split.
 
 ## Stamp
 
@@ -254,24 +272,28 @@ the report carries the current state or Review has started.
 
 ## Wrap up
 
-Print: the report's project-relative path, to commit on the milestone branch — a commit adding
-only reports needs no stamp, as the diff excludes them; a reminder to run the project's usual
-checks (build, lint, tests) before merging or pushing — this skill never runs them; and that the
-merged or pushed head must match the reported SHA: unpinned → commit, then re-invoke to stamp;
-any other later commit or metadata edit → the same re-invocation: a stamp when the content held,
-its changed metadata reviewed alone, else a re-run; after autoaccept, also the commit proposal
-(Rounds) and, first of all, the findings as one bullet per disposition, empty ones omitted — each
-finding in a few words with its number and the why, a deferred one also with what to file:
+Print: the report's project-relative path, to commit on the milestone branch — a commit adding only
+reports needs no stamp, as the diff excludes them; a reminder to run the project's usual checks
+(build, lint, tests) before merging or pushing — this skill never runs them; and that the merged or
+pushed head must match the reported SHA, Learn's docs-only commit aside: unpinned → commit, then
+re-invoke to stamp; any other later commit or metadata edit → the same re-invocation: a stamp when
+the content held, its changed metadata reviewed alone, else a re-run; after autoaccept, also the
+commit proposal (Rounds) and, first of all, the findings as one bullet per disposition, empty ones
+omitted — each finding in a few words with its number and the why, a deferred one also with what to
+file:
 
 - Fixed (<count>): …
 - Deferred (<count>): …
 - Dismissed (<count>): …
 
-Fixed or deferred findings sharing a cause that a governing skill or doc covers, or should — a
-rule missing, or present yet not followed — are a lesson: when `self-improve` is available (look
-in the agent's skills and plugin dirs, as manual-only skills are missing from the in-session
-list), print it in one line with its target and offer to run it — never run it unasked, never put
-it in the report. One-off slips earn no offer.
+Last, when `close-milestone` is available (look in the agent's skills and plugin dirs, as
+manual-only skills are missing from the in-session list), hand it off in a fenced block, for a
+fresh session once the report is committed: it carries out the to-execute entries and routes the
+lessons.
+
+```
+/close-milestone
+```
 
 Done when all are printed.
 

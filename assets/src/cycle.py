@@ -17,7 +17,7 @@ nodes = [  # nome, skill, file, angolo
     ("Plan", ["/create-implementation-plan", "/split-plan-tasks"], ["PLAN.md"], -18),
     ("Act", ["/execute-plan-tasks"], ["codice", "DECISIONS.md"], 54),
     ("Consolidate", ["/self-review"], ["SELF-REVIEW.md"], 126),
-    ("Learn", ["/self-improve", "/update-agents-md"], ["ROADMAP.md", "merge su main"], 198),
+    ("Learn", ["/close-milestone"], ["ROADMAP.md", "merge su main"], 198),
 ]
 
 def bh(node):
@@ -44,7 +44,7 @@ a('<title id="title">Il ciclo per ogni milestone</title>')
 a('<desc id="desc">Il ciclo prende la milestone corrente da ROADMAP.md. '
   'Refine: /refine-milestone, produce REQUIREMENTS.md. Plan: /create-implementation-plan e /split-plan-tasks, producono PLAN.md; se un requisito è impossibile si torna a Refine. '
   'Act: /execute-plan-tasks, produce codice e DECISIONS.md; per ogni task: branch del task, lavoro e controlli, review, squash nel branch della milestone. '
-  'Consolidate: /self-review, produce SELF-REVIEW.md. Learn: /self-improve e /update-agents-md, chiude la milestone in ROADMAP.md, poi merge su main. '
+  'Consolidate: /self-review, produce SELF-REVIEW.md. Learn: /close-milestone, esegue i rimandi, chiude la milestone in ROADMAP.md, aggiorna i documenti di progetto e instrada le lezioni, poi merge su main. '
   'Tra una fase e la successiva c\'è un gate: si prosegue solo con la mia approvazione.</desc>')
 a('''<style>
   .t{fill:#1f2328}.m{fill:#59636e}

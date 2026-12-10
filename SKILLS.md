@@ -56,10 +56,8 @@ Le skill e le regole che uso nel workflow, raggruppate per fase. Il nome porta a
 
 ## Learn
 
-- **[self-improve](WORKFLOW.md#self-improve)**: trasforma una correzione ricevuta in una modifica alla skill, al documento o al controllo che la governa.\
-  [Leggi lo SKILL.md →](.claude/skills/self-improve/SKILL.md)
-- **[update-agents-md](WORKFLOW.md#update-agents-md-1)**: riallinea `AGENTS.md` al codice, con comandi verificati e documenti vivi.\
-  [Leggi lo SKILL.md →](.claude/skills/update-agents-md/SKILL.md)
+- **[close-milestone](WORKFLOW.md#close-milestone)**: tutta la fase Learn in un comando: esegue i rimandi della milestone, riallinea i documenti di progetto e `AGENTS.md`, instrada le lezioni e prepara il merge su main.\
+  [Leggi lo SKILL.md →](.claude/skills/close-milestone/SKILL.md)
 
 ## In qualsiasi momento
 
@@ -71,6 +69,8 @@ Le skill e le regole che uso nel workflow, raggruppate per fase. Il nome porta a
   [Leggi lo SKILL.md →](.claude/skills/tdd/SKILL.md)
 - **[compact-skill-creator](WORKFLOW.md#compact-skill-creator)**: scrive o affina una skill con meno parole possibili, senza perderne l'intento.\
   [Leggi lo SKILL.md →](.claude/skills/compact-skill-creator/SKILL.md)
+- **[self-improve](WORKFLOW.md#self-improve)**: trasforma una correzione ricevuta in una modifica alla skill, al documento o al controllo che la governa.\
+  [Leggi lo SKILL.md →](.claude/skills/self-improve/SKILL.md)
 - **[fresh-eyes-review](WORKFLOW.md#fresh-eyes-review)**: fa rivedere un changeset a un agente che non ha visto il ragionamento.\
   [Leggi lo SKILL.md →](.claude/skills/fresh-eyes-review/SKILL.md)
 
