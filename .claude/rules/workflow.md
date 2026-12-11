@@ -29,19 +29,22 @@ decide each original, the map is deleted.
 
 4. **Refine**, the what → `REQUIREMENTS.md`: observable behaviour, acceptance criteria, out of
    scope; nothing about technology. If the milestone holds behaviours deliverable on their own,
-   or needs more than ~5 tasks, propose splitting it and update `ROADMAP.md` once approved.
-5. **Plan**, the how → `PLAN.md`: technical decisions, steps, and a task checklist grouping them.
-   Each task fits one session, has a done check and leaves the system working. A requirement that
-   proves impossible goes back to Refine; never change it silently.
-6. **Act** → one task per session: implement, run the done check and project checks, tick the task
-   in `PLAN.md`, log every deviation from the plan in `DECISIONS.md`, stop for review. Never split
-   a task inside Act: a task too big goes back to Plan.
+   or needs more than ~5 groups, propose splitting it and update `ROADMAP.md` once approved: the
+   first part keeps the milestone's name, each other takes the first free letter after its number
+   (`02b-slug`). A milestone is never renumbered.
+5. **Plan**, the how → `PLAN.md`: technical decisions, steps, and a task checklist: tasks group
+   the steps, groups gather the tasks. Each task fits one session, has a done check and leaves the
+   system working; each group is one PR into the milestone branch. A requirement that proves
+   impossible goes back to Refine; never change it silently.
+6. **Act** → one task per session, one commit on its group's branch: implement, run the done check
+   and project checks, tick the task in `PLAN.md`, log every deviation from the plan in
+   `DECISIONS.md`, stop for review. Never split a task inside Act: a task too big goes back to Plan.
 7. **Consolidate** → fresh-eyes review of the milestone branch against main → `SELF-REVIEW.md`,
    each deferred finding with what a fresh session needs to carry it out.
 8. **Learn**, one run → carry out what the milestone's documents leave to it; close the milestone
    in `ROADMAP.md`; update `IDEA.md`, `ARCHITECTURE.md`, `GLOSSARY.md` or the ADRs where the work
-   contradicted them; route lessons per the principles; draft the merge message: what was
-   delivered, how to verify it, what is left open. Then the merge to main closes the cycle.
+   contradicted them; route lessons per the principles; draft the PR into main: what was
+   delivered, how to verify it, what is left open. Merging it closes the cycle.
 
 Requirement or plan? If the text would change with a different technology, it is plan.
 
@@ -56,8 +59,8 @@ Requirement or plan? If the text would change with a different technology, it is
   fix; review and merge; lesson. A fix needing new design or more than one session becomes a
   milestone instead. An error on an open milestone branch is not a bug: fix it in Act.
 - **Project skill** → `.claude/skills/<name>/SKILL.md` for a procedure specific to this project:
-  interview, compact draft, trigger test (three prompts that must fire it, three near-misses that
-  must not), my approval, a pointer line in `AGENTS.md`.
+  interview, compact draft, for a skill that fires on its own a trigger test (three prompts that
+  must fire it, three near-misses that must not), my approval, a pointer line in `AGENTS.md`.
 - **Fresh-eyes review** → a sub-agent reviews an object (a branch, a document against its source,
   an area of code). It gets only the object, a one-line intent and the mandate; never the chat or
   the reasoning, and for code not `PLAN.md` or `DECISIONS.md`. It changes nothing; every finding

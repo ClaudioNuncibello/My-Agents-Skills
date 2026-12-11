@@ -73,7 +73,7 @@ proporre push e PR verso `main` (titolo e descrizione).
 
 ## Avanzamento
 
-- [ ] **Sessione 1, regole e documenti** (prima, fissano il modello git):
+- [x] **Sessione 1, regole e documenti** (prima, fissano il modello git):
   `git-workflow.md` (1, 2, 14, 16), `workflow.md` (1, 10, 14), `README.md` con
   `assets/src/git.py` e `assets/git.svg` (1, 14, 16), `WORKFLOW.md` (sezione "Portare il task
   nella milestone", nomi dei branch; 1, 14).

@@ -43,8 +43,8 @@ a(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" he
 a('<title id="title">Il ciclo per ogni milestone</title>')
 a('<desc id="desc">Il ciclo prende la milestone corrente da ROADMAP.md. '
   'Refine: /refine-milestone, produce REQUIREMENTS.md. Plan: /create-implementation-plan e /split-plan-tasks, producono PLAN.md; se un requisito è impossibile si torna a Refine. '
-  'Act: /execute-plan-tasks, produce codice e DECISIONS.md; per ogni task: branch del task, lavoro e controlli, review, squash nel branch della milestone. '
-  'Consolidate: /self-review, produce SELF-REVIEW.md. Learn: /close-milestone, esegue i rimandi, chiude la milestone in ROADMAP.md, aggiorna i documenti di progetto e instrada le lezioni, poi merge su main. '
+  'Act: /execute-plan-tasks, produce codice e DECISIONS.md; per ogni gruppo di task: branch del gruppo, poi per ogni task lavoro e controlli, review e commit, infine una PR nel branch della milestone. '
+  'Consolidate: /self-review, produce SELF-REVIEW.md. Learn: /close-milestone, esegue i rimandi, chiude la milestone in ROADMAP.md, aggiorna i documenti di progetto e instrada le lezioni, poi la PR verso main. '
   'Tra una fase e la successiva c\'è un gate: si prosegue solo con la mia approvazione.</desc>')
 a('''<style>
   .t{fill:#1f2328}.m{fill:#59636e}
@@ -139,8 +139,8 @@ ax, ay = centers[2]
 pl_, pt_, pw, ph = 750, 500, 226, 236
 a(f'<rect x="{pl_}" y="{pt_}" width="{pw}" height="{ph}" rx="14" class="panel" stroke-width="1.2"/>')
 a(f'<path d="M{ax+BW/2+4:.1f} {ay:.1f} H{pl_-4}" class="cl" stroke-width="1.4" stroke-dasharray="2 4"/>')
-a(f'<text x="{pl_+18}" y="{pt_+30}" class="ct" font-size="12" font-weight="700" letter-spacing="1.5">PER OGNI TASK</text>')
-steps = ["branch del task", "lavoro + controlli", "review", "squash nella milestone"]
+a(f'<text x="{pl_+18}" y="{pt_+30}" class="ct" font-size="12" font-weight="700" letter-spacing="1.5">PER OGNI GRUPPO</text>')
+steps = ["branch del gruppo", "lavoro + controlli", "review + commit", "PR nella milestone"]
 sx, sw, sh = pl_ + 18, 170, 28
 for j, s in enumerate(steps):
     sy = pt_ + 46 + j * 46
@@ -148,8 +148,9 @@ for j, s in enumerate(steps):
     a(f'<text x="{sx+sw/2}" y="{sy+18.5}" text-anchor="middle" class="t" font-size="12.5">{s}</text>')
     if j < len(steps) - 1:
         a(f'<path d="M{sx+sw/2} {sy+sh+3} V{sy+46-4}" class="cl" stroke-width="1.5" marker-end="url(#ah-c)"/>')
-first_y = pt_ + 46 + sh / 2
-last_y = pt_ + 46 + 3 * 46 + sh / 2
+# il giro riparte dal lavoro: un commit per task, finché il gruppo è completo
+first_y = pt_ + 46 + 46 + sh / 2
+last_y = pt_ + 46 + 2 * 46 + sh / 2
 rxl = sx + sw + 20
 a(f'<path d="M{sx+sw+3} {last_y} H{rxl-8} Q{rxl} {last_y} {rxl} {last_y-8} V{first_y+8} Q{rxl} {first_y} {rxl-8} {first_y} H{sx+sw+5}" class="cl" stroke-width="1.5" marker-end="url(#ah-c)"/>')
 
