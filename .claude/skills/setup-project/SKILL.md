@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Setup project
@@ -58,8 +58,7 @@ Report what changed and, when there is a repo, propose the commit message (e.g. 
 project for the workflow`): on `main` when it is the repo's first commit, the only one `main` takes
 directly; else on branch `docs-setup` from `origin/main` after a `git fetch`, with its push and
 pull request into `main`. Recommend, for the user to do or to order explicitly: a GitHub repo as
-`origin`, `main` pushed and protected (no direct pushes), as every later merge goes through a pull
-request.
+`origin` and `main` pushed, as every later merge goes through a pull request; then `/protect-main`.
 
 Stop for approval. The next phase is Skeleton: hand off `/design-architecture` in a fenced block,
 for a fresh session.

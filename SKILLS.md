@@ -73,6 +73,8 @@ Le skill e le regole che uso nel workflow, raggruppate per fase. Il nome porta a
   [Leggi lo SKILL.md →](.claude/skills/self-improve/SKILL.md)
 - **[fresh-eyes-review](WORKFLOW.md#fresh-eyes-review)**: fa rivedere un changeset a un agente che non ha visto il ragionamento.\
   [Leggi lo SKILL.md →](.claude/skills/fresh-eyes-review/SKILL.md)
+- **[protect-main](WORKFLOW.md#protect-main)**: protegge `main` su GitHub, solo PR e niente force push né cancellazione, e fa cancellare i branch uniti.\
+  [Leggi lo SKILL.md →](.claude/skills/protect-main/SKILL.md)
 
 ## Skill primitive
 
