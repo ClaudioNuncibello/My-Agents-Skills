@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Adopt workflow
@@ -19,16 +19,17 @@ and docs. Each run does one phase and stops for the user; the state picks it:
 - an unticked item → **Write**: the item the invocation names, else the first unticked;
 - every item ticked → **Close**.
 
-All work happens on branch `adopt-workflow`: Map creates it from `main`; later runs switch to it,
-asking first when the working tree has uncommitted changes. Each run ends by proposing a commit
-message; committing stays the user's.
+All work happens on branch `adopt-workflow`: Map creates it from `origin/main` after a `git
+fetch`; later runs switch to it, asking first when the working tree has uncommitted changes. Each
+run ends by proposing a commit message; committing stays the user's.
 
 **Never guess.** What neither the sources nor the code settle goes to the user, one question at a
 time, each with a recommended answer.
 
 ## Map
 
-1. Uncommitted changes → ask first. Create `adopt-workflow` from `main` and switch to it.
+1. Uncommitted changes → ask first. Create `adopt-workflow` from `origin/main` after a `git
+   fetch` and switch to it.
 2. `docs/` exists → rename it `docs-legacy/` (`mv`), after searching for what relies on the
    `docs/` path: a docs site (GitHub Pages from `/docs`, `mkdocs.yml`, Docusaurus), links from
    files outside it, code or CI reading it. Anything found → ask how to proceed first.
@@ -56,9 +57,11 @@ bind. Write the item only from the sources the map assigns to it, the answers an
 
 - **IDEA.md**: problem, vision, what makes it different, tools, hypotheses to verify, out of scope,
   open questions; a section the sources don't fill becomes an open question.
-- **ARCHITECTURE.md**: the system as it is today, past work included: components,
-  responsibilities, how they talk, stack. Observable behaviour (outputs, errors, edge cases) goes
-  to a final `## Domande per la roadmap` section, for `ROADMAP.md`.
+- **ARCHITECTURE.md**: in the format of step 3 of
+  [design-architecture](../design-architecture/SKILL.md), the system as it is today, past work
+  included. `## Ipotesi`: each hypothesis `verificata (<prova>)` when the existing code shows it
+  holds, else `da verificare`. Observable behaviour (outputs, errors, edge cases) goes to
+  `## Domande per la roadmap`.
 - **ROADMAP.md**: in the format of step 3 of [plan-roadmap](../plan-roadmap/SKILL.md), moving
   `## Domande per la roadmap` as it says. Forward only, never past work as closed milestones. Work
   in progress → `m01`, then the planned work in build order. No `REQUIREMENTS.md` or `PLAN.md`:
@@ -78,16 +81,17 @@ code.
 1. **Coverage.** Every source section the map assigns is in its destination; a gap → fill it in, or
    ask.
 2. **Review.** Load and follow [fresh-eyes-review](../fresh-eyes-review/SKILL.md) with explicit
-   inputs: the changeset is branch `adopt-workflow` against `main`, working tree included; the
-   intent "the new documents carry every fact of the sources, true to the code"; excluded:
+   inputs: the changeset is branch `adopt-workflow` against `origin/main`, working tree included;
+   the intent "the new documents carry every fact of the sources, true to the code"; excluded:
    `docs/ADOPTION.md`. Then walk and record its findings as in its step 5, at
    `docs/reviews/NN-adoption/REVIEW.md`, `NN` the next free number.
 3. **Originals.** For each file in `docs-legacy/`, the user decides: move it into `docs/` (where) or
    delete it; for each source outside it (the `README.md`, an old `CLAUDE.md`): keep, edit or
    delete it, an old `CLAUDE.md` also shrinking to `@AGENTS.md`. Then remove the empty
    `docs-legacy/` and `docs/ADOPTION.md`.
-4. **Merge message.** Draft it: what was adopted, what is left open, where the originals went. The
-   `--no-ff` merge into `main` is the user's; the next phase is Refine of `m01`.
+4. **Pull request.** Propose the commit message, then the push and the pull request into `main`,
+   title and description following the repo's template: what was adopted, what is left open,
+   where the originals went. Merging is the user's; the next phase is Refine of `m01`.
 
 Done when every review finding and every original carries the user's decision, `docs-legacy/` and
-the map are gone, and the merge message is drafted.
+the map are gone, and the pull request is drafted.

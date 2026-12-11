@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Plan roadmap
@@ -16,11 +16,19 @@ and when, never how (Plan) nor the behaviour in detail (Refine).
 
 ## 1. Read
 
+In a git repo, pick the branch first, after a `git fetch`; uncommitted changes → ask first. A
+milestone is **started** when its branch `mNN-<slug>` exists, local or on `origin`, and the
+`ROADMAP.md` of `origin/main` doesn't mark it `chiusa`.
+
+- A started milestone → switch to its branch, whose `ROADMAP.md` may hold parts Refine split off;
+  more than one → ask.
+- None → a `docs-<slug>` branch: the one this phase left open, its pull request not yet merged,
+  else a new one from `origin/main`.
+
 Read `docs/skeleton/ARCHITECTURE.md`, `docs/ideation/IDEA.md`, `GLOSSARY.md`, `docs/adr/` and any
 code. No `ARCHITECTURE.md` → suggest `/design-architecture` and stop. An existing `ROADMAP.md` →
-ask once: **update in place** (recommended: a closed milestone, or one with a
-`docs/milestones/NN-<slug>/` folder, stays untouched; new ones numbered after the highest) or
-**start over**.
+ask once: **update in place** (recommended: closed and started milestones stay untouched; new ones
+numbered after the highest) or **start over**.
 
 Done when you hold `## Componenti`, the `da verificare` items of `## Ipotesi` and every item of
 `## Domande per la roadmap`.
@@ -60,10 +68,12 @@ Done when the user approves the list.
   - Un articolo modificato dopo la pubblicazione è un duplicato? (propensione: no)
 ```
 
-- Heading: `mNN-<slug>` (two-digit number, English kebab-case) is the milestone branch name, its
-  folder `docs/milestones/NN-<slug>/`; then a readable name.
+- Heading: `mNN-<slug>` (two-digit number, plus a letter for a part Refine split off, e.g.
+  `m02b`; English kebab-case slug) is the milestone branch name, its folder
+  `docs/milestones/NN-<slug>/`; then a readable name.
 - **Stato**: `aperta` or `chiusa`.
-- **Dipende da** by `mNN`; **Componenti** named as in `ARCHITECTURE.md`; an empty field holds `—`.
+- **Dipende da** by `mNN`, letter included; **Componenti** named as in `ARCHITECTURE.md`; an
+  empty field holds `—`.
 - **Domande per Refine**: questions only; an answer the user gives is kept as `(propensione: …)`,
   for Refine to decide.
 
@@ -77,6 +87,12 @@ every moved question sits under a milestone, and the section is gone from `ARCHI
 
 Writes only `ROADMAP.md` and that deletion in `ARCHITECTURE.md`; never commits.
 
-Stop for approval, then propose a commit message for both files, on `main` when the folder is a
-repo. Hand off `/update-agents-md`, alone in a fenced block, for a fresh session: it links the new
-docs and any commands. Once its change is committed, `/refine-milestone` starts the cycle.
+Stop for approval, then, in a git repo, propose a commit message for both files, on step 1's
+branch. On a milestone branch the change reaches `main` with the milestone's pull request, and the
+cycle goes on with that milestone; on a `docs-` branch, also draft the push and the pull request
+into `main`, title and description.
+
+When `AGENTS.md` doesn't link `ROADMAP.md` yet, hand off `/update-agents-md`, alone in a fenced
+block, for a fresh session on the same branch: it links the new docs and any commands, and its
+commit joins the pull request. `/refine-milestone` starts the cycle once the pull request, if any,
+is merged.

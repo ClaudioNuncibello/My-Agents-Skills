@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Brainstorm idea
@@ -16,9 +16,13 @@ questions as they come up.
 
 ## 1. Understand
 
+In a git repo, work on a `docs-<slug>` branch: the one this phase left open, its pull request not
+yet merged, else a new one from `origin/main` after a `git fetch`; uncommitted changes → ask
+first.
+
 Read first what the user gave (the request, notes, links, files); never ask what it answers. An
-existing `IDEA.md` is the starting point, never overwritten without the user's ok. Then ask one
-open question at a time on the problem, who has it and why it matters.
+existing `IDEA.md` → ask once: **update** (recommended: work only on what changes) or **start
+over**. Then ask one open question at a time on the problem, who has it and why it matters.
 
 Done when you can state the problem in one sentence and the user confirms it.
 
@@ -50,4 +54,9 @@ Sections: problem, vision, what makes it different, tools and discoveries, hypot
 out of scope, open questions. Cite the research notes by path, never copy them. Each losing
 direction goes under out of scope, with one line on why.
 
-Stop for approval. The next phase is Setup (`/setup-project`), in a fresh session.
+Stop for approval. In a git repo, then propose the commit message, the push and the pull request
+into `main`, title and description.
+
+Hand off in a fenced block, for a fresh session: `/setup-project` when the project has neither
+`AGENTS.md` nor `docs/skeleton/ARCHITECTURE.md`, else `/design-architecture`, once the pull
+request, if any, is merged.
