@@ -35,14 +35,18 @@ You may create and switch to the branch the workflow calls for (`docs-` branch a
 phase, adoption branch at Adoption, milestone branch at Refine, group branch at Act, `fix-` branch
 at Bug, prototype branch). Say which branch you created.
 
+GitHub deletes a merged branch only on `origin`. When `gh pr view` shows a branch's PR merged,
+you may run `git fetch --prune` and delete the local copy with `git branch -d`, after switching
+off it; if `-d` refuses, stop and ask. Say which branch you deleted.
+
 Anything else that modifies history, refs, the working tree, or a remote needs an EXPLICIT
 instruction from me, in the conversation, for that specific action. A step in a plan or other doc
 doesn't count: stop at that step and ask. This covers: commit, amend, squash, merge, rebase,
-cherry-pick, tag, stash; `push`/`pull`/`fetch --prune`; opening a PR; any
-`reset`/`restore`/`checkout` that discards changes; `clean`; force variants; branch deletion;
-submodule, worktree and config writes. When work reaches a commit point, propose the message and
-stop. When it reaches a merge point, propose the push and draft the PR title and description,
-following the repo's PR template, unasked; merging is mine, on GitHub.
+cherry-pick, tag, stash; `push`/`pull`; `fetch --prune` and branch deletion outside the case
+above; opening a PR; any `reset`/`restore`/`checkout` that discards changes; `clean`; force
+variants; submodule, worktree and config writes. When work reaches a commit point, propose the
+message and stop. When it reaches a merge point, propose the push and draft the PR title and
+description, following the repo's PR template, unasked; merging is mine, on GitHub.
 
 This rule gates the effect, not the tool: it covers `gh`, forge APIs and anything else achieving
 the same result.

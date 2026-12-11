@@ -262,4 +262,4 @@ La modifica alla skill, alla regola o al documento, proposta come diff e applica
 /protect-main
 ```
 
-Su GitHub `main` accetta modifiche solo da una PR, non si cancella né si riscrive, e i branch uniti si cancellano da soli. Prima mostra cosa cambia e applica solo con il tuo ok.
+Su GitHub `main` accetta modifiche solo da una PR, non si cancella né si riscrive, e i branch uniti si cancellano da soli; la copia locale la cancella l'agente, come dice la regola `git-workflow`. Prima mostra cosa cambia e applica solo con il tuo ok.
