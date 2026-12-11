@@ -1,26 +1,27 @@
 ---
 name: close-milestone
-description: Run the Learn phase on a reviewed milestone, from its leftover work to the merge into main.
+description: Run the Learn phase on a reviewed milestone, from its leftover work to the pull request into main.
 disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Close milestone
 
 The **Learn** phase in one run: carry out what the milestone left for Learn, realign the project
-docs with the code, route the lessons, then merge into `main`. It never touches product code;
-lessons reach checks or the toolkit only through self-improve. The milestone's own documents are
-its archive: read, never edited.
+docs with the code, route the lessons, then draft the pull request into `main`. It never touches
+product code; lessons reach checks or the toolkit only through self-improve. The milestone's own
+documents are its archive: read, never edited, except a leftover `HANDOFF.md`, deleted in step 5.
 
 ## 1. Gather
 
-The milestone is the one the current branch `mNN-<slug>` names, else the one the user names. Ask
-before going on when the working tree has uncommitted changes, a task of `PLAN.md` is unticked, or
-there is no `SELF-REVIEW.md`. Acceptance criteria left unticked for the user's manual check → one
-question listing them: which were verified; the rest are left open.
+The milestone is the one the current branch `mNN-<slug>` names (`NN` letter included, e.g.
+`m02b-…`), else the one the user names. Ask before going on when the working tree has uncommitted
+changes, a task of `PLAN.md` is unticked, or there is no `SELF-REVIEW.md`. Acceptance criteria
+left unticked for the user's manual check → one question listing them: which were verified; the
+rest are left open.
 
 Read, in `docs/milestones/NN-<slug>/`:
 
@@ -46,8 +47,8 @@ user has confirmed the list.
 
 ## 2. Project docs
 
-Check each doc against the milestone's diff (`git diff main...HEAD`) and the code, beyond the
-gathered items: `docs/skeleton/ROADMAP.md`, `docs/ideation/IDEA.md`,
+Check each doc against the milestone's diff (`git diff origin/main...HEAD`, after a `git fetch`)
+and the code, beyond the gathered items: `docs/skeleton/ROADMAP.md`, `docs/ideation/IDEA.md`,
 `docs/skeleton/ARCHITECTURE.md`, `GLOSSARY.md`, `docs/adr/`. Change only what the work
 contradicts; what the code doesn't settle → ask.
 
@@ -83,25 +84,24 @@ user keeps, without `autoaccept`.
 
 Done when every candidate is applied, declined, or reported as already covered.
 
-## 5. Commit and merge
+## 5. Commit and pull request
 
 Three stops, each with its proposed message; act on each only on the user's explicit go, and on
 a separate go for each push:
 
-1. One commit on the milestone branch: the project docs, `AGENTS.md` and the lessons kept in the
-   project. It postdates the self-review but holds only diffs approved here: no review round.
+1. One commit on the milestone branch: the project docs, `AGENTS.md`, the lessons kept in the
+   project, and the removal of every `HANDOFF.md` left in the milestone folder. It postdates the
+   self-review but holds only diffs approved here: no review round.
 2. In the toolkit repo, when a lesson went there: its own commit, under that repo's governing docs.
-3. The merge into `main`, as the project's governing docs prescribe; none → a local `--no-ff`
-   merge. Draft its message: what the milestone delivered, how to verify it, what is left open
-   (step 1's items left open or moved to a later milestone, acceptance criteria still pending);
-   the project's docs and the user's rules disagreeing on its language → ask. Through a pull
-   request → the push, then the PR title and description following the repo's template, the
-   message as its body; the agent opens the PR only when the project's docs or the user say so.
-   Branches the project's docs delete after the merge: proposed once it is done, deleted only on
-   the user's go.
+3. The pull request into `main`: the push of the milestone branch, then the PR title and
+   description following the repo's template: what the milestone delivered, how to verify it, what
+   is left open (step 1's items left open or moved to a later milestone, acceptance criteria still
+   pending); the project's docs and the user's rules disagreeing on its language → ask. The agent
+   opens the PR only when the user says so; merging is the user's. Branches the project's docs
+   delete after the merge: proposed once it is done, deleted only on the user's go.
 
-After the merge, or once the PR is drafted or open, with `refine-milestone` available, hand off in
-a fenced block, for a fresh session:
+Once the PR is drafted or open, with `refine-milestone` available, hand off in a fenced block, for
+a fresh session:
 
 ```
 /refine-milestone

@@ -77,11 +77,11 @@ proporre push e PR verso `main` (titolo e descrizione).
   `git-workflow.md` (1, 2, 14, 16), `workflow.md` (1, 10, 14), `README.md` con
   `assets/src/git.py` e `assets/git.svg` (1, 14, 16), `WORKFLOW.md` (sezione "Portare il task
   nella milestone", nomi dei branch; 1, 14).
-- [ ] **Sessione 2, skill del ciclo**: `refine-milestone` (1, 8, 16), `create-implementation-plan`
+- [x] **Sessione 2, skill del ciclo**: `refine-milestone` (1, 8, 16), `create-implementation-plan`
   (8), `split-plan-tasks` (8, 14), `execute-plan-tasks` (1, 8, 14), `self-review` (8, 12),
   `close-milestone` (1, 9, 16).
 - [ ] **Sessione 3, skill del livello progetto**: `brainstorm-idea` (6), `setup-project` (16),
-  `design-architecture` (4, 16), `prototype` (4), `plan-roadmap` (1, 16), `adopt-workflow` (7).
+  `design-architecture` (4, 16), `prototype` (4), `plan-roadmap` (1, 16), `adopt-workflow` (7, 16).
 - [ ] **Sessione 4, fuori ciclo e piccole**: `diagnosing-bugs` (2), `fresh-eyes-review` (5, 12),
   `handoff` e `update-agents-md` (9), `compact-skill-creator` (10), `grill-me` e
   `grill-with-docs` (13), `tdd` e `research` (15).

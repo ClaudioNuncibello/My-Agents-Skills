@@ -3,7 +3,7 @@ name: refine-milestone
 description: Refine a ROADMAP.md milestone into a validated REQUIREMENTS.md, the "what" verified against the code and the project docs. Invoke manually only.
 license: MIT
 metadata:
-  version: "1.3"
+  version: "1.4"
   adapted-from: "refine-ticket 1.26 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -25,17 +25,19 @@ milestones it builds on; report a missing one, never invent its content.
 
 ## Milestone too big
 
-Signals: two or more behaviours that could ship separately, or more than ~5 tasks expected.
-Propose a split, each part delivering something observable, never a technical layer. On approval
-update `ROADMAP.md`: each part a section in its format with its share of the fields, the first
-keeping the heading, so its branch stands, the rest taking the next numbers, later milestones
-renumbered (their **Dipende da** included); then refine only the first part.
+Signals: two or more behaviours that could ship separately, or more than ~5 groups of tasks
+expected. Propose a split, each part delivering something observable, never a technical layer. On
+approval update `ROADMAP.md`: each part a section in its format with its share of the fields, the
+first keeping the heading, so its branch stands, each other taking the first free letter after its
+number (`m02b-<slug>`, folder `02b-<slug>`). No milestone is renumbered; a later milestone's
+**Dipende da** names the part it needs. Then refine only the first part.
 
 ## Branch
 
 Work on the milestone branch `mNN-<slug>`, as the milestone's heading in `ROADMAP.md` names it
-(else `NN` the two-digit milestone number, `<slug>` kebab-case from its name): create it from
-`main` when missing, else switch to it; uncommitted changes in the working tree → ask first.
+(else `NN` the two-digit milestone number plus any letter, `<slug>` kebab-case from its name):
+create it from `origin/main` after a `git fetch` when missing, else switch to it; uncommitted
+changes in the working tree → ask first.
 
 ## Existing requirements
 
@@ -94,7 +96,9 @@ Uncertainty comes in two kinds:
 Write `docs/milestones/NN-<slug>/REQUIREMENTS.md`. It must stand alone for a fresh session with no
 memory of this conversation: no "as discussed", "we agreed", "as mentioned".
 
-Six parts; Verified codebase facts, Deviations and Open questions may be empty, never padded:
+Six parts, each headed verbatim with its name below whatever the document's language, as later
+phases look them up by name; Verified codebase facts, Deviations and Open questions may be empty,
+never padded:
 
 1. **Context**: 1–3 sentences on the milestone, its place in `ROADMAP.md`, what is in and out of
    scope.

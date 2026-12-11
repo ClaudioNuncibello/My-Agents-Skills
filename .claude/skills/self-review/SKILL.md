@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
   adapted-from: "self-review 1.3 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -15,7 +15,7 @@ The **Consolidate** phase: make a changeset merge-ready before submission — no
 code, the project's conventions respected — and prove it was scrutinized: a fresh-context reviewer
 hunts for what would block the merge, the author answers every finding, and a compact report —
 scannable by a maintainer in seconds — records the outcome. The report is the review record only;
-the change's what/why belongs to the merge message, never here.
+the change's what/why belongs to the PR description, never here.
 
 Only for a changeset you authored. The fresh-context reviewer exists to escape authoring
 blindness, so someone else's changeset has nothing to escape and is out of scope.
@@ -115,8 +115,9 @@ on trust can be disproved a round later. Three dispositions close one:
   ("the caller already null-checks", not "disagree"); "mirrors the existing pattern" counts only
   once that pattern is verified sound — an unchecked one ratifies its bugs; if the author
   insists, their words go in verbatim.
-- **defer** — not fixed and not dismissed but handed onward: `ROADMAP.md`, a `BUG.md`, a task of
-  `PLAN.md`, a note the author keeps. Record it in the report's to-execute section (Report);
+- **defer** — not fixed and not dismissed but handed onward, for work beyond the milestone:
+  `ROADMAP.md` (a new milestone), a `BUG.md`, a note the author keeps; work within it is fixed,
+  never deferred. Record it in the report's to-execute section (Report);
   drafting the text is in scope, filing it is not (Boundaries).
 
 Never drop or soften a finding: every one appears in the report with its disposition. Dispositions
@@ -193,6 +194,9 @@ explicitly override: a caveat is visible iff it weakens what **Outcome** claims 
 re-reviewed, incomplete coverage naming the unreviewed files, a same-context fallback), procedural
 confirmations (e.g. files confirmed local-only) collapse; any other line is visible iff it records
 verification performed or qualifies the outcome — proof-of-process collapses.
+
+Headings and bold labels stay verbatim as in the template below whatever the report's language:
+Learn looks them up by name.
 
 Compact above all: one line per finding, fusing location and concrete failure; the full prose stays
 in the session, except what the two closing sections need to stand without it:

@@ -41,12 +41,12 @@ Le skill e le regole che uso nel workflow, raggruppate per fase. Il nome porta a
 
 - **[create-implementation-plan](WORKFLOW.md#create-implementation-plan)**: trasforma i requisiti in `PLAN.md`, un piano a step eseguibile da una sessione nuova.\
   [Leggi lo SKILL.md →](.claude/skills/create-implementation-plan/SKILL.md)
-- **[split-plan-tasks](WORKFLOW.md#split-plan-tasks)**: raggruppa gli step del piano in task piccoli, ognuno committabile da solo.\
+- **[split-plan-tasks](WORKFLOW.md#split-plan-tasks)**: raggruppa gli step del piano in task piccoli, ognuno un commit, e i task in gruppi, ognuno una PR.\
   [Leggi lo SKILL.md →](.claude/skills/split-plan-tasks/SKILL.md)
 
 ## Act
 
-- **[execute-plan-tasks](WORKFLOW.md#execute-plan-tasks)**: esegue un solo task del piano sul suo branch, poi si ferma per la review.\
+- **[execute-plan-tasks](WORKFLOW.md#execute-plan-tasks)**: esegue un solo task del piano sul branch del suo gruppo, poi si ferma per la review.\
   [Leggi lo SKILL.md →](.claude/skills/execute-plan-tasks/SKILL.md)
 
 ## Consolidate
@@ -56,7 +56,7 @@ Le skill e le regole che uso nel workflow, raggruppate per fase. Il nome porta a
 
 ## Learn
 
-- **[close-milestone](WORKFLOW.md#close-milestone)**: tutta la fase Learn in un comando: esegue i rimandi della milestone, riallinea i documenti di progetto e `AGENTS.md`, instrada le lezioni e prepara il merge su main.\
+- **[close-milestone](WORKFLOW.md#close-milestone)**: tutta la fase Learn in un comando: esegue i rimandi della milestone, riallinea i documenti di progetto e `AGENTS.md`, instrada le lezioni e prepara la PR verso main.\
   [Leggi lo SKILL.md →](.claude/skills/close-milestone/SKILL.md)
 
 ## In qualsiasi momento

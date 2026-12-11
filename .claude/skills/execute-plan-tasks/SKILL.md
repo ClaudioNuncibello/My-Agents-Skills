@@ -1,11 +1,11 @@
 ---
 name: execute-plan-tasks
-description: Execute one task of a milestone's PLAN.md on its own task branch, then stop for review.
+description: Execute one task of a milestone's PLAN.md on its group's branch, then stop for review.
 disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
   adapted-from: "execute-plan-tasks 0.9 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -35,13 +35,19 @@ deviation that touches it are stated.
 
 ## Branch
 
-Read the plan on the milestone branch `mNN-<slug>`: a task enters it as one squash commit, so a
-dependency unticked there has not entered it yet → name it and ask. Uncommitted changes in the
-working tree → ask first. Then create the task branch `mNN-t<task-id>-<slug>` from the milestone
-branch (`<slug>` kebab-case from the task's title, e.g. `m01-t1.2-item-model`); a redo whose
-branch exists → switch to it.
+Uncommitted changes in the working tree → ask first. Then `git fetch` and find the task's group
+branch `mNN-gK-<slug>`: `NN` as in the milestone's folder, letter included, `K` the group's number,
+`<slug>` kebab-case from the group's title (e.g. `m01-g1-item-model`).
 
-Done when the session is on the task branch.
+- It exists, locally or on `origin` → switch to it.
+- Else the task opens its group, and the milestone branch `mNN-<slug>` takes a group only through
+  its merged PR: the previous group unticked in the plan on `origin/mNN-<slug>` → name it and ask;
+  the local milestone branch holding commits `origin` lacks (the documents of Refine and Plan) →
+  propose its push and stop. Then create the group branch from `origin/mNN-<slug>`.
+
+On the group branch, a dependency unticked in the plan → name it and ask.
+
+Done when the session is on the group branch.
 
 ## Execute
 
@@ -108,19 +114,23 @@ remaining failure is reported as predating the task or outside its scope, never 
 check handed to the user never holds the task's tick back, while a manual-only AC
 stays unticked even when its tasks are ticked; both are listed as pending the user's check. Then
 print the files touched, any deviation logged, any fail-first test's failure seen in one line, and
-the task's *Commit* subject (absent → propose one in the repo's style) for its squash into the
-milestone branch once reviewed. Finally hand off the next unticked task as its own fenced block
-under the label "Next task:", holding the bare prompt:
+the task's *Commit* subject (absent → propose one in the repo's style) for its commit on the group
+branch once reviewed, plan and decisions log included. Finally hand off the next unticked task as
+its own fenced block under the label "Next task:", holding the bare prompt:
 
 ```
 /execute-plan-tasks <plan-path> <next-task-id>
 ```
 
-When the finished task completes its group, say so first. When no task is left, say in place of
-the next-task block that the plan is done, or, while an AC is pending the user's check, that its
-tasks are done and acceptance is pending; then, with `/self-review` available (look in the
-agent's skills and plugin dirs, as manual-only skills are missing from the in-session list), add a
-block labelled "Consolidate the milestone, once every task is squashed into it:":
+When the finished task completes its group, say so first; then, for once its commit is in, propose
+the group branch's push and draft its PR into the milestone branch, merged without squash so the
+task commits stay: title and description following the repo's PR template, saying what the group
+delivers and how to try it. A next task opening a new group waits for that merge, and its block's
+label says so. When no task is left, say in place of the next-task block that the plan is done,
+or, while an AC is pending the user's check, that its tasks are done and acceptance is pending;
+then, with `/self-review` available (look in the agent's skills and plugin dirs, as manual-only
+skills are missing from the in-session list), add a block labelled "Consolidate the milestone,
+once every group's PR is merged into it:":
 
 ```
 /self-review
@@ -129,9 +139,10 @@ block labelled "Consolidate the milestone, once every task is squashed into it:"
 One line before the blocks says to run one in a fresh session or after clearing this one (`/clear`
 is only the example).
 
-Done when the touched files, any fail-first test's failure seen, the commit subject, the checks
-pending the user, either the next-task block or the no-task-left line, the `/self-review` block
-when no task is left and it is available, and the line before any block are printed.
+Done when the touched files, any fail-first test's failure seen, the commit subject, the push and
+PR draft once a group is complete, the checks pending the user, either the next-task block or the
+no-task-left line, the `/self-review` block when no task is left and it is available, and the line
+before any block are printed.
 
 ## Stop to re-plan
 
@@ -169,6 +180,6 @@ the line before it and its warning, or the in-words line — and the closing adv
 
 ## Boundaries
 
-- Create only the task branch; never commit, push, or open a PR.
+- Create only the group branch; never commit, push, or open a PR.
 - The plan file's only changes are those checkboxes; the decisions log is appended to, never
   rewritten.
