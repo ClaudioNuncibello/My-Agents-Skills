@@ -6,7 +6,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
   adapted-from: "handoff of https://github.com/mattpocock/skills"
 ---
 
@@ -17,7 +17,7 @@ overwriting any previous one. Phase unclear → ask.
 
 Start the document with the date and time you wrote it, and tell the next agent that every claim
 was true then but may have moved on: check the branch, `git status` and the tests before acting on
-it.
+it; and to delete the file when the phase closes, before proposing the phase's commit.
 
 Cover:
 

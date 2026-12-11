@@ -4,7 +4,7 @@ description: Author or refine a skill for maximum token economy without losing i
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 license: MIT
 metadata:
-  version: "1.26"
+  version: "1.27"
 ---
 
 # Compact skill creator
@@ -191,4 +191,5 @@ disclosed doc).
    is the target, never whether to bump. Done when the skill and every place the project catalogs
    its skills (a README entry, a manifest or dependency list, a relationship graph) carry the
    change, including any hard dependency a new cross-reference adds; find them by searching the
-   repo for a sibling skill's name.
+   repo for a sibling skill's name. A project's own skill, not a shipped toolkit's, always has a
+   pointer line in the project's `AGENTS.md`, the first one included.

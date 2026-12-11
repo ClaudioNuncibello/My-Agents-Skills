@@ -3,7 +3,7 @@ name: diagnosing-bugs
 description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
   adapted-from: "diagnosing-bugs of https://github.com/mattpocock/skills"
 ---
 
@@ -21,11 +21,11 @@ If the redacted output is not enough to diagnose the bug, say so and ask the use
 
 ## BUG.md
 
-Wrong behaviour already on `main` gets `docs/bugs/NN-<slug>/BUG.md`, `NN` the next free number. An error found only on an open milestone branch gets none: it is fixed within that branch's task.
+Wrong behaviour already on `main` gets `docs/bugs/NN-<slug>/BUG.md`, `NN` the next free number, on branch `fix-<slug>`: create it from `origin/main` after a `git fetch` before writing any file (uncommitted changes → ask first). An error found only on an open milestone branch gets none: it is fixed within that branch's task.
 
 - Phase 2 done → write the **symptom** and the **repro**: the minimised scenario and the loop command.
 - Phase 4 done → add the **diagnosis**: the confirmed hypothesis with its evidence, and the falsified ones. Then stop: the user approves the root cause before Phase 5. A fix needing new design or more than one session → propose a milestone in `ROADMAP.md` instead.
-- Phase 6 done → add the **fix** (the regression test, or the missing seam) and the **lesson**, if any.
+- Phase 6 done → add the **fix** (the regression test, or the missing seam) and the **lesson**, if any. Then propose the commit message, the push and a PR into `main`, then a PR from `main` into the open milestone branch, if any, and stop: committing, pushing and merging are the user's.
 
 ## Phase 1: Build a feedback loop
 

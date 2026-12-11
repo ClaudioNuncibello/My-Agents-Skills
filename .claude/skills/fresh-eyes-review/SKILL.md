@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
   adapted-from: "fresh-eyes-review 1.4 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -46,7 +46,9 @@ artifacts.
    non-interactive run of the agent's own CLI with the prompt) with the prompt, free to read any
    surrounding project material — except the paths the prompt lists as excluded: any exclusions
    the invocation supplies, plus, when this session authored the change, session-authored files
-   that are not part of it (plans, notes, scratch), since a fresh context cannot tell them apart.
+   that are not part of it (plans, notes, scratch), since a fresh context cannot tell them apart;
+   and, when the changeset is code, every milestone's `PLAN.md` and `DECISIONS.md`, whoever wrote
+   the code, since they carry its rationale.
    It writes nothing into the project: every run it makes (tests, probes) disables or redirects to
    scratch space its side outputs (coverage, reports, snapshots), which tooling writes in-tree by
    default. Before spawning, create a marker file in scratch space and save there the file list
@@ -83,9 +85,10 @@ artifacts.
 5. **Record**, when the user invoked the review. Walk the findings one at a time, recommending a
    disposition with a one-line why; the user decides: **fix** (applied to the working tree,
    committing stays the user's), **dismiss** with a reason a maintainer can evaluate, or **defer**
-   with its destination (`ROADMAP.md`, a `BUG.md`, a `PLAN.md` task). Then write `REVIEW.md` beside
-   the reviewed object when it is a document or a folder, else `docs/reviews/NN-<slug>/REVIEW.md`,
-   `NN` the next free number; never overwrite, take the next free `REVIEW-2.md`, `-3`, … instead.
+   with its destination (`ROADMAP.md` for a new milestone, or a `BUG.md`; a finding within the open
+   milestone is fixed, never deferred). Then write `REVIEW.md` beside the reviewed object when it is
+   a document or a folder, else `docs/reviews/NN-<slug>/REVIEW.md`, `NN` the next free number;
+   never overwrite, take the next free `REVIEW-2.md`, `-3`, … instead.
    It holds the intent, the changeset, what the reviewer did not read, and one line per finding:
    location, failure, disposition and its why. Done when every finding carries the user's
    disposition and appears in the file.

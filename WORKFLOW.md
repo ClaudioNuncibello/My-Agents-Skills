@@ -222,7 +222,7 @@ Si ferma tre volte: il messaggio del commit sul branch di milestone, quello del 
 /diagnosing-bugs <il sintomo>
 ```
 
-`docs/bugs/01-nome/BUG.md` con sintomo, riproduzione e causa; il fix parte solo dopo che approvi la causa.
+`docs/bugs/01-nome/BUG.md`, sul branch `fix-nome` partito da `main`, con sintomo, riproduzione e causa; il fix parte solo dopo che approvi la causa. Alla fine propone la PR verso `main` e poi quella da `main` nel branch della milestone aperta.
 
 ### tdd
 
