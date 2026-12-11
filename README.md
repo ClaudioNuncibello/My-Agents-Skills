@@ -56,7 +56,7 @@ Il primo e il secondo principio si sostengono a vicenda: siccome ogni passaggio 
 
 ## Livello progetto
 
-Si percorre una volta sola, all'inizio. Costruisce i documenti che descrivono il progetto intero e che il ciclo userà come bussola.
+Si percorre all'inizio; più avanti se ne ripercorre solo un pezzo, per [una funzionalità nuova](#una-funzionalità-nuova). Costruisce i documenti che descrivono il progetto intero e che il ciclo userà come bussola.
 
 <p align="center">
   <img src="assets/project-level.svg" alt="Le fasi del livello progetto, in colonne da sinistra a destra. 01 Ideazione, facoltativa: si esplora l'idea, prima si allarga il campo (problema, alternative, strumenti), poi si sceglie una direzione; skill /brainstorm-idea, /research, /grill-me; produce IDEA.md. 02 Setup: si prepara il contenitore; skill /setup-project; produce la repo e AGENTS.md minimo. 03 Scheletro, in due sessioni: prima componenti e stack, poi l'ordine di costruzione; skill /design-architecture, /prototype, /plan-roadmap, /update-agents-md; produce ARCHITECTURE.md, GLOSSARY.md, docs/adr/, ROADMAP.md e AGENTS.md completo. Oppure, separata, l'Adozione per un progetto già avviato: un documento per sessione sul branch adopt-workflow; skill /adopt-workflow; produce ADOPTION.md, poi gli stessi documenti delle tre fasi." width="100%">
@@ -87,6 +87,20 @@ Alcune regole che tengono il ciclo sotto controllo:
 - **Milestone troppo grande?** Se i requisiti descrivono più comportamenti consegnabili separatamente, o servono più di ~5 task, Refine la divide in milestone più piccole. Ognuna deve consegnare qualcosa di osservabile.
 - **Le deviazioni si scrivono.** Ogni scelta presa in Act diversa dal piano finisce in `DECISIONS.md`.
 - **Learn ha due destinazioni.** Se la lezione vale solo per questo progetto, va in `AGENTS.md`, `GLOSSARY.md` o negli ADR. Se vale anche per altri progetti, diventa una regola o una skill di questo toolkit.
+
+## Una funzionalità nuova
+
+Con la roadmap già scritta, una funzionalità che non avevo previsto non fa ripartire il livello progetto da capo. Si rilanciano solo le skill che servono: ognuna trova il suo documento e chiede se aggiornarlo o ricominciare, e si risponde *aggiorna*.
+
+Da dove si riparte dipende da cosa tocca la funzionalità:
+
+| La funzionalità… | Si riparte da | Poi |
+|---|---|---|
+| sta nell'architettura attuale | `/plan-roadmap` | il ciclo, sulla nuova milestone |
+| richiede una parte nuova in `ARCHITECTURE.md` | `/design-architecture` | `/plan-roadmap`, poi il ciclo |
+| contraddice `IDEA.md` (per esempio era fuori scope) | `/brainstorm-idea` | `/design-architecture`, `/plan-roadmap`, poi il ciclo |
+
+Quando aggiorna, `/plan-roadmap` lascia com'erano le milestone chiuse e quelle già avviate (con la loro cartella in `docs/milestones/`); la nuova milestone prende il numero dopo l'ultima. Se scopre che serve una parte nuova nell'architettura, si ferma e rimanda a `/design-architecture`.
 
 ## Procedure fuori ciclo
 

@@ -13,6 +13,7 @@ Come uso le skill, fase per fase: per ognuna il comando da lanciare e cosa produ
 **[Act](#act)**: [execute-plan-tasks](#execute-plan-tasks), [Portare il task nella milestone](#portare-il-task-nella-milestone)\
 **[Consolidate](#consolidate)**: [self-review](#self-review)\
 **[Learn](#learn)**: [close-milestone](#close-milestone)\
+**[Una funzionalità nuova](#una-funzionalità-nuova)**: [brainstorm-idea](#brainstorm-idea), [design-architecture](#design-architecture), [plan-roadmap](#plan-roadmap)\
 **[In qualsiasi momento](#in-qualsiasi-momento)**: [handoff](#handoff), [diagnosing-bugs](#diagnosing-bugs), [tdd](#tdd), [compact-skill-creator](#compact-skill-creator), [self-improve](#self-improve), [fresh-eyes-review](#fresh-eyes-review)
 
 ## Ideazione
@@ -186,6 +187,16 @@ Senza indicazioni la sessione sceglie da sé l'agente e il modello. General-purp
 Senza argomento prende la milestone del branch corrente. Raccoglie i rimandi di `SELF-REVIEW.md`, le deviazioni di `REQUIREMENTS.md`, `PLAN.md` e `DECISIONS.md`; aggiorna `ROADMAP.md` e gli altri documenti di progetto, poi `AGENTS.md` con `update-agents-md`; propone le lezioni con `self-improve`.
 
 Si ferma tre volte, ognuna con il messaggio proposto: il commit sul branch di milestone, quello nel toolkit se una lezione ci è finita, il merge `--no-ff` su `main`. Poi il ciclo riparte da Refine con la milestone successiva.
+
+## Una funzionalità nuova
+
+*Serve una parte che la roadmap non prevede?* Si rilancia il livello progetto solo dal punto che la funzionalità tocca, e a ogni skill che trova il suo documento si risponde *aggiorna*:
+
+- sta nell'architettura attuale → `/plan-roadmap`;
+- richiede una parte nuova in `ARCHITECTURE.md` → `/design-architecture`, poi `/plan-roadmap`;
+- contraddice `IDEA.md` → `/brainstorm-idea`, poi `/design-architecture` e `/plan-roadmap`.
+
+`ROADMAP.md` con la nuova milestone, numerata dopo l'ultima; le milestone chiuse o già avviate restano com'erano. Poi il ciclo riparte da [Refine](#refine) su quella milestone.
 
 ## In qualsiasi momento
 
