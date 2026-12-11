@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
   adapted-from: "split-plan-tasks 0.8 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -35,8 +35,9 @@ Done when the plan is read and, where a section already existed, the user has ch
   building alone isn't the test: a step that only re-runs a generator (API clients, specs,
   snapshots) lands with the change it regenerates, and a step touching only tests lands with the
   step whose code they cover.
-- **Group** — one PR: independently mergeable, delivering something coherent. Order the groups and
-  state each one's dependency on earlier groups.
+- **Group** — one PR into the milestone branch, from the group's own branch holding one commit per
+  task: independently mergeable, delivering something coherent. Order the groups and state each
+  one's dependency on earlier groups.
 - Respect the plan's ordering: a task never precedes what it depends on.
 - **Front-load a hands-on slice.** Among dependency-legal orderings, prefer the one whose first
   group leaves the app exercisable by hand — a screen to click where the plan touches a UI, else a
@@ -71,7 +72,8 @@ At the end of the plan file — the only edit made:
   - *Commit* `<subject in the repo's commit style>`
 ```
 
-*Try it* goes only on the first group that leaves the app exercisable.
+*Try it* goes only on the first group that leaves the app exercisable. Headings and italic labels
+stay verbatim as shown whatever the plan's language: `execute-plan-tasks` looks them up by name.
 
 Done when every task from the approved breakdown is in the file.
 

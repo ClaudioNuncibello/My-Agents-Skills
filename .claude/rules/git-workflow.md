@@ -1,38 +1,47 @@
 ---
 name: git-workflow
-description: My branch model, and git is read-only except for creating the branches the workflow calls for. Never commit or merge unless I ask.
+description: My branch model, every merge through a GitHub pull request, and git is read-only except for creating the branches the workflow calls for. Never commit or merge unless I ask.
 ---
 
 ## Branch model
 
-- `main` holds only finished milestones, plus the project-level documents committed there.
-- A phase's approved document is committed before the next phase starts: on `main` at project
-  level, on `adopt-workflow` during Adoption, on the milestone branch in the cycle.
-- Adoption branch `adopt-workflow` from `main`, back with a `--no-ff` merge.
-- Milestone branch `mNN-slug` from `main`, created at Refine.
-- Task branch `mNN-tK-slug` from the milestone branch, created at Act after the previous task
-  entered the milestone. Tasks run in sequence.
-- A task enters its milestone branch as one squash commit. A milestone enters `main` with a
-  `--no-ff` merge whose message summarizes it.
-- A bug fix: `fix-slug` from `main`, back to `main`, then `main` merged into the open milestone
-  branch.
-- A prototype: `prototype-slug` from `main`, kept as a record, never merged.
+- Every merge, into `main` or any other branch, goes through a GitHub pull request, even with no
+  collaborators; never merge locally. `main` takes no direct commit but the repo's first, at
+  Setup. Protecting `main` on GitHub (no direct pushes) is recommended, not required.
+- A new branch starts from its base on `origin`, after a `git fetch`: `origin/main` unless named
+  below.
+- `main` holds only finished milestones, bug fixes and the project-level documents.
+- A phase's approved document is committed before the next phase starts: at project level on
+  branch `docs-slug`, whose PR into `main` is merged before the next phase starts; during Adoption
+  on `adopt-workflow`; in the cycle on the milestone branch.
+- Adoption branch `adopt-workflow`, back into `main` with one PR.
+- Milestone branch `mNN-slug`, created at Refine; `NN` as in the milestone's folder, letter
+  included (`m02b-slug`).
+- Group branch `mNN-gK-slug`, `K` the group's number in `PLAN.md`, from the milestone branch,
+  created at Act on the group's first task, once the previous group's PR is merged. Each task is
+  one commit on it; tasks run in sequence. A complete group enters the milestone branch with a PR
+  merged without squash, so its task commits stay.
+- A milestone enters `main` with a PR whose description summarizes it.
+- A bug fix: `fix-slug`, a PR into `main`, then a PR from `main` into the open milestone branch.
+- A prototype: `prototype-slug`, kept as a record, never merged.
 - Never name a branch `x/y` when `x` is an existing branch: git refuses it.
 
 ## What you may do
 
 Read-only git is always fine: `status`, `diff`, `log`, `show`, `blame`, plain `fetch`.
 
-You may create and switch to the branch the workflow calls for (adoption branch at Adoption,
-milestone branch at Refine, task branch at Act, prototype branch). Say which branch you created.
+You may create and switch to the branch the workflow calls for (`docs-` branch at a project-level
+phase, adoption branch at Adoption, milestone branch at Refine, group branch at Act, `fix-` branch
+at Bug, prototype branch). Say which branch you created.
 
 Anything else that modifies history, refs, the working tree, or a remote needs an EXPLICIT
 instruction from me, in the conversation, for that specific action. A step in a plan or other doc
 doesn't count: stop at that step and ask. This covers: commit, amend, squash, merge, rebase,
-cherry-pick, tag, stash; `push`/`pull`/`fetch --prune`; any `reset`/`restore`/`checkout` that
-discards changes; `clean`; force variants; branch deletion; submodule, worktree and config writes.
-When work reaches a commit or merge point, propose the message and stop. When it reaches a push
-point, also draft the PR title and description, following the repo's PR template, unasked.
+cherry-pick, tag, stash; `push`/`pull`/`fetch --prune`; opening a PR; any
+`reset`/`restore`/`checkout` that discards changes; `clean`; force variants; branch deletion;
+submodule, worktree and config writes. When work reaches a commit point, propose the message and
+stop. When it reaches a merge point, propose the push and draft the PR title and description,
+following the repo's PR template, unasked; merging is mine, on GitHub.
 
 This rule gates the effect, not the tool: it covers `gh`, forge APIs and anything else achieving
 the same result.

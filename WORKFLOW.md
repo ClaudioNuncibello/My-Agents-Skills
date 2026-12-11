@@ -10,7 +10,7 @@ Come uso le skill, fase per fase: per ognuna il comando da lanciare e cosa produ
 **[Adozione](#adozione)**: [adopt-workflow](#adopt-workflow)\
 **[Refine](#refine)**: [refine-milestone](#refine-milestone)\
 **[Plan](#plan)**: [create-implementation-plan](#create-implementation-plan), [split-plan-tasks](#split-plan-tasks)\
-**[Act](#act)**: [execute-plan-tasks](#execute-plan-tasks), [Portare il task nella milestone](#portare-il-task-nella-milestone)\
+**[Act](#act)**: [execute-plan-tasks](#execute-plan-tasks), [Portare il gruppo nella milestone](#portare-il-gruppo-nella-milestone)\
 **[Consolidate](#consolidate)**: [self-review](#self-review)\
 **[Learn](#learn)**: [close-milestone](#close-milestone)\
 **[Una funzionalità nuova](#una-funzionalità-nuova)**: [brainstorm-idea](#brainstorm-idea), [design-architecture](#design-architecture), [plan-roadmap](#plan-roadmap)\
@@ -102,7 +102,7 @@ Un prototipo sul branch `prototype-nome`, che non torna su `main`; l'esito va in
 /adopt-workflow
 ```
 
-A ogni sessione il passo successivo: prima `docs/ADOPTION.md`, poi un documento di progetto alla volta, infine `REVIEW.md` e la bozza del merge su `main`.
+A ogni sessione il passo successivo: prima `docs/ADOPTION.md`, poi un documento di progetto alla volta, infine `REVIEW.md` e la bozza della PR verso `main`.
 
 ## Refine
 
@@ -116,11 +116,11 @@ A ogni sessione il passo successivo: prima `docs/ADOPTION.md`, poi un documento 
 
 Senza argomento prende la prima milestone aperta di `ROADMAP.md`.
 
-`docs/milestones/01-nome/REQUIREMENTS.md` sul branch `m01-nome`: l'input di Plan.
+`docs/milestones/01-nome/REQUIREMENTS.md` sul branch `m01-nome`: l'input di Plan. Se la milestone va divisa, anche `ROADMAP.md` aggiornato: la prima parte resta `m01-nome`, le altre prendono una lettera (`m01b-…`).
 
 ## Plan
 
-*Come ci arrivo, e in quali task?* Si prendono le scelte tecniche e si divide il lavoro in task da una sessione l'uno.
+*Come ci arrivo, e in quali task?* Si prendono le scelte tecniche e si divide il lavoro in task da una sessione l'uno, raccolti in gruppi.
 
 ### create-implementation-plan
 
@@ -136,11 +136,11 @@ Senza argomento prende la prima milestone aperta di `ROADMAP.md`.
 /split-plan-tasks docs/milestones/01-nome/PLAN.md
 ```
 
-La sezione `## Tasks` in fondo a `PLAN.md`, un task per ogni sessione di Act.
+La sezione `## Tasks` in fondo a `PLAN.md`: gruppi di task, ognuno una PR nel branch di milestone; un task per ogni sessione di Act.
 
 ## Act
 
-*Come implemento questo task?* Un task per sessione, sul suo branch, che poi entra nella milestone come un solo commit.
+*Come implemento questo task?* Un task per sessione, un commit sul branch del suo gruppo; il gruppo completo entra nella milestone con una PR.
 
 ### execute-plan-tasks
 
@@ -150,15 +150,21 @@ La sezione `## Tasks` in fondo a `PLAN.md`, un task per ogni sessione di Act.
 
 Senza numero prende il primo task non spuntato; con `… PLAN.md 1.2` esegue un task preciso.
 
-Codice e test sul branch del task (`m01-t1.1-nome`), il task spuntato in `PLAN.md`, le righe nuove di `DECISIONS.md` e l'oggetto del commit.
+Codice e test sul branch del gruppo (`m01-g1-nome`), il task spuntato in `PLAN.md`, le righe nuove di `DECISIONS.md` e il messaggio di commit proposto.
 
-### Portare il task nella milestone
+### Portare il gruppo nella milestone
 
 ```
-fai lo squash di m01-t1.1-nome in m01-nome con il messaggio proposto
+fai il commit con il messaggio proposto
 ```
 
-Un solo commit sul branch di milestone; poi `execute-plan-tasks` per il task successivo, in una sessione nuova.
+Un commit sul branch del gruppo; poi `execute-plan-tasks` per il task successivo, in una sessione nuova. A gruppo completo:
+
+```
+fai il push e apri la PR del gruppo con titolo e descrizione proposti
+```
+
+La PR va nel branch di milestone e si unisce senza squash, così i commit dei task restano; il merge lo fai tu su GitHub, poi il gruppo successivo parte dal branch di milestone aggiornato.
 
 ## Consolidate
 
@@ -176,7 +182,7 @@ Senza indicazioni la sessione sceglie da sé l'agente e il modello. General-purp
 
 ## Learn
 
-*Cosa ho imparato?* Un solo comando: si esegue quello che la milestone ha lasciato a Learn, si aggiornano documenti di progetto, `AGENTS.md` e regole, poi il merge su main chiude il ciclo.
+*Cosa ho imparato?* Un solo comando: si esegue quello che la milestone ha lasciato a Learn, si aggiornano documenti di progetto, `AGENTS.md` e regole, poi la PR verso main chiude il ciclo.
 
 ### close-milestone
 
@@ -186,7 +192,7 @@ Senza indicazioni la sessione sceglie da sé l'agente e il modello. General-purp
 
 Senza argomento prende la milestone del branch corrente. Raccoglie i rimandi di `SELF-REVIEW.md`, le deviazioni di `REQUIREMENTS.md`, `PLAN.md` e `DECISIONS.md`; aggiorna `ROADMAP.md` e gli altri documenti di progetto, poi `AGENTS.md` con `update-agents-md`; propone le lezioni con `self-improve`.
 
-Si ferma tre volte, ognuna con il messaggio proposto: il commit sul branch di milestone, quello nel toolkit se una lezione ci è finita, il merge `--no-ff` su `main`. Poi il ciclo riparte da Refine con la milestone successiva.
+Si ferma tre volte: il messaggio del commit sul branch di milestone, quello del commit nel toolkit se una lezione ci è finita, il push con titolo e descrizione della PR verso `main`. Unita la PR, il ciclo riparte da Refine con la milestone successiva.
 
 ## Una funzionalità nuova
 
@@ -196,7 +202,7 @@ Si ferma tre volte, ognuna con il messaggio proposto: il commit sul branch di mi
 - richiede una parte nuova in `ARCHITECTURE.md` → `/design-architecture`, poi `/plan-roadmap`;
 - contraddice `IDEA.md` → `/brainstorm-idea`, poi `/design-architecture` e `/plan-roadmap`.
 
-`ROADMAP.md` con la nuova milestone, numerata dopo l'ultima; le milestone chiuse o già avviate restano com'erano. Poi il ciclo riparte da [Refine](#refine) su quella milestone.
+`ROADMAP.md` con la nuova milestone, numerata dopo l'ultima; le milestone chiuse o già avviate (con un branch `mNN-…` non ancora entrato in `main`) restano com'erano. Si aggiorna sul branch della milestone avviata, se c'è; altrimenti su un branch `docs-…` che entra in `main` con una PR. Poi il ciclo riparte da [Refine](#refine) su quella milestone.
 
 ## In qualsiasi momento
 
@@ -216,7 +222,7 @@ Si ferma tre volte, ognuna con il messaggio proposto: il commit sul branch di mi
 /diagnosing-bugs <il sintomo>
 ```
 
-`docs/bugs/01-nome/BUG.md` con sintomo, riproduzione e causa; il fix parte solo dopo che approvi la causa.
+`docs/bugs/01-nome/BUG.md`, sul branch `fix-nome` partito da `main`, con sintomo, riproduzione e causa; il fix parte solo dopo che approvi la causa. Alla fine propone la PR verso `main` e poi quella da `main` nel branch della milestone aperta.
 
 ### tdd
 

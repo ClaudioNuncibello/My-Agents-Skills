@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Update AGENTS.md
@@ -33,8 +33,8 @@ Read-only, except running the commands below.
   environment (missing virtualenv or dependencies).
 - **Docs.** Only living docs, each with a "read when…" hook: `IDEA.md`, `ARCHITECTURE.md`,
   `ROADMAP.md`, `GLOSSARY.md`, one link to `docs/adr/`, one line per project skill in
-  `.claude/skills/`. Archive docs (milestones, bugs, reviews, `HANDOFF.md`) stay out. Any other doc
-  → ask. Report dead links.
+  `.claude/skills/`. Archive docs (milestones, bugs, reviews) and the temporary `HANDOFF.md` stay
+  out. Any other doc → ask. Report dead links.
 - **Rules.** Never invent one. For each rule the code contradicts or that points to something
   gone, offer the options (drop it, or rewrite it to match the code); the user picks.
 

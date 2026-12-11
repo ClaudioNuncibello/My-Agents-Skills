@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Setup project
@@ -29,7 +29,7 @@ Done when each point has an answer.
 ## 2. Git
 
 Not a repo → propose `git init -b main` and run it only on the user's explicit ok; declined → go on
-without a repo. Never create a remote, push or commit.
+without a repo. Create a remote, push or commit only on the user's explicit go.
 
 ## 3. AGENTS.md
 
@@ -54,6 +54,12 @@ Create no empty folders: each phase creates its own under `docs/` with its first
 
 ## 4. Close
 
-Report what changed, propose the first commit message when there is a repo (e.g. `chore: set up
-project for the workflow`), and stop for approval. The next phase is Skeleton: hand off
-`/design-architecture` in a fenced block, for a fresh session.
+Report what changed and, when there is a repo, propose the commit message (e.g. `chore: set up
+project for the workflow`): on `main` when it is the repo's first commit, the only one `main` takes
+directly; else on branch `docs-setup` from `origin/main` after a `git fetch`, with its push and
+pull request into `main`. Recommend, for the user to do or to order explicitly: a GitHub repo as
+`origin`, `main` pushed and protected (no direct pushes), as every later merge goes through a pull
+request.
+
+Stop for approval. The next phase is Skeleton: hand off `/design-architecture` in a fenced block,
+for a fresh session.

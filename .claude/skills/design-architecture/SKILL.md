@@ -5,7 +5,7 @@ disable-model-invocation: true
 type: flow
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Design architecture
@@ -16,10 +16,16 @@ The first half of **Skeleton**: from `docs/ideation/IDEA.md` to `docs/skeleton/A
 
 ## 1. Read
 
-Read `docs/ideation/IDEA.md`, `AGENTS.md` and any code already in the repo. No `IDEA.md` → ask the
-user for the problem, who has it and what is out of scope. An existing `ARCHITECTURE.md` → ask
-once: **update in place** (recommended: grill only on what changed) or **start over**; with a
-`ROADMAP.md` too, list each milestone the change touches in `## Domande per la roadmap`.
+In a git repo, work on a `docs-<slug>` branch: the one this phase left open, its pull request not
+yet merged, else a new one from `origin/main` after a `git fetch`; uncommitted changes → ask
+first.
+
+Read `docs/ideation/IDEA.md`, `AGENTS.md`, any code already in the repo, and the commit messages
+of every `prototype-*` branch, local or on `origin`: each holds a prototype's verdict. No
+`IDEA.md` → ask the user for the problem, who has it and what is out of scope. An existing
+`ARCHITECTURE.md` → ask once: **update in place** (recommended: grill only on what changed) or
+**start over**; with a `ROADMAP.md` too, list each milestone the change touches in
+`## Domande per la roadmap`.
 
 Done when you can state the problem and what is out of scope, each traced to a source.
 
@@ -55,7 +61,8 @@ Create `docs/skeleton/` if missing. Headings verbatim, since `/plan-roadmap` rea
 4. `## Stack`: each choice with its reason, or its ADR.
 5. `## Ipotesi`: each hypothesis of `IDEA.md` and any the interview raised, one bullet each,
    `- <ipotesi>: verificata (<prova>)` or `- <ipotesi>: da verificare`. Only evidence verifies
-   (a prototype, docs, existing code), never the user's say-so.
+   (a prototype's verdict, as `verificata (prototype-<slug>)`; docs; existing code), never the
+   user's say-so.
 6. `## Domande per la roadmap`, temporary: every behaviour question, one bullet each with the
    component it touches and the user's leaning, if any, as `(propensione: …)`; `IDEA.md`'s open
    questions on behaviour included. `/plan-roadmap` moves each under its milestone and deletes the section. Omit it when
@@ -68,10 +75,11 @@ and every behaviour question, is in the file.
 
 Writes only `ARCHITECTURE.md`, `GLOSSARY.md` and `docs/adr/`; never commits.
 
-Stop for approval, then propose a commit message for those files, on `main` when the folder is a
-repo. A hypothesis `da verificare`, or a choice `da decidere`, the design hinges on → suggest
-`prototype` first, in a fresh session, then this skill again to record its outcome. Otherwise hand
-off in a fenced block, for a fresh session:
+Stop for approval, then, in a git repo, propose the commit message for those files, the push and
+the pull request into `main`, title and description. A hypothesis `da verificare`, or a choice
+`da decidere`, the design hinges on → suggest `prototype` first, in a fresh session, then this
+skill again to record its outcome. Otherwise hand off in a fenced block, for a fresh session once
+the pull request, if any, is merged:
 
 ```
 /plan-roadmap

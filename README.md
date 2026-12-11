@@ -68,7 +68,7 @@ Si percorre all'inizio; più avanti se ne ripercorre solo un pezzo, per [una fun
 Si ripete per ogni milestone della roadmap. Ogni giro porta una milestone dall'intenzione al codice su main.
 
 <p align="center">
-  <img src="assets/cycle.svg" alt="Il ciclo per ogni milestone. Dal centro, ROADMAP.md fornisce la milestone corrente a Refine. Refine: /refine-milestone, produce REQUIREMENTS.md. Plan: /create-implementation-plan e /split-plan-tasks, producono PLAN.md; se un requisito si rivela impossibile si torna a Refine. Act: /execute-plan-tasks, produce codice e DECISIONS.md; per ogni task: branch del task, lavoro e controlli, review, squash nella milestone. Consolidate: /self-review, produce SELF-REVIEW.md. Learn: /close-milestone, esegue i rimandi, chiude la milestone in ROADMAP.md, aggiorna i documenti di progetto e instrada le lezioni, poi merge su main. Tra ogni fase c'è un gate: si prosegue solo con la mia approvazione." width="100%">
+  <img src="assets/cycle.svg" alt="Il ciclo per ogni milestone. Dal centro, ROADMAP.md fornisce la milestone corrente a Refine. Refine: /refine-milestone, produce REQUIREMENTS.md. Plan: /create-implementation-plan e /split-plan-tasks, producono PLAN.md; se un requisito si rivela impossibile si torna a Refine. Act: /execute-plan-tasks, produce codice e DECISIONS.md; per ogni gruppo di task: branch del gruppo, poi per ogni task lavoro e controlli, review e commit, infine una PR nel branch della milestone. Consolidate: /self-review, produce SELF-REVIEW.md. Learn: /close-milestone, esegue i rimandi, chiude la milestone in ROADMAP.md, aggiorna i documenti di progetto e instrada le lezioni, poi la PR verso main. Tra ogni fase c'è un gate: si prosegue solo con la mia approvazione." width="100%">
 </p>
 
 | Fase | Domanda | Unità di lavoro | Produce |
@@ -77,14 +77,14 @@ Si ripete per ogni milestone della roadmap. Ogni giro porta una milestone dall'i
 | **Plan** | Come ci arrivo, e in quali task? | i task della milestone | `PLAN.md` |
 | **Act** | Implementare un task | un task per sessione | codice + test, `DECISIONS.md` |
 | **Consolidate** | La milestone è corretta e pronta per main? | la milestone ricomposta | `SELF-REVIEW.md` |
-| **Learn** | Cosa ho imparato? | le lezioni del ciclo | documenti di progetto aggiornati, regole aggiornate, messaggio di merge, merge su main |
+| **Learn** | Cosa ho imparato? | le lezioni del ciclo | documenti di progetto aggiornati, regole aggiornate, PR verso main |
 
 **Refine o Plan?** Basta chiedersi: *se cambiassi tecnologia, questo testo cambierebbe?* Se no, è un requisito e sta in Refine. Se sì, è una scelta tecnica e sta in Plan.
 
 Alcune regole che tengono il ciclo sotto controllo:
 
-- **Il task è l'unità di Act.** Plan scrive gli step e li raggruppa in task; Act esegue un task intero e non crea sotto-task. Se un task non sta in una sessione, si torna a Plan e lo si divide.
-- **Milestone troppo grande?** Se i requisiti descrivono più comportamenti consegnabili separatamente, o servono più di ~5 task, Refine la divide in milestone più piccole. Ognuna deve consegnare qualcosa di osservabile.
+- **Il task è l'unità di Act.** Plan scrive gli step, li raggruppa in task e i task in gruppi; Act esegue un task intero e non crea sotto-task. Se un task non sta in una sessione, si torna a Plan e lo si divide.
+- **Milestone troppo grande?** Se i requisiti descrivono più comportamenti consegnabili separatamente, o servono più di ~5 gruppi di task, Refine la divide in milestone più piccole. Ognuna deve consegnare qualcosa di osservabile. La prima parte tiene il nome, le altre prendono una lettera (`m02b-…`, `m02c-…`): nessuna milestone viene rinumerata.
 - **Le deviazioni si scrivono.** Ogni scelta presa in Act diversa dal piano finisce in `DECISIONS.md`.
 - **Learn ha due destinazioni.** Se la lezione vale solo per questo progetto, va in `AGENTS.md`, `GLOSSARY.md` o negli ADR. Se vale anche per altri progetti, diventa una regola o una skill di questo toolkit.
 
@@ -100,7 +100,7 @@ Da dove si riparte dipende da cosa tocca la funzionalità:
 | richiede una parte nuova in `ARCHITECTURE.md` | `/design-architecture` | `/plan-roadmap`, poi il ciclo |
 | contraddice `IDEA.md` (per esempio era fuori scope) | `/brainstorm-idea` | `/design-architecture`, `/plan-roadmap`, poi il ciclo |
 
-Quando aggiorna, `/plan-roadmap` lascia com'erano le milestone chiuse e quelle già avviate (con la loro cartella in `docs/milestones/`); la nuova milestone prende il numero dopo l'ultima. Se scopre che serve una parte nuova nell'architettura, si ferma e rimanda a `/design-architecture`.
+Quando aggiorna, `/plan-roadmap` lascia com'erano le milestone chiuse e quelle già avviate (con un branch `mNN-…` non ancora entrato in main); la nuova milestone prende il numero dopo l'ultima. Se c'è una milestone avviata, `ROADMAP.md` si aggiorna sul suo branch; altrimenti su un branch `docs-…` che entra in main con una PR. Se scopre che serve una parte nuova nell'architettura, si ferma e rimanda a `/design-architecture`.
 
 ## Procedure fuori ciclo
 
@@ -121,15 +121,17 @@ Ogni documento ha un posto fisso, così sia io sia l'agente sappiamo dove cercar
 
 ## Git
 
-I branch seguono il ciclo: uno per milestone, uno piccolo per ogni task. Su main arrivano solo milestone complete.
+I branch seguono il ciclo: uno per milestone, uno per ogni gruppo di task. Ogni merge passa da una pull request su GitHub, anche senza collaboratori: così gira la CI e la history resta pulita.
 
 <p align="center">
-  <img src="assets/git.svg" alt="I branch lungo una milestone. In Refine si crea da main il branch di milestone m01-nome. In Act ogni task ha un branch piccolo che parte dal branch di milestone dopo il task precedente; dopo la review il task diventa un solo commit sul branch di milestone (squash): t1, t2, t3. Un bug su main si corregge in un branch fix che parte da main e torna su main, poi main entra nel branch di milestone. In Consolidate si rivede il branch di milestone rispetto a main. A fine Learn il branch di milestone entra in main con un merge --no-ff. L'agente crea i branch e propone i messaggi; commit e merge li faccio io." width="100%">
+  <img src="assets/git.svg" alt="I branch lungo una milestone. In Refine si crea da main il branch di milestone m01-nome. In Act ogni gruppo di task ha un branch che parte dal branch di milestone dopo la PR del gruppo precedente; ogni task è un commit su quel branch (t1.1, t1.2, poi t2.1, t2.2, t2.3) e il gruppo completo entra nel branch di milestone con una PR che tiene i commit. Un bug su main si corregge in un branch fix che parte da main e torna su main con una PR, poi main entra nel branch di milestone. In Consolidate si rivede il branch di milestone rispetto a main. A fine Learn il branch di milestone entra in main con una PR. L'agente crea i branch e propone commit e PR; commit e merge li faccio io." width="100%">
 </p>
 
-- **Main resta stabile.** Contiene solo milestone complete, più i documenti del livello progetto, e `git log --merges` su main elenca le milestone consegnate.
-- **Un task, un commit.** I task vanno in sequenza: ogni branch di task parte dal branch di milestone dopo lo squash del precedente. Una milestone di tre task diventa tre commit leggibili.
-- **I bug partono da main.** Il branch `fix-…` torna su main, poi main entra nel branch della milestone aperta.
-- **L'Adozione ha il suo branch.** `adopt-workflow` parte da main e ci torna con un merge `--no-ff` quando i documenti sono pronti.
+- **Main resta stabile.** Contiene solo milestone complete, fix e documenti del livello progetto; dopo il primo commit della repo nessuno ci scrive direttamente. Conviene proteggerlo su GitHub (niente push diretti).
+- **Ogni merge è una PR.** L'agente propone il push, il titolo e la descrizione della PR; il merge lo faccio io su GitHub. I branch nuovi partono da `origin` dopo un `git fetch`.
+- **Un gruppo, una PR; un task, un commit.** Ogni gruppo di `PLAN.md` ha il suo branch (`m01-g1-nome`), che parte dal branch di milestone dopo la PR del gruppo precedente; ogni task è un commit, uno per sessione. La PR del gruppo si unisce senza squash, così la rivedo un task alla volta.
+- **I documenti di progetto passano da un branch.** Ogni fase del livello progetto lavora su un branch `docs-…`; la fase dopo parte quando la sua PR è unita.
+- **I bug partono da main.** Il branch `fix-…` torna su main con una PR, poi un'altra PR porta main nel branch della milestone aperta.
+- **L'Adozione ha il suo branch.** `adopt-workflow` parte da main e ci torna con una PR quando i documenti sono pronti.
 - **I prototipi restano fuori da main.** Un branch `prototype-…` parte da main e tiene il prototipo, con l'esito nel messaggio di commit; non torna mai su main.
-- **Nomi con il trattino:** `m01-t1.1-nome`, non `m01/t1.1`. Git non ammette un branch che ha per prefisso il nome di un altro branch seguito da `/`.
+- **Nomi con il trattino:** `m01-g1-nome`, non `m01/g1`. Git non ammette un branch che ha per prefisso il nome di un altro branch seguito da `/`.

@@ -3,7 +3,7 @@ name: create-implementation-plan
 description: Turn a milestone's REQUIREMENTS.md into a structured implementation PLAN.md a fresh session can execute. Planning only — decides the "how", not the "what". Invoke manually only.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
   adapted-from: "create-implementation-plan 1.26 of https://github.com/eai-org/agent-toolkit"
 ---
 
@@ -15,9 +15,9 @@ document: an implementation plan that is the contract for a later execution sess
 This is the **"how", not the "what"**. The "what" was settled in the Refine phase and lives in the
 milestone's `REQUIREMENTS.md`; do not redefine scope. But you **must flag** any gap, ambiguity, or
 inconsistency you find in the requirements — surface it, never paper over it. A requirement that
-proves impossible or too costly, or work clearly beyond ~5 one-session tasks (the milestone needs
-splitting), goes to the user; once agreed, stop and hand off `/refine-milestone` in place of the
-plan — never change a requirement silently.
+proves impossible or too costly, or work clearly beyond ~5 groups of one-session tasks (the
+milestone needs splitting), goes to the user; once agreed, stop and hand off `/refine-milestone`
+in place of the plan — never change a requirement silently.
 
 Work on the milestone branch `mNN-<slug>` that Refine created: switch to it when needed;
 uncommitted changes in the working tree → ask first. `PLAN.md` already there (a re-plan) → ask
@@ -126,7 +126,8 @@ the plan is the contract, not a diff against the requirements.
 
 Write it as `PLAN.md` beside the requirements: `docs/milestones/NN-<slug>/PLAN.md`.
 
-Structure — five parts:
+Structure — five parts. Part headings, step field labels and `AC-n` stay verbatim as named here
+whatever the plan's language: later phases look them up by name.
 
 1. **Summary** — 1–3 sentences: what this plan implements and the overall shape of the change (which
    areas are touched).
