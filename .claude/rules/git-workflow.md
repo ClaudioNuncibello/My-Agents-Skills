@@ -7,7 +7,8 @@ description: My branch model, every merge through a GitHub pull request, and git
 
 - Every merge, into `main` or any other branch, goes through a GitHub pull request, even with no
   collaborators; never merge locally. `main` takes no direct commit but the repo's first, at
-  Setup. Protecting `main` on GitHub (no direct pushes) is recommended, not required.
+  Setup. Protecting `main` on GitHub (no direct pushes) is recommended, not required:
+  `/protect-main`.
 - A new branch starts from its base on `origin`, after a `git fetch`: `origin/main` unless named
   below.
 - `main` holds only finished milestones, bug fixes and the project-level documents.

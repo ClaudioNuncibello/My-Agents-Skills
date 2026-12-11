@@ -14,7 +14,7 @@ Come uso le skill, fase per fase: per ognuna il comando da lanciare e cosa produ
 **[Consolidate](#consolidate)**: [self-review](#self-review)\
 **[Learn](#learn)**: [close-milestone](#close-milestone)\
 **[Una funzionalità nuova](#una-funzionalità-nuova)**: [brainstorm-idea](#brainstorm-idea), [design-architecture](#design-architecture), [plan-roadmap](#plan-roadmap)\
-**[In qualsiasi momento](#in-qualsiasi-momento)**: [handoff](#handoff), [diagnosing-bugs](#diagnosing-bugs), [tdd](#tdd), [compact-skill-creator](#compact-skill-creator), [self-improve](#self-improve), [fresh-eyes-review](#fresh-eyes-review)
+**[In qualsiasi momento](#in-qualsiasi-momento)**: [handoff](#handoff), [diagnosing-bugs](#diagnosing-bugs), [tdd](#tdd), [compact-skill-creator](#compact-skill-creator), [self-improve](#self-improve), [fresh-eyes-review](#fresh-eyes-review), [protect-main](#protect-main)
 
 ## Ideazione
 
@@ -54,7 +54,7 @@ Le decisioni prese, in chat; non scrive file.
 /setup-project
 ```
 
-La repo e un `AGENTS.md` minimo, da committare su `main` prima dello Scheletro.
+La repo e un `AGENTS.md` minimo, da committare su `main` prima dello Scheletro; con `main` su GitHub, poi [protect-main](#protect-main).
 
 ## Scheletro
 
@@ -255,3 +255,11 @@ La modifica alla skill, alla regola o al documento, proposta come diff e applica
 ```
 
 `REVIEW.md` accanto all'oggetto, o in `docs/reviews/01-nome/`, con i problemi che decidi tu uno per uno.
+
+### protect-main
+
+```
+/protect-main
+```
+
+Su GitHub `main` accetta modifiche solo da una PR, non si cancella né si riscrive, e i branch uniti si cancellano da soli. Prima mostra cosa cambia e applica solo con il tuo ok.
